@@ -9,7 +9,7 @@ have={int(re.sub(r'\D','',f)) for f in os.listdir('out/frames') if f.endswith('.
 miss=[i for i in range(1971) if i not in have]
 out=[];
 for i in miss:
-    if out and i==out[-1][1]+1: out[-1][1]=i
+    if out and i==out[-1][1]+1 and i-out[-1][0]<40: out[-1][1]=i
     else: out.append([i,i])
 print(' '.join(f'{a}-{b}' for a,b in out))
 PY
