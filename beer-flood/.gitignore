@@ -1,2 +1,6 @@
 video/node_modules/
 video/out/
+audio/out/
+audio/_voice48.wav
+audio/__pycache__/
+voice/voice_original.mp3
