@@ -1,0 +1,1882 @@
+[
+ {
+  "text": " ONE",
+  "startMs": 0,
+  "endMs": 330,
+  "timestampMs": 165,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " LOOSE",
+  "startMs": 330,
+  "endMs": 770,
+  "timestampMs": 550,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " IRON",
+  "startMs": 770,
+  "endMs": 1130,
+  "timestampMs": 950,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " RING",
+  "startMs": 1130,
+  "endMs": 1530,
+  "timestampMs": 1330,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " ONCE",
+  "startMs": 1530,
+  "endMs": 1920,
+  "timestampMs": 1725,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " DROWNED",
+  "startMs": 1920,
+  "endMs": 2290,
+  "timestampMs": 2105,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " A",
+  "startMs": 2290,
+  "endMs": 2340,
+  "timestampMs": 2315,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " LONDON",
+  "startMs": 2340,
+  "endMs": 2800,
+  "timestampMs": 2570,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " NEIGHBOURHOOD",
+  "startMs": 2800,
+  "endMs": 3350,
+  "timestampMs": 3075,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " IN",
+  "startMs": 3350,
+  "endMs": 3600,
+  "timestampMs": 3475,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " BEER",
+  "startMs": 3600,
+  "endMs": 4350,
+  "timestampMs": 3825,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " OCTOBER",
+  "startMs": 4510,
+  "endMs": 4920,
+  "timestampMs": 4715,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " 17TH",
+  "startMs": 4920,
+  "endMs": 5860,
+  "timestampMs": 5345,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " 1814",
+  "startMs": 5860,
+  "endMs": 7350,
+  "timestampMs": 6410,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " LONDON'S",
+  "startMs": 7350,
+  "endMs": 7850,
+  "timestampMs": 7600,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " HORSE",
+  "startMs": 7850,
+  "endMs": 8150,
+  "timestampMs": 8000,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " SHOE",
+  "startMs": 8150,
+  "endMs": 8480,
+  "timestampMs": 8315,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " BREWERY",
+  "startMs": 8480,
+  "endMs": 9310,
+  "timestampMs": 8745,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " INSIDE",
+  "startMs": 9500,
+  "endMs": 10100,
+  "timestampMs": 9800,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " STANDS",
+  "startMs": 10100,
+  "endMs": 10450,
+  "timestampMs": 10275,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " A",
+  "startMs": 10450,
+  "endMs": 10500,
+  "timestampMs": 10475,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " WOODEN",
+  "startMs": 10500,
+  "endMs": 10860,
+  "timestampMs": 10680,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " VAT",
+  "startMs": 10860,
+  "endMs": 11130,
+  "timestampMs": 10995,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " 22",
+  "startMs": 11130,
+  "endMs": 11910,
+  "timestampMs": 11520,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " FEET",
+  "startMs": 11910,
+  "endMs": 12250,
+  "timestampMs": 12080,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " TALL",
+  "startMs": 12250,
+  "endMs": 13010,
+  "timestampMs": 12490,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " PACKED",
+  "startMs": 13010,
+  "endMs": 13350,
+  "timestampMs": 13180,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " WITH",
+  "startMs": 13350,
+  "endMs": 13480,
+  "timestampMs": 13415,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " ABOUT",
+  "startMs": 13480,
+  "endMs": 13770,
+  "timestampMs": 13625,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " 3,500",
+  "startMs": 13770,
+  "endMs": 15020,
+  "timestampMs": 14395,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " BARRELS",
+  "startMs": 15020,
+  "endMs": 15490,
+  "timestampMs": 15255,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " OF",
+  "startMs": 15490,
+  "endMs": 15570,
+  "timestampMs": 15530,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " DARK",
+  "startMs": 15570,
+  "endMs": 15930,
+  "timestampMs": 15750,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " PORTER",
+  "startMs": 15930,
+  "endMs": 16730,
+  "timestampMs": 16180,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " AROUND",
+  "startMs": 16990,
+  "endMs": 17260,
+  "timestampMs": 17125,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " HALF",
+  "startMs": 17260,
+  "endMs": 17500,
+  "timestampMs": 17380,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " PAST",
+  "startMs": 17500,
+  "endMs": 17830,
+  "timestampMs": 17665,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " FOUR",
+  "startMs": 17830,
+  "endMs": 18560,
+  "timestampMs": 18070,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " A",
+  "startMs": 18560,
+  "endMs": 18670,
+  "timestampMs": 18615,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " CLERK",
+  "startMs": 18670,
+  "endMs": 19120,
+  "timestampMs": 18895,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " NAMED",
+  "startMs": 19120,
+  "endMs": 19390,
+  "timestampMs": 19255,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " GEORGE",
+  "startMs": 19390,
+  "endMs": 19810,
+  "timestampMs": 19600,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " CRICK",
+  "startMs": 19810,
+  "endMs": 20300,
+  "timestampMs": 20055,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " NOTICES",
+  "startMs": 20300,
+  "endMs": 20920,
+  "timestampMs": 20610,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " THAT",
+  "startMs": 20920,
+  "endMs": 21070,
+  "timestampMs": 20995,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " ONE",
+  "startMs": 21070,
+  "endMs": 21270,
+  "timestampMs": 21170,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " OF",
+  "startMs": 21270,
+  "endMs": 21350,
+  "timestampMs": 21310,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " ITS",
+  "startMs": 21350,
+  "endMs": 21570,
+  "timestampMs": 21460,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " IRON",
+  "startMs": 21570,
+  "endMs": 21840,
+  "timestampMs": 21705,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " HOOPS",
+  "startMs": 21840,
+  "endMs": 22290,
+  "timestampMs": 22065,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " HAS",
+  "startMs": 22290,
+  "endMs": 22410,
+  "timestampMs": 22350,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " SLIPPED",
+  "startMs": 22410,
+  "endMs": 23310,
+  "timestampMs": 22710,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " EACH",
+  "startMs": 23480,
+  "endMs": 23780,
+  "timestampMs": 23630,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " HOOP",
+  "startMs": 23780,
+  "endMs": 24080,
+  "timestampMs": 23930,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " WEIGHS",
+  "startMs": 24080,
+  "endMs": 24330,
+  "timestampMs": 24205,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " ABOUT",
+  "startMs": 24330,
+  "endMs": 24600,
+  "timestampMs": 24465,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " 700",
+  "startMs": 24600,
+  "endMs": 25480,
+  "timestampMs": 25040,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " POUNDS",
+  "startMs": 25480,
+  "endMs": 26480,
+  "timestampMs": 25810,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " HE",
+  "startMs": 26480,
+  "endMs": 26630,
+  "timestampMs": 26555,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " REPORTS",
+  "startMs": 26630,
+  "endMs": 27080,
+  "timestampMs": 26855,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " IT",
+  "startMs": 27080,
+  "endMs": 27740,
+  "timestampMs": 27205,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " THE",
+  "startMs": 27740,
+  "endMs": 27880,
+  "timestampMs": 27810,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " ANSWER?",
+  "startMs": 27880,
+  "endMs": 28790,
+  "timestampMs": 28130,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " NO",
+  "startMs": 28790,
+  "endMs": 28950,
+  "timestampMs": 28870,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " HARM",
+  "startMs": 28950,
+  "endMs": 29190,
+  "timestampMs": 29070,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " WILL",
+  "startMs": 29190,
+  "endMs": 29290,
+  "timestampMs": 29240,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " COME",
+  "startMs": 29290,
+  "endMs": 29490,
+  "timestampMs": 29390,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " OF",
+  "startMs": 29490,
+  "endMs": 29600,
+  "timestampMs": 29545,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " IT",
+  "startMs": 29600,
+  "endMs": 29990,
+  "timestampMs": 29740,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " HOOPS",
+  "startMs": 29990,
+  "endMs": 30290,
+  "timestampMs": 30140,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " SLIP",
+  "startMs": 30290,
+  "endMs": 30520,
+  "timestampMs": 30405,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " ALL",
+  "startMs": 30520,
+  "endMs": 30700,
+  "timestampMs": 30610,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " THE",
+  "startMs": 30700,
+  "endMs": 30790,
+  "timestampMs": 30745,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " TIME",
+  "startMs": 30790,
+  "endMs": 31440,
+  "timestampMs": 30965,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " ABOUT",
+  "startMs": 31770,
+  "endMs": 32110,
+  "timestampMs": 31940,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " AN",
+  "startMs": 32110,
+  "endMs": 32230,
+  "timestampMs": 32170,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " HOUR",
+  "startMs": 32230,
+  "endMs": 32510,
+  "timestampMs": 32370,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " LATER",
+  "startMs": 32510,
+  "endMs": 33370,
+  "timestampMs": 32790,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " THE",
+  "startMs": 33540,
+  "endMs": 33640,
+  "timestampMs": 33590,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " WHOLE",
+  "startMs": 33640,
+  "endMs": 34120,
+  "timestampMs": 33880,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " VAT",
+  "startMs": 34120,
+  "endMs": 34550,
+  "timestampMs": 34335,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " BURSTS",
+  "startMs": 34550,
+  "endMs": 35670,
+  "timestampMs": 34960,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " IT",
+  "startMs": 35670,
+  "endMs": 35820,
+  "timestampMs": 35745,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " SMASHES",
+  "startMs": 35820,
+  "endMs": 36450,
+  "timestampMs": 36135,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " OPEN",
+  "startMs": 36450,
+  "endMs": 36770,
+  "timestampMs": 36610,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " THE",
+  "startMs": 36770,
+  "endMs": 36850,
+  "timestampMs": 36810,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " VAT",
+  "startMs": 36850,
+  "endMs": 37080,
+  "timestampMs": 36965,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " NEXT",
+  "startMs": 37080,
+  "endMs": 37360,
+  "timestampMs": 37220,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " DOOR",
+  "startMs": 37360,
+  "endMs": 38080,
+  "timestampMs": 37535,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " THE",
+  "startMs": 38080,
+  "endMs": 38180,
+  "timestampMs": 38130,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " BREWERY'S",
+  "startMs": 38180,
+  "endMs": 38690,
+  "timestampMs": 38435,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " BACK",
+  "startMs": 38690,
+  "endMs": 39020,
+  "timestampMs": 38855,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " WALL",
+  "startMs": 39020,
+  "endMs": 39250,
+  "timestampMs": 39135,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " GIVES",
+  "startMs": 39250,
+  "endMs": 39540,
+  "timestampMs": 39395,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " WAY",
+  "startMs": 39540,
+  "endMs": 39940,
+  "timestampMs": 39740,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " AND",
+  "startMs": 39940,
+  "endMs": 40290,
+  "timestampMs": 40115,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " A",
+  "startMs": 40290,
+  "endMs": 40330,
+  "timestampMs": 40310,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " WAVE",
+  "startMs": 40330,
+  "endMs": 40820,
+  "timestampMs": 40575,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " OF",
+  "startMs": 40820,
+  "endMs": 40960,
+  "timestampMs": 40890,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " BEER",
+  "startMs": 40960,
+  "endMs": 41410,
+  "timestampMs": 41140,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " SAID",
+  "startMs": 41410,
+  "endMs": 41680,
+  "timestampMs": 41545,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " TO",
+  "startMs": 41680,
+  "endMs": 41760,
+  "timestampMs": 41720,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " BE",
+  "startMs": 41760,
+  "endMs": 41900,
+  "timestampMs": 41830,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " 15",
+  "startMs": 41900,
+  "endMs": 42620,
+  "timestampMs": 42260,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " FEET",
+  "startMs": 42620,
+  "endMs": 42910,
+  "timestampMs": 42765,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " HIGH",
+  "startMs": 42910,
+  "endMs": 43690,
+  "timestampMs": 43145,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " ROLLS",
+  "startMs": 43690,
+  "endMs": 44040,
+  "timestampMs": 43865,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " INTO",
+  "startMs": 44040,
+  "endMs": 44230,
+  "timestampMs": 44135,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " THE",
+  "startMs": 44230,
+  "endMs": 44330,
+  "timestampMs": 44280,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " SLUMS",
+  "startMs": 44330,
+  "endMs": 44760,
+  "timestampMs": 44545,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " OF",
+  "startMs": 44760,
+  "endMs": 44830,
+  "timestampMs": 44795,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " ST GILES",
+  "startMs": 44830,
+  "endMs": 46040,
+  "timestampMs": 45285,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " WAIT",
+  "startMs": 46290,
+  "endMs": 47040,
+  "timestampMs": 46490,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " HOW",
+  "startMs": 47040,
+  "endMs": 47320,
+  "timestampMs": 47180,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " DOES",
+  "startMs": 47320,
+  "endMs": 47540,
+  "timestampMs": 47430,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " ONE",
+  "startMs": 47540,
+  "endMs": 47890,
+  "timestampMs": 47715,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " MISSING",
+  "startMs": 47890,
+  "endMs": 48290,
+  "timestampMs": 48090,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " RING",
+  "startMs": 48290,
+  "endMs": 48690,
+  "timestampMs": 48490,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " BURST",
+  "startMs": 48690,
+  "endMs": 49010,
+  "timestampMs": 48850,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " A",
+  "startMs": 49010,
+  "endMs": 49100,
+  "timestampMs": 49055,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " 22-FOOT",
+  "startMs": 49100,
+  "endMs": 50140,
+  "timestampMs": 49620,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " TANK?",
+  "startMs": 50140,
+  "endMs": 50910,
+  "timestampMs": 50375,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " YOU",
+  "startMs": 51100,
+  "endMs": 51210,
+  "timestampMs": 51155,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " SEE",
+  "startMs": 51210,
+  "endMs": 51760,
+  "timestampMs": 51400,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " A",
+  "startMs": 51760,
+  "endMs": 51810,
+  "timestampMs": 51785,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " WOODEN",
+  "startMs": 51810,
+  "endMs": 52170,
+  "timestampMs": 51990,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " VAT",
+  "startMs": 52170,
+  "endMs": 52620,
+  "timestampMs": 52395,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " IS",
+  "startMs": 52620,
+  "endMs": 52780,
+  "timestampMs": 52700,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " JUST",
+  "startMs": 52780,
+  "endMs": 53010,
+  "timestampMs": 52895,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " PLANKS",
+  "startMs": 53010,
+  "endMs": 53600,
+  "timestampMs": 53305,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " STANDING",
+  "startMs": 53600,
+  "endMs": 54010,
+  "timestampMs": 53805,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " SIDE",
+  "startMs": 54010,
+  "endMs": 54320,
+  "timestampMs": 54165,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " BY",
+  "startMs": 54320,
+  "endMs": 54470,
+  "timestampMs": 54395,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " SIDE",
+  "startMs": 54470,
+  "endMs": 55290,
+  "timestampMs": 54725,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " THE",
+  "startMs": 55290,
+  "endMs": 55380,
+  "timestampMs": 55335,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " HOOPS",
+  "startMs": 55380,
+  "endMs": 55870,
+  "timestampMs": 55625,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " ARE",
+  "startMs": 55870,
+  "endMs": 55950,
+  "timestampMs": 55910,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " THE",
+  "startMs": 55950,
+  "endMs": 56160,
+  "timestampMs": 56055,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " ONLY",
+  "startMs": 56160,
+  "endMs": 56500,
+  "timestampMs": 56330,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " THING",
+  "startMs": 56500,
+  "endMs": 56810,
+  "timestampMs": 56655,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " SQUEEZING",
+  "startMs": 56810,
+  "endMs": 57290,
+  "timestampMs": 57050,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " THEM",
+  "startMs": 57290,
+  "endMs": 57420,
+  "timestampMs": 57355,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " TOGETHER",
+  "startMs": 57420,
+  "endMs": 58150,
+  "timestampMs": 57635,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " IT'S",
+  "startMs": 58370,
+  "endMs": 58490,
+  "timestampMs": 58430,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " LIKE",
+  "startMs": 58490,
+  "endMs": 58670,
+  "timestampMs": 58580,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " A",
+  "startMs": 58670,
+  "endMs": 58730,
+  "timestampMs": 58700,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " BELT",
+  "startMs": 58730,
+  "endMs": 59160,
+  "timestampMs": 58945,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " AFTER",
+  "startMs": 59160,
+  "endMs": 59450,
+  "timestampMs": 59305,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " A",
+  "startMs": 59450,
+  "endMs": 59490,
+  "timestampMs": 59470,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " HUGE",
+  "startMs": 59490,
+  "endMs": 59870,
+  "timestampMs": 59680,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " DINNER",
+  "startMs": 59870,
+  "endMs": 60620,
+  "timestampMs": 60065,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " POP",
+  "startMs": 60620,
+  "endMs": 60860,
+  "timestampMs": 60740,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " ONE",
+  "startMs": 60860,
+  "endMs": 61040,
+  "timestampMs": 60950,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " NOTCH",
+  "startMs": 61040,
+  "endMs": 61460,
+  "timestampMs": 61250,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " AND",
+  "startMs": 61460,
+  "endMs": 61870,
+  "timestampMs": 61665,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " EVERYTHING",
+  "startMs": 61870,
+  "endMs": 62350,
+  "timestampMs": 62110,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " YOU",
+  "startMs": 62350,
+  "endMs": 62470,
+  "timestampMs": 62410,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " WERE",
+  "startMs": 62470,
+  "endMs": 62550,
+  "timestampMs": 62510,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " HOLDING",
+  "startMs": 62550,
+  "endMs": 62930,
+  "timestampMs": 62740,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " IN",
+  "startMs": 62930,
+  "endMs": 63150,
+  "timestampMs": 63040,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " COMES",
+  "startMs": 63150,
+  "endMs": 63460,
+  "timestampMs": 63305,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " OUT",
+  "startMs": 63460,
+  "endMs": 63670,
+  "timestampMs": 63565,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " AT",
+  "startMs": 63670,
+  "endMs": 63750,
+  "timestampMs": 63710,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " ONCE",
+  "startMs": 63750,
+  "endMs": 64590,
+  "timestampMs": 64020,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " LUCKILY",
+  "startMs": 64870,
+  "endMs": 65530,
+  "timestampMs": 65180,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " GEORGE",
+  "startMs": 65530,
+  "endMs": 65870,
+  "timestampMs": 65700,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " CRICK",
+  "startMs": 65870,
+  "endMs": 66210,
+  "timestampMs": 66040,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " SURVIVED",
+  "startMs": 66210,
+  "endMs": 67190,
+  "timestampMs": 66550,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " UNLUCKILY",
+  "startMs": 67350,
+  "endMs": 68310,
+  "timestampMs": 67770,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " EIGHT",
+  "startMs": 68310,
+  "endMs": 68500,
+  "timestampMs": 68405,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " PEOPLE",
+  "startMs": 68500,
+  "endMs": 68850,
+  "timestampMs": 68675,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " OUTSIDE",
+  "startMs": 68850,
+  "endMs": 69270,
+  "timestampMs": 69060,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " THE",
+  "startMs": 69270,
+  "endMs": 69350,
+  "timestampMs": 69310,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " BREWERY",
+  "startMs": 69350,
+  "endMs": 69840,
+  "timestampMs": 69595,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " DIDN'T",
+  "startMs": 69840,
+  "endMs": 70780,
+  "timestampMs": 70100,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " FIVE",
+  "startMs": 70780,
+  "endMs": 71130,
+  "timestampMs": 70955,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " OF",
+  "startMs": 71130,
+  "endMs": 71270,
+  "timestampMs": 71200,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " THEM",
+  "startMs": 71270,
+  "endMs": 71480,
+  "timestampMs": 71375,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " WERE",
+  "startMs": 71480,
+  "endMs": 71580,
+  "timestampMs": 71530,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " MOURNERS",
+  "startMs": 71580,
+  "endMs": 72090,
+  "timestampMs": 71835,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " AT",
+  "startMs": 72090,
+  "endMs": 72190,
+  "timestampMs": 72140,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " A",
+  "startMs": 72190,
+  "endMs": 72230,
+  "timestampMs": 72210,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " WAKE",
+  "startMs": 72230,
+  "endMs": 72870,
+  "timestampMs": 72485,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " IN",
+  "startMs": 72870,
+  "endMs": 72990,
+  "timestampMs": 72930,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " A",
+  "startMs": 72990,
+  "endMs": 73050,
+  "timestampMs": 73020,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " BASEMENT",
+  "startMs": 73050,
+  "endMs": 73620,
+  "timestampMs": 73335,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " THAT",
+  "startMs": 73620,
+  "endMs": 73790,
+  "timestampMs": 73705,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " FILLED",
+  "startMs": 73790,
+  "endMs": 74200,
+  "timestampMs": 73995,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " WITH",
+  "startMs": 74200,
+  "endMs": 74370,
+  "timestampMs": 74285,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " BEER",
+  "startMs": 74370,
+  "endMs": 75050,
+  "timestampMs": 74560,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " THE",
+  "startMs": 75270,
+  "endMs": 75420,
+  "timestampMs": 75345,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " INQUEST",
+  "startMs": 75420,
+  "endMs": 75960,
+  "timestampMs": 75690,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " CALLED",
+  "startMs": 75960,
+  "endMs": 76240,
+  "timestampMs": 76100,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " IT",
+  "startMs": 76240,
+  "endMs": 76570,
+  "timestampMs": 76390,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " AN",
+  "startMs": 76570,
+  "endMs": 76710,
+  "timestampMs": 76640,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " ACT",
+  "startMs": 76710,
+  "endMs": 77150,
+  "timestampMs": 76930,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " OF",
+  "startMs": 77150,
+  "endMs": 77280,
+  "timestampMs": 77215,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " GOD",
+  "startMs": 77280,
+  "endMs": 78050,
+  "timestampMs": 77515,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " NOBODY",
+  "startMs": 78200,
+  "endMs": 78570,
+  "timestampMs": 78385,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " WAS",
+  "startMs": 78570,
+  "endMs": 78750,
+  "timestampMs": 78660,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " BLAMED",
+  "startMs": 78750,
+  "endMs": 79580,
+  "timestampMs": 78985,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " THE",
+  "startMs": 79580,
+  "endMs": 79660,
+  "timestampMs": 79620,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " FAMILIES",
+  "startMs": 79660,
+  "endMs": 80240,
+  "timestampMs": 79950,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " GOT",
+  "startMs": 80240,
+  "endMs": 80410,
+  "timestampMs": 80325,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " ALMOST",
+  "startMs": 80410,
+  "endMs": 80820,
+  "timestampMs": 80615,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " NOTHING",
+  "startMs": 80820,
+  "endMs": 81750,
+  "timestampMs": 81075,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " THE",
+  "startMs": 81750,
+  "endMs": 81830,
+  "timestampMs": 81790,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " BREWERY?",
+  "startMs": 81830,
+  "endMs": 82680,
+  "timestampMs": 82105,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " PARLIAMENT",
+  "startMs": 82840,
+  "endMs": 83310,
+  "timestampMs": 83075,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " REFUNDED",
+  "startMs": 83310,
+  "endMs": 83800,
+  "timestampMs": 83555,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " ITS",
+  "startMs": 83800,
+  "endMs": 83950,
+  "timestampMs": 83875,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " BEER",
+  "startMs": 83950,
+  "endMs": 84190,
+  "timestampMs": 84070,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " TAX",
+  "startMs": 84190,
+  "endMs": 84960,
+  "timestampMs": 84425,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " AND",
+  "startMs": 85110,
+  "endMs": 85230,
+  "timestampMs": 85170,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " SLOWLY",
+  "startMs": 85230,
+  "endMs": 86020,
+  "timestampMs": 85565,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " BREWERS",
+  "startMs": 86020,
+  "endMs": 86370,
+  "timestampMs": 86195,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " SWAPPED",
+  "startMs": 86370,
+  "endMs": 86820,
+  "timestampMs": 86595,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " THEIR",
+  "startMs": 86820,
+  "endMs": 86950,
+  "timestampMs": 86885,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " GIANT",
+  "startMs": 86950,
+  "endMs": 87390,
+  "timestampMs": 87170,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " WOODEN",
+  "startMs": 87390,
+  "endMs": 87680,
+  "timestampMs": 87535,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " VATS",
+  "startMs": 87680,
+  "endMs": 88110,
+  "timestampMs": 87895,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " FOR",
+  "startMs": 88110,
+  "endMs": 88260,
+  "timestampMs": 88185,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " LINED",
+  "startMs": 88260,
+  "endMs": 88690,
+  "timestampMs": 88475,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " CONCRETE",
+  "startMs": 88690,
+  "endMs": 89170,
+  "timestampMs": 88930,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " ONES",
+  "startMs": 89170,
+  "endMs": 89900,
+  "timestampMs": 89385,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " ONE",
+  "startMs": 90200,
+  "endMs": 90600,
+  "timestampMs": 90400,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " LOOSE",
+  "startMs": 90600,
+  "endMs": 91010,
+  "timestampMs": 90805,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " RING",
+  "startMs": 91010,
+  "endMs": 91860,
+  "timestampMs": 91220,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " ONE",
+  "startMs": 91860,
+  "endMs": 92470,
+  "timestampMs": 92055,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " IT'LL",
+  "startMs": 92470,
+  "endMs": 92670,
+  "timestampMs": 92570,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " BE",
+  "startMs": 92670,
+  "endMs": 92780,
+  "timestampMs": 92725,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " FINE",
+  "startMs": 92780,
+  "endMs": 93550,
+  "timestampMs": 93015,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " ONE",
+  "startMs": 93700,
+  "endMs": 93990,
+  "timestampMs": 93845,
+  "confidence": null,
+  "emph": false
+ },
+ {
+  "text": " HUGE",
+  "startMs": 93990,
+  "endMs": 94690,
+  "timestampMs": 94340,
+  "confidence": null,
+  "emph": true
+ },
+ {
+  "text": " DISASTER",
+  "startMs": 94690,
+  "endMs": 95670,
+  "timestampMs": 95030,
+  "confidence": null,
+  "emph": true
+ }
+]
