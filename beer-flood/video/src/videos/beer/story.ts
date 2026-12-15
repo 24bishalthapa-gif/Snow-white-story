@@ -48,7 +48,7 @@ export const SHOTS: ShotDef[] = [
   { id: 10, a: 794, b: 832, light: "day", set: "main", era: "story", tau: abs }, // he reports it
   { id: 11, a: 832, b: 953, light: "day", set: "main", era: "story", tau: abs }, // "no harm will come of it"
   { id: 12, a: 953, b: 1070, light: "golden", set: "main", era: "story", sunAz: 145, sunEl: 30, tau: abs }, // an hour later: BURST
-  { id: 13, a: 1070, b: 1142, light: "golden", set: "main", era: "story", sunAz: 145, sunEl: 30, tau: abs }, // the vat next door
+  { id: 13, a: 1070, b: 1142, light: "golden", set: "main", era: "story", sunAz: 165, sunEl: 64, tau: abs }, // the vat next door
   { id: 14, a: 1142, b: 1200, light: "golden", set: "main", era: "story", sunAz: 95, sunEl: 48, tau: abs }, // the wall gives way
   { id: 15, a: 1200, b: 1311, light: "golden", set: "main", era: "story", sunAz: 95, sunEl: 48, tau: abs }, // 15 ft wave
   { id: 16, a: 1311, b: 1389, light: "golden", set: "main", era: "story", sunAz: 95, sunEl: 48, tau: abs }, // into St Giles
@@ -136,7 +136,7 @@ const S10a = (f: number) => dolly([-2.4, 1.7, -12.2], [-7.4, 1.35, -20.2], pushK
 const S11a = (f: number) => dolly([-7.3, 1.75, -18.7], [-8.3, 1.75, -21.4], pushK(f, 832, 0.0025, 0.006, 30), { fov: 36 });
 const S11b = (f: number) => dolly([-4.6, 1.6, -15.8], [-7.6, 1.3, -21.0], pushK(f, 900, 0.002), { fov: 42, roll: -0.03 });
 const S12a = (f: number) => dolly([-3.5, 2.2, 5.2], [-1.0, 3.0, -8], pushK(f, 953, 0.0018, 0.005, 40), { fov: 56 });
-const S13a = (f: number) => dolly([12.5, 2.0, 4.8], [8.6, 2.6, -7.5], pushK(f, 1070, 0.0025), { fov: 54, roll: 0.03 });
+const S13a = (f: number) => dolly([12.5, 4.8, 4.8], [8.6, 2.2, -7.5], pushK(f, 1070, 0.0025), { fov: 54, roll: 0.03 });
 const S14a = (f: number) => dolly([0.4, 1.5, 17.5], [0, 2.4, 6], pushK(f, 1142, 0.003), { fov: 52 });
 const S15a = (f: number) => dolly([0.5, 1.0, 18.5], [0, 2.4, 7.5], pushK(f, 1200, 0.002), { fov: 54 });
 const S15b = (f: number) => zoom([0.5, 0.8, 18.5], [0, 4.4, 8.5], 58, pushK(f, 1257, 0.002, 0.005, 30), { roll: -0.05 });
@@ -159,7 +159,7 @@ const S26a = (f: number) => dolly([-7.6, 1.8, -17.2], [-8.2, 1.15, -21.4], pushK
 const S27a = (f: number) => dolly([2.4, 4.2, 4.2], [0, 3.3, -8], pushK(f, 2553, 0.0012), { fov: 52 });
 const S29a = (f: number) => dolly([0.9, 1.2, -1.2], [0.2, 0.85, -4.8], pushK(f, 2706, 0.003, 0.007, 30), { fov: 44 });
 const S30a = (f: number) => dolly([-7.3, 1.75, -18.7], [-8.3, 1.75, -21.4], pushK(f, 2756, 0.003, 0.006, 30), { fov: 36, roll: 0.03 });
-const CRANE0: V3 = [-6, 9, 20], CRANE1: V3 = [-30, 30, 46];
+const CRANE0: V3 = [-1.5, 13.5, 19], CRANE1: V3 = [-30, 30, 46];
 const S31a = (f: number): Shot => {
   const s = glide((f - 2811) / 59);
   return { pos: [0, 1, 2].map((i) => CRANE0[i] + (CRANE1[i] - CRANE0[i]) * s) as V3, look: [0, 1.0 + 1.5 * s, 2 - 6 * s], fov: 46 - 4 * s, roll: 0 };
