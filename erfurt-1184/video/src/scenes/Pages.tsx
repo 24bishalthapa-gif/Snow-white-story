@@ -4,6 +4,7 @@ import {useCurrentFrame} from 'remotion';
 import {Ink, C, Poly, E, R, Ln, Cv, Pt, rnd, clamp, lerp, easeOut, easeIn, easeIO, prog} from '../lib/ink';
 import {Stage, Layer, camAt, Key} from '../lib/cam';
 import {Puppet, LOOKS, noble, Sword} from '../lib/puppet';
+import {Labels} from '../lib/labels';
 import {Crown, Shield, Flame, House, Church, Horse, Candle, Ring, Scroll} from '../lib/props';
 
 const useT2 = (T: number) => { const f = useCurrentFrame(); return Math.floor(f / 2) * 2 / 30 + (T - f / 30); };
@@ -28,6 +29,7 @@ export const Opening: React.FC<{T: number; reprise?: boolean}> = ({T, reprise}) 
   const cam = camAt(keys, T);
   const dim = reprise ? 1 : easeIO(prog(T, 8.6, 10.0));
   return (
+    <>
     <Stage cam={cam}>
       <Layer>
         <PageFrame id="op" />
@@ -58,6 +60,8 @@ export const Opening: React.FC<{T: number; reprise?: boolean}> = ({T, reprise}) 
         })}
       </Layer>
     </Stage>
+    <Labels scene={reprise ? 'none' : 'opening'} cam={cam} T={T} />
+    </>
   );
 };
 
@@ -69,6 +73,7 @@ export const Erfurt: React.FC<{T: number}> = ({T}) => {
   const cam = camAt(keys, T);
   const roundel = easeOut(prog(T, 18.0, 18.5));
   return (
+    <>
     <Stage cam={cam}>
       <Layer d={0.7}>
         <Ink id="erhill" s={Cv([-1500, 280], [-1000, 60], [-500, -60], [0, 40], [500, 260])} sw={3} />
@@ -98,6 +103,8 @@ export const Erfurt: React.FC<{T: number}> = ({T}) => {
         ) : null}
       </Layer>
     </Stage>
+    <Labels scene="erfurt" cam={cam} T={T} />
+    </>
   );
 };
 
@@ -108,6 +115,7 @@ export const Rivals: React.FC<{T: number}> = ({T}) => {
   const cam = camAt(keys, T);
   const raiseC = T > 27.0, raiseL = T > 31.5;
   return (
+    <>
     <Stage cam={cam}>
       <Layer d={0.6}>
         <Ink id="rvh" s={Cv([-1400, 250], [-700, 120], [0, 180], [700, 100], [1400, 240])} sw={2.4} />
@@ -127,6 +135,8 @@ export const Rivals: React.FC<{T: number}> = ({T}) => {
         <Puppet id="rvlouis" x={570} y={320} s={1.12} flip L={LOOKS.louis} P={{ra: raiseL ? 80 : 10, re: raiseL ? 10 : 20, la: T > 29.4 ? 30 : 8, hd: T > 28.8 ? -5 : 0}} />
       </Layer>
     </Stage>
+    <Labels scene="rivals" cam={cam} T={T} />
+    </>
   );
 };
 
@@ -139,6 +149,7 @@ export const MapScene: React.FC<{T: number}> = ({T}) => {
   const rr = pr * 880, rb = pb * 880;
   const burning = (v: Pt) => (Math.hypot(v[0] + 980, v[1] / 0.8) < rr - 60 || Math.hypot(v[0] - 980, v[1] / 0.8) < rb - 60);
   return (
+    <>
     <Stage cam={cam}>
       <Layer>
         <defs><clipPath id="mapclip"><rect x={-860} y={-470} width={1720} height={940} /></clipPath></defs>
@@ -159,6 +170,8 @@ export const MapScene: React.FC<{T: number}> = ({T}) => {
         {[[-640, -40], [640, -10]].map(([x, y], i) => <g key={'ca' + i} transform={`translate(${x} ${y}) scale(0.5)`}><Ink id={'mca' + i} s={Poly([-80, 0], [-80, -100], [-50, -100], [-50, -70], [-20, -70], [-20, -130], [20, -130], [20, -70], [50, -70], [50, -100], [80, -100], [80, 0])} fill={C.stone} sw={3} /></g>)}
       </Layer>
     </Stage>
+    <Labels scene="map" cam={cam} T={T} />
+    </>
   );
 };
 
@@ -172,6 +185,7 @@ export const Seal: React.FC<{T: number}> = ({T}) => {
   const stamped = T > ST;
   const fly = easeIO(prog(T, 42.2, 43.5));
   return (
+    <>
     <Stage cam={cam}>
       <Layer>
         <Ink id="tbl" s={R(-1100, 60, 2200, 700)} fill={C.woodD} sw={3} hatch={{gap: 8, ang: 4, c: '#3b2a1a', w: 1}} />
@@ -208,6 +222,8 @@ export const Seal: React.FC<{T: number}> = ({T}) => {
         </g>
       </Layer>
     </Stage>
+    <Labels scene="seal" cam={cam} T={T} />
+    </>
   );
 };
 
@@ -262,6 +278,7 @@ export const Diagram: React.FC<{T: number}> = ({T}) => {
   ];
   const pinned = T > 123.2 ? 0.5 + 0.5 * Math.sin((T - 123.2) * 6) : 0;
   return (
+    <>
     <Stage cam={cam}>
       <Layer>
         <PageFrame id="dg" />
@@ -303,6 +320,8 @@ export const Diagram: React.FC<{T: number}> = ({T}) => {
         {fumes > 0 ? [...Array(6)].map((_, k) => { const ph = (T * 0.3 + k / 6) % 1; const x = -300 + k * 120; const y = SURF - 10 - ph * 240; return <Ink key={k} id={'dfu' + k} s={Cv([x, y], [x + 24, y - 30], [x - 10, y - 60], [x + 20, y - 90])} sw={3} color={C.verd} op={fumes * Math.sin(ph * Math.PI)} />; }) : null}
       </Layer>
     </Stage>
+    <Labels scene="diagram" cam={cam} T={T} />
+    </>
   );
 };
 
@@ -336,6 +355,7 @@ export const Tally: React.FC<{T: number}> = ({T}) => {
   }
   const arms = [{x: -480, t: 140.1, f: C.madder, c: C.gold, ch: 'chevron'}, {x: 0, t: 141.7, f: C.woad, c: C.vellum, ch: 'fess'}, {x: 480, t: 143.6, f: C.gold, c: C.verdD, ch: 'pale'}];
   return (
+    <>
     <Stage cam={cam}>
       <Layer>
         <PageFrame id="tp" />
@@ -355,6 +375,8 @@ export const Tally: React.FC<{T: number}> = ({T}) => {
         })}
       </Layer>
     </Stage>
+    <Labels scene="tally" cam={cam} T={T} />
+    </>
   );
 };
 
@@ -364,6 +386,7 @@ export const Dawn: React.FC<{T: number}> = ({T}) => {
   const cam = camAt([{t: 0, x: 0, y: -60, z: 1.0}, {t: 162.6, d: 2.6, x: 120, y: -60, z: 1.06, e: 'io'}], T);
   const p = prog(T, 162.4, 165.4);
   return (
+    <>
     <Stage cam={cam}>
       <Layer d={0.5}>
         <circle cx={500} cy={-80} r={110} fill="#f2dfa6" stroke={C.ink} strokeWidth={2} />
@@ -380,5 +403,7 @@ export const Dawn: React.FC<{T: number}> = ({T}) => {
         </g>
       </Layer>
     </Stage>
+    <Labels scene="dawn" cam={cam} T={T} />
+    </>
   );
 };

@@ -136,7 +136,7 @@ def build_sfx():
         b = S.babble(52.0, R, R.uniform(95, 140), R.uniform(0.95, 1.08), rate=R.uniform(3.8, 4.6), active=0.7)
         crowd[: len(b)] += norm(b) * R.uniform(0.5, 1.0)
     env = np.zeros(ns(52.0)); tt = np.arange(len(env)) / SR + 48.0
-    lvl = np.interp(tt, [48, 52, 57, 63, 67, 68.4, 69.5, 85.3, 86.5, 89.4, 96.15, 96.2, 100], [0, 0.4, 0.55, 0.6, 1.0, 1.0, 0.0, 0.0, 0.9, 1.0, 1.0, 0, 0])
+    lvl = np.interp(tt, [48, 52, 57, 63, 67, 68.4, 69.5, 85.3, 86.5, 89.4, 96.15, 96.2, 100], [0, 0.4, 0.55, 0.6, 1.0, 1.0, 0.0, 0.0, 0.8, 0.55, 0.45, 0, 0])
     put(s, lp(crowd, 2600) * lvl, 48.0, -15)
     # the pit
     put(s, S.bubbles(8.0, R, 3.0, f_lo=150, f_hi=700), 79.0, -20)
@@ -177,6 +177,15 @@ def build_sfx():
     for k in range(12): put(s, S.boot(R, 0.4), 162.7 + k * 0.2, -24, -0.2 + k * 0.03)
     # end
     put(s, S.breeze(12.0, R, level=0.4), 171.4, -26)
+    # labels: a soft tick as each arrow head lands, quill scratches as the letters are written
+    for l in json.load(open(os.path.join(ROOT, "video", "src", "labels.json"))):
+        step = 0.045 if l["kind"] == "title" else 0.03
+        tt = l["t0"] + (0.22 if l.get("to") else 0.05)
+        if l.get("to"):
+            put(s, S.whoosh(0.35, R, peak=0.5, f_lo=900, f_hi=4000, width=0.5, tail=0.1, air=0.6), l["t0"], -30)
+            put(s, S.clink(R, f0=R.uniform(1800, 2400), dur=0.08, bright=0.6), l["t0"] + 0.32, -30)
+        for i in range(0, len(l["text"]), 2):
+            put(s, quill(R), tt + i * step, -27, R.uniform(-0.2, 0.2))
     return s
 
 def load_voice():
@@ -191,6 +200,19 @@ def speech_env():
     for w in words: e[ns(c(w["s"]) - 0.08): ns(c(w["e"]) + 0.12)] = 1
     e = ndimage.maximum_filter1d(e, ns(0.3))
     return ndimage.uniform_filter1d(e, ns(0.15))
+
+def env_rms(x, win):
+    e = np.sqrt(ndimage.uniform_filter1d((x ** 2).mean(0), ns(win)) + 1e-12)
+    return e
+def voice_priority(v, x, sp, margin_db=10.0):
+    """While the voice is speaking, hold x at least margin_db under the voice's level (smoothed so it doesn't pump)."""
+    ev = ndimage.maximum_filter1d(env_rms(v, 0.05), ns(0.35))
+    ex = env_rms(x, 0.03)
+    need = np.minimum(1.0, ev * dbg(-margin_db) / ex)
+    g = np.where(sp > 0.05, need ** np.clip(sp, 0, 1), 1.0)
+    g = ndimage.minimum_filter1d(g, ns(0.06))            # fast attack
+    g = ndimage.uniform_filter1d(g, ns(0.18))            # gentle release
+    return x * np.minimum(g, 1.0)[None, :]
 
 def limiter(x, ceil_db=-1.2, look=0.003):
     cc = dbg(ceil_db); n = x.shape[1]
@@ -213,6 +235,8 @@ def main():
     Lv = integrated(v)
     m *= dbg((Lv - 13.0) - integrated(m))
     s *= dbg((Lv - 10.0) - integrated(s))
+    s = voice_priority(v, s, sp, margin_db=10.0)
+    m = voice_priority(v, m, sp, margin_db=14.0)
     mix = v + m + s
     g = dbg(-14.0 - integrated(mix)); mix, v, m, s = mix * g, v * g, m * g, s * g
     mix, gr = limiter(mix)

@@ -12,7 +12,7 @@ export const Thumb: React.FC = () => (
   <AbsoluteFill style={{background: '#EDE0C4'}}>
     <div style={{position: 'absolute', width: 1920, height: 1080, transform: 'scale(0.6667)', transformOrigin: '0 0'}}>
       <Paper />
-      <Hall T={100.35} keys={[{t: 0, x: -200, y: -300, z: 1.08, r: 3}]} />
+      <Hall labels={false} T={100.35} keys={[{t: 0, x: -200, y: -300, z: 1.08, r: 3}]} />
       <Grade color="#d3dade" op={0.35} />
       <Grain />
       <Vignette op={0.6} />

@@ -1,5 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Audio, staticFile, useCurrentFrame, interpolate} from 'remotion';
+import './lib/fonts';
 import {Paper, Grain, Grade, Vignette, InkBleed, inkCover, PageEdge} from './lib/fx';
 import {easeIO, prog, clamp} from './lib/ink';
 import {FPS, OFF, L, END, wt} from './timing';

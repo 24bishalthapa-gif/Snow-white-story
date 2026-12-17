@@ -5,6 +5,7 @@ import {useCurrentFrame} from 'remotion';
 import {Ink, C, Poly, E, R, Ln, Cv, rnd, clamp, lerp, easeOut, easeIn, easeIO, prog} from '../lib/ink';
 import {Stage, Layer, camAt, Key} from '../lib/cam';
 import {Puppet, LOOKS, noble, Look} from '../lib/puppet';
+import {Labels} from '../lib/labels';
 import {Scroll, Barrel, Church, House, Ring, Splinter} from '../lib/props';
 
 const FLOOR = -300, CEIL = -640, LOW = 0, SURF = 300, PITB = 560, PITL = -620, PITR = 400, NICHE_L = 440;
@@ -72,7 +73,7 @@ const Splash: React.FC<{x: number; t: number; big?: number; id: string}> = ({x, 
   );
 };
 
-export const Hall: React.FC<{T: number; keys: Key[]; grade?: boolean}> = ({T, keys}) => {
+export const Hall: React.FC<{T: number; keys: Key[]; labels?: boolean}> = ({T, keys, labels = true}) => {
   const frame = useCurrentFrame();
   const T2 = Math.floor(frame / 2) * 2 / 30 + (T - frame / 30); // time on twos for puppet motion
   const cam0 = camAt(keys, T);
@@ -95,6 +96,7 @@ export const Hall: React.FC<{T: number; keys: Key[]; grade?: boolean}> = ({T, ke
     stoneBlocks.push(<Ink key={x + '_' + y} id={'sb' + x + '_' + y} s={R(x, y, 80, 42)} sw={1.3} rough={0.8} />);
   }
   return (
+    <>
     <Stage cam={cam}>
       {/* far: St Mary's and town */}
       <Layer d={0.55}>
@@ -219,6 +221,8 @@ export const Hall: React.FC<{T: number; keys: Key[]; grade?: boolean}> = ({T, ke
         </g> : null}
       </Layer>
     </Stage>
+    {labels ? <Labels scene="hall" cam={cam} T={T} /> : null}
+    </>
   );
 };
 
