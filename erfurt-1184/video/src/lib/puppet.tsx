@@ -63,10 +63,16 @@ const Head: React.FC<{L: Look; id: string; mouth?: number}> = ({L, id, mouth = 0
       {L.beard ? <Ink id={id + 'bd'} s={Poly([-16, 6], [20, 6], [16, 26], [4, 36], [-10, 26])} fill={hair} sw={1.6} hatch={{gap: 4, ang: 80, w: 0.8}} /> : null}
       {/* almond eyes, 3/4 view facing +x */}
       <path d="M 0 -6 Q 5 -10 10 -6 Q 5 -3 0 -6 Z M 13 -6 Q 17 -9 21 -6 Q 17 -3 13 -6 Z" fill="#fbf4e4" stroke={C.ink} strokeWidth={1.3} />
-      <circle cx={6} cy={-6} r={1.7} fill={C.ink} /><circle cx={17.5} cy={-6} r={1.5} fill={C.ink} />
-      <path d="M -1 -13 Q 5 -16 10 -13 M 13 -13 Q 17 -15 21 -12" stroke={C.ink} strokeWidth={1.4} fill="none" />
+      {mouth >= 5 ? null : <><circle cx={6} cy={-6} r={1.7} fill={C.ink} /><circle cx={17.5} cy={-6} r={1.5} fill={C.ink} />
+      <path d="M -1 -13 Q 5 -16 10 -13 M 13 -13 Q 17 -15 21 -12" stroke={C.ink} strokeWidth={1.4} fill="none" /></>}
       <path d="M 12 -5 L 15 8 Q 13 10 10 9" stroke={C.ink} strokeWidth={1.5} fill="none" />
-      <path d={`M 6 ${15 - mouth} Q 11 ${16 + mouth * 2} 16 ${15 - mouth}`} stroke={C.madderD} strokeWidth={1.7} fill="none" />
+      {mouth >= 5 ? (
+        <g>
+          <ellipse cx={11} cy={18} rx={4.6} ry={6.5} fill="#3a1410" stroke={C.ink} strokeWidth={1.3} />
+          <path d="M -2 -17 Q 5 -23 11 -17 M 12 -17 Q 17 -22 22 -16" stroke={C.ink} strokeWidth={1.6} fill="none" />
+          <circle cx={6} cy={-4.6} r={1.3} fill={C.ink} /><circle cx={17.5} cy={-4.6} r={1.2} fill={C.ink} />
+        </g>
+      ) : <path d={`M 6 ${15 - mouth} Q 11 ${16 + mouth * 2} 16 ${15 - mouth}`} stroke={C.madderD} strokeWidth={1.7} fill="none" />}
       {hat(L, id)}
     </g>
   );

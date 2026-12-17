@@ -10,6 +10,7 @@ import {Scroll, Barrel, Church, House, Ring, Splinter} from '../lib/props';
 
 const FLOOR = -300, CEIL = -640, LOW = 0, SURF = 300, PITB = 560, PITL = -620, PITR = 400, NICHE_L = 440;
 const SEGW = 127, NSEG = 9;
+let SHOCK = false;
 const SAG0 = 97.3, FALL0 = 99.55, LAND1 = 100.95, BREAK2 = 104.1, X0 = -130;
 
 type Seg = {dx: number; dy: number; rot: number};
@@ -73,7 +74,8 @@ const Splash: React.FC<{x: number; t: number; big?: number; id: string}> = ({x, 
   );
 };
 
-export const Hall: React.FC<{T: number; keys: Key[]; labels?: boolean}> = ({T, keys, labels = true}) => {
+export const Hall: React.FC<{T: number; keys: Key[]; labels?: boolean; shock?: boolean}> = ({T, keys, labels = true, shock = false}) => {
+  SHOCK = shock;
   const frame = useCurrentFrame();
   const T2 = Math.floor(frame / 2) * 2 / 30 + (T - frame / 30); // time on twos for puppet motion
   const cam0 = camAt(keys, T);
@@ -230,8 +232,9 @@ function niche(T: number, T2: number) {
   const clinging = T > SAG0;
   const henryIn = T > 58.4 || T > 140;
   const conradIn = T > 61.3 || T > 140;
-  const hP = clinging ? {la: 165, le: 15, ra: -25, re: -10, hd: -8} : {sit: true, ra: 18, re: 30};
-  const cP = clinging ? {la: 160, le: 20, ra: -20, re: -15, hd: 6} : {sit: true, ra: 10, re: 50};
+  const hP0 = clinging ? {la: 165, le: 15, ra: -25, re: -10, hd: -8} : {sit: true, ra: 18, re: 30};
+  const cP0 = clinging ? {la: 160, le: 20, ra: -20, re: -15, hd: 6} : {sit: true, ra: 10, re: 50};
+  const hP = SHOCK ? {...hP0, mouth: 6} : hP0, cP = SHOCK ? {...cP0, mouth: 6} : cP0;
   const slide = (t0: number) => easeOut(prog(T, t0, t0 + 0.5));
   return (
     <g>
@@ -265,9 +268,9 @@ function person(p: Person, T: number, Tg: number, argue: boolean, freeze: boolea
     const dir = R0() > 0.5 ? 1 : -1;
     rot = dir * (8 + R0() * 18) * easeOut(prog(T, SAG0, SAG0 + 0.4)) + dir * (60 + R0() * 40) * easeIO(pf);
     py += (pivotUp - 30) * easeIn(pf) * (1 - prog(T, BREAK2, BREAK2 + 0.2));
-    P = {la: 120 + R0() * 50, ra: 140 + R0() * 40, le: -20, re: -30, hd: -15};
+    P = {la: 120 + R0() * 50, ra: 140 + R0() * 40, le: -20, re: -30, hd: -15, mouth: SHOCK ? 6 : 0};
     const pin = prog(T, BREAK2 + 0.9, BREAK2 + 1.2);
-    if (pin > 0) { rot = lerp(rot, (R0() - 0.5) * 30, pin); py = lerp(py, SURF + 24 + R0() * 30, pin); P = {la: 150 + Math.sin(Tg * 5 + p.i) * 25, ra: 160 + Math.cos(Tg * 4 + p.i) * 20, hd: -12}; }
+    if (pin > 0) { rot = lerp(rot, (R0() - 0.5) * 30, pin); py = lerp(py, SURF + 24 + R0() * 30, pin); P = {la: 150 + Math.sin(Tg * 5 + p.i) * 25, ra: 160 + Math.cos(Tg * 4 + p.i) * 20, hd: -12, mouth: SHOCK ? 6 : 0}; }
     if (T > BREAK2 + 3.5 && p.row === 0) return null; // keep the pit readable
   }
   return (
