@@ -1,5 +1,7 @@
 # Notes for Claude: the owner's preferences for videos in this repo
 
+For any new history video, Short, thumbnail or upload kit, follow the skill in `.claude/skills/history-video/SKILL.md`, and use `erfurt-1184/` as the working template.
+
 ## Humour
 - No stock "AI-style" gag jokes, like the belly-and-popping-belt analogy in the Beer Flood short. The owner dislikes these.
 - Analogies should come from the subject itself and be explained plainly. They should not be cartoon body or slapstick gags.
