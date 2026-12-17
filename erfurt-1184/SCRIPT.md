@@ -1,5 +1,8 @@
 # The Floor at Erfurt (1184) — script and style
 
+> **Now a long-form video:** 1920x1080, 30 fps, 3:04, with no burned-in captions. The project is in `video/` (Remotion + rough.js), the soundtrack in `audio/`, the voice timing in `voice/`, and the thumbnail and an optional subtitle file in `release/`. Rebuild with `cd video && npm i && node scripts/render.mjs Erfurt out/picture.mp4`, then `python3 ../audio/erfurt_audio.py` and mux.
+
+
 Working title: **"The Peace Talks That Fell Through"**
 Format: vertical 1080x1920, 30 fps. Target length 2:20–3:10, depending on your read.
 Narration: ~525 words. At a brisk 3.7 words/s that is ~2:20; at a calm documentary pace (~2.8 words/s) it is ~3:05.
