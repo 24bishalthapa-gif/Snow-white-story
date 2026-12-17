@@ -2,21 +2,22 @@
 // stamped letter by letter (each letter lands with a small overshoot, gold ink drying to its colour),
 // and a quill underline swashes under it. Positions are given in world space and follow the camera.
 import React from 'react';
-import {AbsoluteFill} from 'remotion';
+import {AbsoluteFill, useVideoConfig} from 'remotion';
 import {Cam} from './cam';
 import {C, clamp, easeOut, easeIO} from './ink';
 import {FELL, FELL_SC} from './fonts';
 import ALL from '../labels.json';
+import SHORT from '../labels_short.json';
 
 type Lab = {scene: string; t0: number; t1: number; kind: 'name' | 'title' | 'note'; text: string; sub?: string; subT?: number;
   at: [number, number]; to?: [number, number]; d?: number; screen?: boolean; color?: string};
 const COL: Record<string, string> = {madder: C.madder, woad: C.woad, verd: '#3f6a3a', ink: C.ink};
 const back = (t: number) => { const c1 = 1.9, c3 = c1 + 1; t = clamp(t); return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
 
-export const toScreen = (cam: Cam, p: [number, number], d = 1): [number, number] => {
+export const toScreen = (cam: Cam, p: [number, number], d = 1, W = 1920, H = 1080): [number, number] => {
   const s = 1 + (cam.z - 1) * d, r = (cam.r * Math.min(d, 1) * Math.PI) / 180;
   const x = (p[0] - cam.x * d) * s, y = (p[1] - cam.y * d) * s;
-  return [960 + x * Math.cos(r) - y * Math.sin(r), 540 + x * Math.sin(r) + y * Math.cos(r)];
+  return [W / 2 + x * Math.cos(r) - y * Math.sin(r), H / 2 + x * Math.sin(r) + y * Math.cos(r)];
 };
 const halo = (w: number, c = 'rgba(237,224,196,0.96)') => [...Array(12)].map((_, i) => { const a = (i / 12) * Math.PI * 2; return `${(Math.cos(a) * w).toFixed(1)}px ${(Math.sin(a) * w).toFixed(1)}px 0 ${c}`; }).join(',') + ', 0 3px 10px rgba(30,23,18,0.35)';
 
@@ -35,10 +36,11 @@ const Letters: React.FC<{text: string; T: number; t0: number; step: number; colo
 );
 
 const One: React.FC<{L: Lab; cam: Cam; T: number}> = ({L, cam, T}) => {
+  const {width: W, height: H} = useVideoConfig();
   if (T < L.t0 || T > L.t1) return null;
   const out = 1 - easeIO(clamp((T - (L.t1 - 0.3)) / 0.3));
-  const A = L.screen ? L.at : toScreen(cam, L.at, L.d ?? 1);
-  const B = L.to ? (L.screen ? L.to : toScreen(cam, L.to, L.d ?? 1)) : null;
+  const A = L.screen ? L.at : toScreen(cam, L.at, L.d ?? 1, W, H);
+  const B = L.to ? (L.screen ? L.to : toScreen(cam, L.to, L.d ?? 1, W, H)) : null;
   const color = COL[L.color ?? (L.kind === 'name' ? 'madder' : 'ink')];
   const size = L.kind === 'title' ? 92 : L.kind === 'name' ? 60 : 50;
   const step = L.kind === 'title' ? 0.045 : 0.03;
@@ -64,7 +66,7 @@ const One: React.FC<{L: Lab; cam: Cam; T: number}> = ({L, cam, T}) => {
     const head = `M ${B[0] - Math.cos(ang - 0.45) * hl} ${B[1] - Math.sin(ang - 0.45) * hl} L ${B[0]} ${B[1]} L ${B[0] - Math.cos(ang + 0.45) * hl} ${B[1] - Math.sin(ang + 0.45) * hl}`;
     const d = `M ${A[0]} ${A[1]} Q ${cx} ${cy} ${B[0]} ${B[1]}`;
     arrow = (
-      <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, opacity: out}}>
+      <svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: out}}>
         <path d={d} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - p} stroke="rgba(237,224,196,0.9)" strokeWidth={9} fill="none" strokeLinecap="round" />
         <path d={d} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - p} stroke={C.ink} strokeWidth={3.6} fill="none" strokeLinecap="round" />
         {hp > 0.01 ? <><path d={head} stroke="rgba(237,224,196,0.9)" strokeWidth={9} fill="none" strokeLinecap="round" strokeLinejoin="round" /><path d={head} stroke={C.ink} strokeWidth={4} fill="none" strokeLinecap="round" strokeLinejoin="round" /></> : null}
@@ -91,8 +93,11 @@ const One: React.FC<{L: Lab; cam: Cam; T: number}> = ({L, cam, T}) => {
   );
 };
 
-export const Labels: React.FC<{scene: string; cam: Cam; T: number}> = ({scene, cam, T}) => (
+export const Labels: React.FC<{scene: string; cam: Cam; T: number}> = ({scene, cam, T}) => {
+  const {width, height} = useVideoConfig();
+  return (
   <AbsoluteFill style={{pointerEvents: 'none'}}>
-    {(ALL as Lab[]).filter((l) => l.scene === scene).map((l, i) => <One key={i} L={l} cam={cam} T={T} />)}
+    {((height > width ? SHORT : ALL) as Lab[]).filter((l) => l.scene === scene).map((l, i) => <One key={i} L={l} cam={cam} T={T} />)}
   </AbsoluteFill>
-);
+  );
+};

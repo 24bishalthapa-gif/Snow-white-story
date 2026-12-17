@@ -9,10 +9,13 @@ import sfx_gen as S
 import instruments as I
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-OFF = 1.0
+SHORT = os.environ.get("SHORT") == "1"          # vertical Short: no lead-in, ends after "for them."
+OFF = 0.0 if SHORT else 1.0
 TIM = json.load(open(os.path.join(ROOT, "voice", "timing.json")))
 words = TIM["words"]
-END_T = words[-1]["e"] + 3.2
+_them = next(w for w in words if w["s"] > 172 and w["w"].lower().strip(".,") == "them")
+VCUT = _them["e"] + 0.45 if SHORT else None      # the voice is cut before the last line
+END_T = _them["e"] + 1.4 if SHORT else words[-1]["e"] + 3.2
 DUR = math.ceil((END_T + OFF) * 30) / 30
 N = ns(DUR)
 R = rng(1184)
@@ -178,7 +181,7 @@ def build_sfx():
     # end
     put(s, S.breeze(12.0, R, level=0.4), 171.4, -26)
     # labels: a soft tick as each arrow head lands, quill scratches as the letters are written
-    for l in json.load(open(os.path.join(ROOT, "video", "src", "labels.json"))):
+    for l in json.load(open(os.path.join(ROOT, "video", "src", "labels_short.json" if SHORT else "labels.json"))):
         step = 0.045 if l["kind"] == "title" else 0.03
         tt = l["t0"] + (0.22 if l.get("to") else 0.05)
         if l.get("to"):
@@ -237,15 +240,17 @@ def main():
     s *= dbg((Lv - 10.0) - integrated(s))
     s = voice_priority(v, s, sp, margin_db=10.0)
     m = voice_priority(v, m, sp, margin_db=14.0)
+    if SHORT:
+        k = ns(VCUT); v[:, k:] *= np.clip(1 - np.arange(N - k) / ns(0.15), 0, 1)[None, :]
     mix = v + m + s
     g = dbg(-14.0 - integrated(mix)); mix, v, m, s = mix * g, v * g, m * g, s * g
     mix, gr = limiter(mix)
     fade = np.ones(N); fade[-ns(1.0):] = np.linspace(1, 0, ns(1.0)) ** 2; mix *= fade[None, :]
     out = os.path.join(HERE, "out"); os.makedirs(out, exist_ok=True)
-    write_wav(os.path.join(out, "mix.wav"), mix)
-    for k, x in [("voice", v), ("music", m), ("sfx", s)]: write_wav(os.path.join(out, f"stem_{k}.wav"), x)
+    write_wav(os.path.join(out, "short_mix.wav" if SHORT else "mix.wav"), mix)
+    for k, x in ([] if SHORT else [("voice", v), ("music", m), ("sfx", s)]): write_wav(os.path.join(out, f"stem_{k}.wav"), x)
     rep = f"mix {integrated(mix):.1f} LUFS, true peak {true_peak(mix):.1f} dBTP, limiter max GR {-20 * np.log10(gr.min()):.1f} dB; voice {integrated(v):.1f}, music {integrated(m):.1f}, sfx {integrated(s):.1f}; {mix.shape[1] / SR:.3f} s"
-    print(rep); open(os.path.join(out, "report.txt"), "w").write(rep + "\n")
+    print(rep); open(os.path.join(out, "short_report.txt" if SHORT else "report.txt"), "w").write(rep + "\n")
 
 if __name__ == "__main__":
     main()

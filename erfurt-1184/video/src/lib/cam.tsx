@@ -1,5 +1,6 @@
 // Camera: keyed moves (hold, then an eased move to the next key) and parallax layers.
 import React, {createContext, useContext} from 'react';
+import {useVideoConfig} from 'remotion';
 import {lerp, easeOut, easeIO, easeIn, clamp} from './ink';
 export type Cam = {x: number; y: number; z: number; r: number};
 export type Key = {t: number; d?: number; x: number; y: number; z: number; r?: number; e?: 'o' | 'io' | 'in'};
@@ -18,15 +19,20 @@ export function camAt(keys: Key[], t: number): Cam {
   return c;
 }
 const Ctx = createContext<Cam>({x: 0, y: 0, z: 1, r: 0});
-export const Stage: React.FC<{cam: Cam; children: React.ReactNode}> = ({cam, children}) => (
-  <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{position: 'absolute', inset: 0, overflow: 'hidden'}}>
-    <Ctx.Provider value={cam}>{children}</Ctx.Provider>
-  </svg>
-);
+export const Stage: React.FC<{cam: Cam; children: React.ReactNode}> = ({cam, children}) => {
+  const {width: W, height: H} = useVideoConfig();
+  return (
+    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', inset: 0, overflow: 'hidden'}}>
+      <Ctx.Provider value={cam}>{children}</Ctx.Provider>
+    </svg>
+  );
+};
+export const useVertical = () => { const {width, height} = useVideoConfig(); return height > width; };
 // d = 1 moves with the world; d < 1 is further away (moves and zooms less); d > 1 is foreground.
 export const Layer: React.FC<{d?: number; children: React.ReactNode; op?: number}> = ({d = 1, children, op}) => {
   const c = useContext(Ctx);
+  const {width: W, height: H} = useVideoConfig();
   const s = 1 + (c.z - 1) * d;
-  return <g opacity={op} transform={`translate(960 540) rotate(${c.r * Math.min(d, 1)}) scale(${s}) translate(${-c.x * d} ${-c.y * d})`}>{children}</g>;
+  return <g opacity={op} transform={`translate(${W / 2} ${H / 2}) rotate(${c.r * Math.min(d, 1)}) scale(${s}) translate(${-c.x * d} ${-c.y * d})`}>{children}</g>;
 };
 export const useCam = () => useContext(Ctx);

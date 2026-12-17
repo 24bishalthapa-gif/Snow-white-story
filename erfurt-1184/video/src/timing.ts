@@ -8,3 +8,6 @@ export const TOTAL_FRAMES = Math.ceil((END + OFF) * FPS);
 const W = T.words.map((w: any) => ({w: w.w.toLowerCase().replace(/[^a-z0-9]/g, ''), s: w.s, e: w.e}));
 // time of the first word matching `w` at or after voice time `after`
 export const wt = (w: string, after = 0) => { const x = W.find((q) => q.s >= after - 0.01 && q.w === w); if (!x) throw new Error('word ' + w + ' after ' + after); return x.s; };
+// the vertical Short: no lead-in, ends after "The building did it for them."
+export const SHORT_END = wt('them', 172) + 1.4;
+export const SHORT_FRAMES = Math.ceil(SHORT_END * FPS);

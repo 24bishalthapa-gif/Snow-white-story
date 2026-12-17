@@ -2,7 +2,9 @@
 import numpy as np
 from PIL import Image
 from scipy import ndimage
-W,H=1920,1080
+import sys
+W,H=(1080,1920) if len(sys.argv)>1 and sys.argv[1]=='v' else (1920,1080)
+SUF='_v' if W<H else ''
 r=np.random.default_rng(7)
 def blob(scale,amp):
     n=r.standard_normal((H//scale+2,W//scale+2))
@@ -30,8 +32,8 @@ for _ in range(14):
 yy,xx=np.mgrid[:H,:W]; v=np.hypot((xx-W/2)/(W/2),(yy-H/2)/(H/2)); base-=np.clip(v-0.55,0,None)**2*0.35
 vel=np.array([237,224,196])/255
 img=np.clip(vel[None,None,:]*(1+base[...,None])*np.array([1,0.995,0.98]),0,1)
-Image.fromarray((img*255).astype(np.uint8)).save("public/vellum.jpg",quality=92)
+Image.fromarray((img*255).astype(np.uint8)).save(f"public/vellum{SUF}.jpg",quality=92)
 # multiply grain overlay (white = no change)
 g=np.clip(1+base*0.55,0,1)
-Image.fromarray((np.stack([g,g*0.995,g*0.98],-1)*255).astype(np.uint8)).save("public/grain.jpg",quality=92)
+Image.fromarray((np.stack([g,g*0.995,g*0.98],-1)*255).astype(np.uint8)).save(f"public/grain{SUF}.jpg",quality=92)
 print("ok")

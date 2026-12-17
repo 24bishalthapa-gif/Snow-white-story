@@ -2,7 +2,7 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {Ink, C, Poly, E, R, Ln, Cv, Pt, rnd, clamp, lerp, easeOut, easeIn, easeIO, prog} from '../lib/ink';
-import {Stage, Layer, camAt, Key} from '../lib/cam';
+import {Stage, Layer, camAt, Key, useVertical} from '../lib/cam';
 import {Puppet, LOOKS, noble, Sword} from '../lib/puppet';
 import {Labels} from '../lib/labels';
 import {Crown, Shield, Flame, House, Church, Horse, Candle, Ring, Scroll} from '../lib/props';
@@ -23,7 +23,11 @@ export const PageFrame: React.FC<{w?: number; h?: number; id: string}> = ({w = 1
 const SWX = [40, 130, 225, 320, 410, 505, 600, 690];
 export const Opening: React.FC<{T: number; reprise?: boolean}> = ({T, reprise}) => {
   const f = useCurrentFrame(); const T2 = useT2(T);
-  const keys: Key[] = reprise
+  const V = useVertical();
+  const keys: Key[] = V ? (reprise
+    ? [{t: 0, x: 100, y: 120, z: 1.4}, {t: 165.1, d: 4.6, x: 600, y: 110, z: 1.4, e: 'io'}, {t: 169.8, d: 1.3, x: 380, y: 40, z: 0.95, e: 'io'}]
+    : [{t: -2, x: -617, y: -165, z: 3.0}, {t: 0.5, d: 4.6, x: -540, y: -60, z: 1.15, e: 'io'}, {t: 5.4, d: 1.8, x: 200, y: -20, z: 1.0, e: 'io'}, {t: 7.3, d: 1.3, x: 520, y: 40, z: 1.5, e: 'io'}, {t: 10.3, d: 1.0, x: 380, y: 40, z: 1.1, e: 'io'}])
+    : reprise
     ? [{t: 0, x: -120, y: 120, z: 1.55}, {t: 165.1, d: 4.6, x: 560, y: 110, z: 1.55, e: 'io'}, {t: 169.8, d: 1.3, x: 330, y: 40, z: 1.0, e: 'io'}]
     : [{t: -2, x: -617, y: -165, z: 3.0}, {t: 0.5, d: 4.6, x: -60, y: -20, z: 1.0, e: 'io'}, {t: 7.3, d: 1.3, x: 470, y: 60, z: 1.7, e: 'io'}, {t: 10.3, d: 1.0, x: 300, y: 60, z: 1.15, e: 'io'}];
   const cam = camAt(keys, T);
@@ -68,7 +72,9 @@ export const Opening: React.FC<{T: number; reprise?: boolean}> = ({T, reprise}) 
 // ---------------- B: Erfurt and young Henry ----------------
 export const Erfurt: React.FC<{T: number}> = ({T}) => {
   const f = useCurrentFrame();
-  const keys: Key[] = [{t: 0, x: -360, y: -120, z: 0.82}, {t: 13.1, d: 1.7, x: -380, y: -100, z: 0.92, e: 'io'}, {t: 14.8, d: 1.1, x: 520, y: 20, z: 1.05, e: 'io'},
+  const V = useVertical();
+  const keys: Key[] = V ? [{t: 0, x: -400, y: -60, z: 0.9}, {t: 13.1, d: 1.7, x: -420, y: -40, z: 0.98, e: 'io'}, {t: 14.8, d: 1.1, x: 610, y: 150, z: 1.0, e: 'io'},
+    {t: 18.0, d: 1.0, x: 700, y: -60, z: 0.95, e: 'io'}, {t: 20.7, d: 1.0, x: 607, y: 110, z: 2.6, e: 'io'}] : [{t: 0, x: -360, y: -120, z: 0.82}, {t: 13.1, d: 1.7, x: -380, y: -100, z: 0.92, e: 'io'}, {t: 14.8, d: 1.1, x: 520, y: 20, z: 1.05, e: 'io'},
     {t: 18.0, d: 1.0, x: 640, y: -90, z: 0.95, e: 'io'}, {t: 20.7, d: 1.0, x: 610, y: 30, z: 2.4, e: 'io'}];
   const cam = camAt(keys, T);
   const roundel = easeOut(prog(T, 18.0, 18.5));
@@ -111,7 +117,8 @@ export const Erfurt: React.FC<{T: number}> = ({T}) => {
 // ---------------- C: the two rivals ----------------
 export const Rivals: React.FC<{T: number}> = ({T}) => {
   const T2 = useT2(T);
-  const keys: Key[] = [{t: 0, x: -600, y: 30, z: 1.42}, {t: 22.6, d: 4.5, x: -640, y: 20, z: 1.52}, {t: 27.9, d: 1.0, x: 600, y: 30, z: 1.42, e: 'io'}, {t: 30.9, d: 1.5, x: 0, y: 30, z: 0.86, e: 'io'}];
+  const V = useVertical();
+  const keys: Key[] = V ? [{t: 0, x: -640, y: 100, z: 1.2}, {t: 22.6, d: 4.5, x: -660, y: 90, z: 1.28}, {t: 27.9, d: 1.0, x: 640, y: 100, z: 1.2, e: 'io'}, {t: 30.9, d: 1.5, x: 620, y: 90, z: 1.05, e: 'io'}] : [{t: 0, x: -600, y: 30, z: 1.42}, {t: 22.6, d: 4.5, x: -640, y: 20, z: 1.52}, {t: 27.9, d: 1.0, x: 600, y: 30, z: 1.42, e: 'io'}, {t: 30.9, d: 1.5, x: 0, y: 30, z: 0.86, e: 'io'}];
   const cam = camAt(keys, T);
   const raiseC = T > 27.0, raiseL = T > 31.5;
   return (
@@ -143,7 +150,8 @@ export const Rivals: React.FC<{T: number}> = ({T}) => {
 // ---------------- D: the map ----------------
 const VIL: Pt[] = [[-520, -180], [-300, 160], [-120, -60], [80, 200], [180, -220], [360, 60], [560, -120], [-40, 330], [-700, 220], [700, 260]];
 export const MapScene: React.FC<{T: number}> = ({T}) => {
-  const cam = camAt([{t: 0, x: 0, y: 20, z: 0.95}, {t: 33.1, d: 4.6, x: 0, y: 20, z: 1.18, e: 'io'}], T);
+  const V = useVertical();
+  const cam = camAt(V ? [{t: 0, x: 0, y: 20, z: 0.72}, {t: 33.1, d: 4.6, x: 0, y: 20, z: 0.84, e: 'io'}] : [{t: 0, x: 0, y: 20, z: 0.95}, {t: 33.1, d: 4.6, x: 0, y: 20, z: 1.18, e: 'io'}], T);
   const pr = easeIO(prog(T, 33.2, 37.4)), pb = easeIO(prog(T, 33.5, 37.6));
   const blob = (cx: number, r: number, seed: number) => { const R0 = rnd(seed); return [...Array(36)].map((_, i): Pt => { const a = (i / 36) * Math.PI * 2; const rr = r * (0.85 + R0() * 0.3); return [cx + Math.cos(a) * rr, Math.sin(a) * rr * 0.8]; }); };
   const rr = pr * 880, rb = pb * 880;
@@ -179,7 +187,8 @@ export const MapScene: React.FC<{T: number}> = ({T}) => {
 export const Seal: React.FC<{T: number}> = ({T}) => {
   const f = useCurrentFrame();
   const ST = 40.85; // stamp lands
-  const cam0 = camAt([{t: 0, x: 0, y: 0, z: 1.0}, {t: 38.0, d: 2.4, x: 0, y: 20, z: 1.1, e: 'io'}, {t: 42.3, d: 1.2, x: 0, y: 0, z: 0.9, e: 'io'}], T);
+  const V = useVertical();
+  const cam0 = camAt(V ? [{t: 0, x: 60, y: 0, z: 1.15}, {t: 38.0, d: 2.4, x: 80, y: 20, z: 1.25, e: 'io'}, {t: 42.3, d: 1.2, x: 0, y: 0, z: 1.0, e: 'io'}] : [{t: 0, x: 0, y: 0, z: 1.0}, {t: 38.0, d: 2.4, x: 0, y: 20, z: 1.1, e: 'io'}, {t: 42.3, d: 1.2, x: 0, y: 0, z: 0.9, e: 'io'}], T);
   const cam = {...cam0, y: cam0.y + shakeOf(T, ST, 10, f)};
   const armY = T < 40.3 ? -760 : T < ST ? lerp(-760, -150, easeIn(prog(T, 40.3, ST))) : T < 41.6 ? -150 - easeOut(prog(T, 41.2, 41.6)) * 0 : lerp(-150, -900, easeIO(prog(T, 41.6, 42.3)));
   const stamped = T > ST;
@@ -265,7 +274,8 @@ export const Beam: React.FC<{T: number}> = ({T}) => {
 // ---------------- the pit, as a chronicler's diagram ----------------
 export const Diagram: React.FC<{T: number}> = ({T}) => {
   const T2 = useT2(T);
-  const cam = camAt([{t: 0, x: 0, y: 0, z: 0.92}, {t: 113.2, d: 2.5, x: 0, y: 10, z: 0.98, e: 'io'}, {t: 120.2, d: 1.2, x: 0, y: 90, z: 1.18, e: 'io'}, {t: 128.0, d: 1.0, x: 0, y: 0, z: 0.98, e: 'io'}], T);
+  const V = useVertical();
+  const cam = V ? camAt([{t: 0, x: 0, y: 40, z: 0.92}, {t: 113.2, d: 2.5, x: 0, y: 40, z: 0.95, e: 'io'}, {t: 120.2, d: 1.2, x: 0, y: 120, z: 1.05, e: 'io'}, {t: 128.0, d: 1.0, x: 0, y: 40, z: 0.95, e: 'io'}], T) : camAt([{t: 0, x: 0, y: 0, z: 0.92}, {t: 113.2, d: 2.5, x: 0, y: 10, z: 0.98, e: 'io'}, {t: 120.2, d: 1.2, x: 0, y: 90, z: 1.18, e: 'io'}, {t: 128.0, d: 1.0, x: 0, y: 0, z: 0.98, e: 'io'}], T);
   const W = 420, TOP = -300, SURF = -40, BOT = 340;
   const ticks = Math.floor(clamp(prog(T, 115.5, 116.4)) * 13);
   const sludge = easeIO(prog(T, 116.4, 117.1));
@@ -346,7 +356,8 @@ export const RingSink: React.FC<{T: number}> = ({T}) => {
 
 // ---------------- the count of the dead ----------------
 export const Tally: React.FC<{T: number}> = ({T}) => {
-  const cam = camAt([{t: 0, x: 0, y: -170, z: 1.3}, {t: 136.7, d: 1.8, x: 0, y: -150, z: 1.15, e: 'io'}, {t: 139.1, d: 1.0, x: 0, y: 150, z: 1.15, e: 'io'}, {t: 145.4, d: 2.0, x: 0, y: 20, z: 0.84, e: 'io'}], T);
+  const V = useVertical();
+  const cam = V ? camAt([{t: 0, x: 0, y: -210, z: 0.66}, {t: 136.7, d: 1.8, x: 0, y: -210, z: 0.7}, {t: 139.4, d: 1.0, x: -480, y: 370, z: 1.25, e: 'io'}, {t: 141.7, d: 0.6, x: 0, y: 370, z: 1.25, e: 'io'}, {t: 143.6, d: 0.6, x: 480, y: 370, z: 1.25, e: 'io'}, {t: 145.4, d: 2, x: 480, y: 350, z: 1.12}], T) : camAt([{t: 0, x: 0, y: -170, z: 1.3}, {t: 136.7, d: 1.8, x: 0, y: -150, z: 1.15, e: 'io'}, {t: 139.1, d: 1.0, x: 0, y: 150, z: 1.15, e: 'io'}, {t: 145.4, d: 2.0, x: 0, y: 20, z: 0.84, e: 'io'}], T);
   const n = Math.floor(clamp(prog(T, 136.8, 138.5)) * 60);
   const marks = [];
   for (let i = 0; i < n; i++) {
@@ -383,7 +394,8 @@ export const Tally: React.FC<{T: number}> = ({T}) => {
 // ---------------- the road out of Erfurt at dawn ----------------
 export const Dawn: React.FC<{T: number}> = ({T}) => {
   const T2 = useT2(T);
-  const cam = camAt([{t: 0, x: 0, y: -60, z: 1.0}, {t: 162.6, d: 2.6, x: 120, y: -60, z: 1.06, e: 'io'}], T);
+  const V = useVertical();
+  const cam = V ? camAt([{t: 0, x: -60, y: -60, z: 1.0}, {t: 162.6, d: 2.6, x: 60, y: -40, z: 1.05, e: 'io'}], T) : camAt([{t: 0, x: 0, y: -60, z: 1.0}, {t: 162.6, d: 2.6, x: 120, y: -60, z: 1.06, e: 'io'}], T);
   const p = prog(T, 162.4, 165.4);
   return (
     <>
