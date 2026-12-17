@@ -92,3 +92,28 @@ export const ThumbC: React.FC = () => (
     <Arrow a={[470, 330]} c={[560, 470]} b={[575, 585]} />
   </AbsoluteFill>
 );
+
+// Shorts cover (1080x1920): the collapse in full cutaway. "TOILET KILLED 60 PEOPLE"
+export const ThumbShort: React.FC = () => (
+  <AbsoluteFill style={{background: '#EDE0C4', overflow: 'hidden'}}>
+    <div style={{position: 'absolute', inset: 0, filter: 'saturate(1.35) contrast(1.12)'}}>
+      <Paper />
+      <Hall labels={false} shock T={100.55} keys={[{t: 0, x: 0, y: -560, z: 0.88, r: 2}]} />
+      <Grade color="#d6dcdf" op={0.3} />
+      <Grain op={0.8} />
+      <Vignette op={0.7} />
+    </div>
+    <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 1000, background: 'linear-gradient(180deg, rgba(237,224,196,0.92) 62%, rgba(237,224,196,0) 100%)'}} />
+    <Big x={70} y={290} size={250} rot={-3}>TOILET</Big>
+    <Big x={84} y={520} size={250} rot={-3}><span style={{color: RED}}>KILLED</span></Big>
+    <Big x={96} y={750} size={210} rot={-3}><span style={{color: YEL}}>60</span> PEOPLE</Big>
+    <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+      {(() => { const a = [880, 1010], c = [1000, 1240], b = [770, 1600]; const ang = Math.atan2(b[1] - c[1], b[0] - c[0]), L = 46;
+        const head = `M ${b[0] - Math.cos(ang - 0.5) * L} ${b[1] - Math.sin(ang - 0.5) * L} L ${b[0]} ${b[1]} L ${b[0] - Math.cos(ang + 0.5) * L} ${b[1] - Math.sin(ang + 0.5) * L}`;
+        const d = `M ${a[0]} ${a[1]} Q ${c[0]} ${c[1]} ${b[0]} ${b[1]}`;
+        return <>{[d, head].map((p, i) => <path key={'o' + i} d={p} stroke={INK} strokeWidth={22} fill="none" strokeLinecap="round" strokeLinejoin="round" />)}
+          {[d, head].map((p, i) => <path key={'i' + i} d={p} stroke={RED} strokeWidth={12} fill="none" strokeLinecap="round" strokeLinejoin="round" />)}</>; })()}
+    </svg>
+    <div style={{position: 'absolute', left: 70, bottom: 300, fontFamily: 'Frak', fontSize: 110, color: RED, WebkitTextStroke: `7px ${INK}`, paintOrder: 'stroke fill', transform: 'rotate(-4deg)'}}>1184</div>
+  </AbsoluteFill>
+);
