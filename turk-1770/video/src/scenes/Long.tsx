@@ -144,9 +144,10 @@ export const Machine: React.FC<{T: number}> = ({T}) => {
   const tLater = L[8], tTurk = wt('turk', L[8]);
   const cam = camAt([
     {t: L[8] - 1, x: 0, y: -120, z: 0.6}, {t: L[9], d: 1.6, x: 0, y: -150, z: 0.72, e: 'io'},
-    {t: L[10], d: 1.2, x: 200, y: -60, z: 0.9, e: 'io'},
-    {t: L[11], d: 1.2, x: -40, y: 80, z: 1.25, e: 'io'},
-    {t: L[12], d: 1.2, x: -200, y: 80, z: 1.4, e: 'io'},
+    {t: L[9] + 1.7, d: L[10] - L[9] - 1.8, x: 40, y: -190, z: 0.84, e: 'io'},
+    {t: L[10], d: 1.2, x: 200, y: -60, z: 0.9, e: 'io'}, {t: L[10] + 1.3, d: L[11] - L[10] - 1.4, x: 240, y: -80, z: 0.98, e: 'io'},
+    {t: L[11], d: 1.2, x: -40, y: 80, z: 1.25, e: 'io'}, {t: L[11] + 1.3, d: L[12] - L[11] - 1.4, x: -80, y: 90, z: 1.34, e: 'io'},
+    {t: L[12], d: 1.2, x: -200, y: 80, z: 1.4, e: 'io'}, {t: L[12] + 1.3, d: L[13] - L[12] - 1.4, x: -230, y: 90, z: 1.52, e: 'io'},
     {t: L[13], d: 1.2, x: 0, y: -220, z: 1.3, e: 'io'},
     {t: L[14], d: 1.2, x: 120, y: -120, z: 0.95, e: 'io'},
     {t: L[15], d: 1.0, x: -200, y: -160, z: 1.1, e: 'io'},
@@ -422,7 +423,7 @@ export const Ship: React.FC<{T: number; night?: boolean; scene?: string; a?: num
 };
 export const Poe: React.FC<{T: number}> = ({T}) => {
   const T2 = useT2(T);
-  const cam = camAt([{t: L[26] - 1, x: 0, y: -120, z: 1.0}, {t: L[26], d: 4, x: 60, y: -140, z: 1.15, e: 'io'}, {t: L[27], d: 0.5, x: 240, y: -70, z: 1.9, e: 'o'}], T);
+  const cam = camAt([{t: L[26] - 1, x: 0, y: -120, z: 1.0}, {t: L[26], d: 4, x: 60, y: -140, z: 1.15, e: 'io'}, {t: L[26] + 4.1, d: L[27] - L[26] - 4.2, x: 110, y: -150, z: 1.28, e: 'io'}, {t: L[27], d: 0.5, x: 240, y: -70, z: 1.9, e: 'o'}], T);
   const write = T > L[26] + 1.5 && T < L[27];
   return (
     <>
@@ -456,7 +457,7 @@ export const Cutaway: React.FC<{T: number}> = ({T}) => {
   const cam = camAt([
     {t: L[28] - 1, x: 0, y: -100, z: 0.8}, {t: L[28], d: 2.4, x: 0, y: 60, z: 1.15, e: 'io'},
     {t: L[29], d: 1.2, x: -190, y: 80, z: 1.5, e: 'io'},
-    {t: L[30], d: 1.2, x: 0, y: 60, z: 1.1, e: 'io'},
+    {t: L[30], d: 1.2, x: 0, y: 60, z: 1.1, e: 'io'}, {t: L[30] + 1.3, d: L[31] - L[30] - 1.3, x: 30, y: 50, z: 1.22, e: 'io'},
   ], T);
   const d1 = prog(T, tEach, tEach + 0.7) - prog(T, tEach + 2.2, tEach + 2.8);
   const d2 = prog(T, tEach + 2.8, tEach + 3.5) - prog(T, tClosed + 0.8, tClosed + 1.4);
@@ -477,7 +478,7 @@ export const Cutaway: React.FC<{T: number}> = ({T}) => {
 export const Magnets: React.FC<{T: number}> = ({T}) => {
   // a slice through the board: a piece with a magnet in its base holds an iron disc up against the underside
   const tLift = wt('lifted', L[32]), tDrop = wt('dropped', L[32]);
-  const cam = camAt([{t: L[31] - 1, x: 0, y: -60, z: 0.85}, {t: L[31], d: 3, x: 0, y: -40, z: 0.92, e: 'io'}, {t: L[32] + 1, d: 2, x: -60, y: -20, z: 1.0, e: 'io'}], T);
+  const cam = camAt([{t: L[31] - 1, x: 0, y: -60, z: 0.85}, {t: L[31], d: L[32] - L[31] + 1, x: 20, y: -40, z: 0.95, e: 'io'}, {t: L[32] + 1, d: 2, x: -60, y: -20, z: 1.0, e: 'io'}, {t: L[32] + 3.1, d: L[33] - L[32] - 3.0, x: -100, y: 0, z: 1.1, e: 'io'}], T);
   const lift = easeIO(prog(T, tLift - 0.1, tLift + 0.5));
   const fall = prog(T, tDrop - 0.3, tDrop + 0.1);
   const sw = T > tDrop ? Math.sin((T - tDrop) * 6) * 22 * Math.exp(-(T - tDrop) * 1.1) : 0;
@@ -517,7 +518,7 @@ export const Magnets: React.FC<{T: number}> = ({T}) => {
 export const Lever: React.FC<{T: number}> = ({T}) => {
   // the hidden player copies the move on his pegboard, then works the lever; the Turk's arm follows
   const tLevers = wt('levers', L[33]);
-  const cam = camAt([{t: L[33] - 1, x: 40, y: 120, z: 1.6}, {t: tLevers - 0.4, d: 1.4, x: 0, y: -120, z: 0.9, e: 'io'}], T);
+  const cam = camAt([{t: L[33] - 1, x: 40, y: 120, z: 1.5}, {t: L[33], d: 3.5, x: 70, y: 135, z: 1.75, e: 'io'}, {t: tLevers - 0.4, d: 1.4, x: 0, y: -120, z: 0.9, e: 'io'}, {t: tLevers + 1.2, d: 5, x: -60, y: -160, z: 1.05, e: 'io'}], T);
   const m = easeIO(prog(T, tLevers + 0.2, tLevers + 2.0));
   const reach = lerp(-120, 0, m) as number;
   const hand: Pt = [lerp(-30, 70, m), lerp(150, 110, m)];
@@ -549,7 +550,7 @@ export const Inside: React.FC<{T: number}> = ({T}) => {
   const cam = camAt([
     {t: L[34] - 1, x: 0, y: -60, z: 0.85}, {t: L[34] + 0.4, d: 1.8, x: 60, y: 120, z: 1.7, e: 'io'},
     {t: L[35] + 2.0, d: 3.5, x: -100, y: 40, z: 1.15, e: 'io'},
-    {t: L[37], d: 0.4, x: 60, y: 110, z: 2.2, e: 'o'},
+    {t: L[37], d: 0.4, x: 60, y: 110, z: 2.2, e: 'o'}, {t: L[37] + 0.5, d: 2.5, x: 70, y: 105, z: 2.5, e: 'io'},
     {t: L[38], d: 1.6, x: 0, y: -40, z: 0.95, e: 'io'},
   ], T);
   const cough = T > tCough - 0.1 && T < L[38];
@@ -628,7 +629,7 @@ export const Real: React.FC<{T: number}> = ({T}) => {
 export const Museum: React.FC<{T: number}> = ({T}) => {
   const tFire = wt('fire', L[42]);
   const fire = prog(T, tFire - 0.4, tFire + 1.5);
-  const cam = camAt([{t: L[42] - 1, x: 0, y: -260, z: 0.55}, {t: tFire - 0.6, d: 2, x: 0, y: -300, z: 0.62, e: 'io'}, {t: L[43], d: 1.2, x: 0, y: -160, z: 1.1, e: 'io'}], T);
+  const cam = camAt([{t: L[42] - 1, x: -200, y: -240, z: 0.5}, {t: L[42], d: tFire - L[42], x: 0, y: -280, z: 0.6, e: 'io'}, {t: tFire, d: 2.0, x: 0, y: -320, z: 0.66, e: 'io'}, {t: L[43], d: 1.2, x: 0, y: -160, z: 1.1, e: 'io'}], T);
   const BR = '#9c5a3c';
   return (
     <>
@@ -680,7 +681,7 @@ export const Secret: React.FC<{T: number}> = ({T}) => {
 };
 export const Workers: React.FC<{T: number}> = ({T}) => {
   // rows of hidden people at glowing screens; the camera pulls back to show how many
-  const cam = camAt([{t: L[45] - 1, x: 0, y: 0, z: 1.8}, {t: wt('hidden', L[45]), d: 4, x: 0, y: 0, z: 0.55, e: 'io'}], T);
+  const cam = camAt([{t: L[45] - 1, x: 0, y: 0, z: 1.8}, {t: L[45], d: 7.5, x: 0, y: 0, z: 0.55, e: 'io'}], T);
   return (
     <>
       <Stage cam={cam}>
