@@ -1,0 +1,134 @@
+[
+ {
+  "scene": "hook",
+  "t0": 0.3,
+  "t1": 5.6,
+  "kind": "title",
+  "text": "Köpenick, near Berlin",
+  "sub": "October 1906",
+  "subT": 1.6,
+  "screen": true,
+  "at": [
+   960,
+   120
+  ]
+ },
+ {
+  "scene": "hook",
+  "t0": 14.82,
+  "t1": 17.88,
+  "kind": "title",
+  "text": "The Fake Captain",
+  "screen": true,
+  "at": [
+   960,
+   140
+  ]
+ },
+ {
+  "scene": "prison",
+  "t0": 18.38,
+  "t1": 23.08,
+  "kind": "name",
+  "text": "Wilhelm Voigt",
+  "sub": "thief, forger, burglar",
+  "subT": 20.427,
+  "at": [
+   -60,
+   -150
+  ],
+  "to": [
+   -300,
+   20
+  ]
+ },
+ {
+  "scene": "officer",
+  "t0": 50.071999999999996,
+  "t1": 53.071999999999996,
+  "kind": "name",
+  "text": "Kaiser Wilhelm II",
+  "screen": true,
+  "at": [
+   760,
+   170
+  ],
+  "to": [
+   520,
+   230
+  ]
+ },
+ {
+  "scene": "map",
+  "t0": 103.67,
+  "t1": 108.41,
+  "kind": "name",
+  "text": "Berlin",
+  "at": [
+   -300,
+   -360
+  ],
+  "to": [
+   -520,
+   -250
+  ]
+ },
+ {
+  "scene": "map",
+  "t0": 107.47,
+  "t1": 108.41,
+  "kind": "name",
+  "text": "Köpenick",
+  "at": [
+   340,
+   40
+  ],
+  "to": [
+   520,
+   200
+  ]
+ },
+ {
+  "scene": "office",
+  "t0": 128.189,
+  "t1": 131.88899999999998,
+  "kind": "name",
+  "text": "Mayor Georg Langerhans",
+  "at": [
+   140,
+   -360
+  ],
+  "to": [
+   400,
+   -20
+  ]
+ },
+ {
+  "scene": "statue",
+  "t0": 216.86100000000002,
+  "t1": 221.0,
+  "kind": "title",
+  "text": "Köpenickiade",
+  "sub": "a stunt that fools officials with a uniform",
+  "subT": 217.661,
+  "screen": true,
+  "at": [
+   960,
+   150
+  ]
+ },
+ {
+  "scene": "cash",
+  "t0": 153.995,
+  "t1": 157.295,
+  "kind": "note",
+  "text": "pfennig",
+  "sub": "a German penny",
+  "subT": 154.595,
+  "screen": true,
+  "at": [
+   1500,
+   900
+  ]
+ }
+]
