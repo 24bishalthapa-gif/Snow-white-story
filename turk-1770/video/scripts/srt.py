@@ -1,7 +1,10 @@
 # Builds subtitles (closed captions to upload to YouTube, not burned in) from the word timings.
 import json, sys
 T = json.load(open(sys.argv[1])); OFF = 1.0
-fix = {"Feucht": "Voigt", "Feucht.": "Voigt.", "Voycht": "Voigt", "Kupinik.": "Köpenick.", "Kupinik": "Köpenick", "fennings.": "pfennigs.", "Kopenikiade.": "Köpenickiade.", "Kilometers": "Kilometers", "nineteen oh six": "1906", "three hundred thirty five": "three thirty-five", "twenty five": "twenty-five", "To day": "Today", "in officers'": "an officer's", "Wilhelms,": "Wilhelm's"}
+fix = {"Kempelin": "Kempelen", "Malzl": "Mälzel", "Mausell": "Mälzel", "Mautzel": "Mälzel", "Schoenbrunn": "Schönbrunn", "conjurer": "conjuror", "Habsburg Court": "Habsburg court",
+       "seventeen seventy": "1770", "seventeen sixty nine": "1769", "seventeen eighty three": "1783", "eighteen oh four": "1804", "eighteen oh nine": "1809", "eighteen twenty six": "1826",
+       "eighteen fifty four": "1854", "eighty four": "eighty-four", "every one who": "everyone who", "fifth of july": "5th of July", "The Emperor broke": "The emperor broke", "a dare, Wolfgang": "a dare. Wolfgang",
+       "doors that's": "doors. That's", "a name Mechanical": "a name. Mechanical", "won again and again": "won. Again and again"}
 def ts(t):
     t = max(0, t); h = int(t // 3600); m = int(t % 3600 // 60); s = t % 60
     return f"{h:02d}:{m:02d}:{int(s):02d},{int(round((s - int(s)) * 1000)):03d}".replace(",1000", ",999")

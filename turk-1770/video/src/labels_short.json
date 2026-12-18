@@ -1,120 +1,31 @@
 [
  {
-  "scene": "hook",
-  "t0": 0.3,
-  "t1": 5.6,
+  "scene": "snap",
+  "t0": 1.4600000000000002,
+  "t1": 6.08,
+  "kind": "name",
+  "text": "Napoleon",
+  "sub": "Emperor of France",
+  "subT": 2.56,
+  "at": [
+   -440,
+   -600
+  ],
+  "to": [
+   -550,
+   -400
+  ]
+ },
+ {
+  "scene": "snap",
+  "t0": 6.48,
+  "t1": 8.14,
   "kind": "title",
-  "text": "Köpenick, near Berlin",
-  "sub": "October 1906",
-  "subT": 1.6,
+  "text": "The Turk",
   "screen": true,
   "at": [
    540,
-   150
-  ]
- },
- {
-  "scene": "hook",
-  "t0": 14.82,
-  "t1": 17.88,
-  "kind": "title",
-  "text": "The Fake Captain",
-  "screen": true,
-  "at": [
-   540,
-   150
-  ]
- },
- {
-  "scene": "prison",
-  "t0": 18.38,
-  "t1": 23.08,
-  "kind": "name",
-  "text": "Wilhelm Voigt",
-  "sub": "thief, forger, burglar",
-  "subT": 20.427,
-  "at": [
-   -150,
-   -330
-  ],
-  "to": [
-   -300,
-   -20
-  ]
- },
- {
-  "scene": "officer",
-  "t0": 50.071999999999996,
-  "t1": 53.071999999999996,
-  "kind": "name",
-  "text": "Kaiser Wilhelm II",
-  "screen": true,
-  "at": [
-   700,
-   330
-  ],
-  "to": [
-   460,
-   300
-  ]
- },
- {
-  "scene": "map",
-  "t0": 103.67,
-  "t1": 108.41,
-  "kind": "name",
-  "text": "Berlin",
-  "at": [
-   -300,
-   -360
-  ],
-  "to": [
-   -520,
-   -250
-  ]
- },
- {
-  "scene": "map",
-  "t0": 107.47,
-  "t1": 108.41,
-  "kind": "name",
-  "text": "Köpenick",
-  "at": [
-   340,
-   40
-  ],
-  "to": [
-   520,
-   200
-  ]
- },
- {
-  "scene": "office",
-  "t0": 128.189,
-  "t1": 131.88899999999998,
-  "kind": "name",
-  "text": "Mayor Georg Langerhans",
-  "at": [
-   200,
-   -330
-  ],
-  "to": [
-   410,
-   -10
-  ]
- },
- {
-  "scene": "cash",
-  "t0": 153.995,
-  "t1": 157.295,
-  "kind": "note",
-  "text": "pfennig",
-  "sub": "a German penny",
-  "subT": 154.595,
-  "screen": true,
-  "at": [
-   540,
-   260
+   250
   ]
  }
 ]

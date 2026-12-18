@@ -1,11 +1,11 @@
-// YouTube thumbnails, rendered at 1920x1080 and scaled to 1280x720; Shorts cover at 1080x1920.
+// YouTube thumbnails for The Turk, rendered at 1920x1080 (scaled to 1280x720); Shorts cover at 1080x1920.
 import React from 'react';
 import {AbsoluteFill, staticFile, delayRender, continueRender} from 'remotion';
 import {Paper, Grain, Vignette, Grade} from './lib/fx';
 import {Puppet, LOOKS} from './lib/puppet';
 import {rnd} from './lib/ink';
-import {L} from './timing';
-import {Hook, Hall} from './scenes/Kop';
+import {Stage, Layer} from './lib/cam';
+import {TurkSet, Hall, Glow, CandleStick, MID, sq} from './scenes/turk';
 import './lib/fonts';
 
 const h = delayRender('thumb fonts');
@@ -18,8 +18,8 @@ const Bg: React.FC<{children: React.ReactNode; grade?: string}> = ({children, gr
     <Paper />{children}<Grade color={grade} op={0.3} /><Grain op={0.8} /><Vignette op={0.7} />
   </div>
 );
-const Year: React.FC<{x: number; y: number; size: number}> = ({x, y, size}) => (
-  <div style={{position: 'absolute', left: x, top: y, fontFamily: 'Frak', fontSize: size, color: RED, WebkitTextStroke: `${size * 0.07}px ${INK}`, paintOrder: 'stroke fill', transform: 'rotate(-4deg)'}}>1906</div>
+const Year: React.FC<{x: number; y: number; size: number; text?: string}> = ({x, y, size, text = '1770'}) => (
+  <div style={{position: 'absolute', left: x, top: y, fontFamily: 'Frak', fontSize: size, color: RED, WebkitTextStroke: `${size * 0.07}px ${INK}`, paintOrder: 'stroke fill', transform: 'rotate(-4deg)'}}>{text}</div>
 );
 // chunky poster text: thick ink outline + hard offset shadow
 const Big: React.FC<{children: React.ReactNode; x: number; y: number; size: number; rot?: number; color?: string; lh?: number}> = ({children, x, y, size, rot = -3, color = CREAM, lh = 0.92}) => (
@@ -56,72 +56,70 @@ const Arrow: React.FC<{a: [number, number]; c: [number, number]; b: [number, num
 };
 
 
-// Four long-form options. Title carries "The Craziest Heist in German History"; the thumbnail stays to 1-2 words.
-const Stamp: React.FC<{x: number; y: number; size: number; text: string; rot?: number}> = ({x, y, size, text, rot = -12}) => (
-  <div style={{position: 'absolute', left: x, top: y, transform: `rotate(${rot}deg)`, border: `${size * 0.09}px solid ${RED}`, borderRadius: size * 0.12, padding: `0 ${size * 0.18}px`,
-    fontFamily: 'Anton', fontSize: size, lineHeight: 1.12, color: RED, letterSpacing: 4, textTransform: 'uppercase', boxShadow: `0 0 0 ${size * 0.03}px ${CREAM}`, background: 'rgba(246,236,210,0.55)', opacity: 0.95}}>{text}</div>
+
+const Scene: React.FC<{cam: {x: number; y: number; z: number}; children: React.ReactNode}> = ({cam, children}) => (
+  <Stage cam={{...cam, r: 0}}><Layer d={0.6}><Hall id="th" /></Layer><Layer>{children}</Layer></Stage>
 );
-const Glow: React.FC<{children: React.ReactNode; w?: number; h?: number}> = ({children, w = 1920, h = 1080}) => (
-  <svg width={w} height={h} style={{position: 'absolute', inset: 0, filter: 'drop-shadow(0 0 14px rgba(255,236,190,0.95)) drop-shadow(12px 14px 0 rgba(23,17,13,0.85))'}}>{children}</svg>
-);
-// 1: big captain, money bag, "FAKE CAPTAIN"
+// A: the sweep, Napoleon aghast. "FAKE ROBOT"
 export const ThumbA: React.FC = () => (
-  <AbsoluteFill style={{background: '#EDE0C4', overflow: 'hidden'}}>
-    <Bg grade="#f3e2bd"><Hall T={L[21] + 1.5} /></Bg>
-    <div style={{position: 'absolute', inset: 0, background: 'rgba(237,224,196,0.35)'}} />
-    <Glow><Puppet id="t1c" x={1380} y={1660} s={5.2} flip L={LOOKS.captain} P={{ra: 35, re: 60, mouth: 3, hd: -4}} />
-      <g transform="translate(1000 1000) scale(2.4)"><path d="M -34 0 L -40 -40 L -14 -64 L -20 -78 L 20 -78 L 14 -64 L 40 -40 L 34 0 Z" fill="#b89c6a" stroke="#17110D" strokeWidth={3} /><text x={0} y={-22} textAnchor="middle" fontFamily="Anton" fontSize={30} fill="#17110D">M</text></g></Glow>
-    <Big x={60} y={60} size={260} rot={-3} color={YEL}>FAKE</Big>
-    <Big x={70} y={360} size={260} rot={-3}>CAPTAIN</Big>
-    <Circle cx={1400} cy={170} rx={250} ry={150} />
+  <AbsoluteFill><Bg>
+    <Scene cam={{x: -100, y: -200, z: 1.35}}>
+      <TurkSet T={1} sweep={0.45} turk={{eyes: -1, glare: 1, sweepArm: 0.55}} />
+      <Puppet id="tan" x={-600} y={300} s={2.2} L={LOOKS.napoleon} P={{mouth: 5, hd: -10, ra: 150, re: 40, la: 30, lean: -6}} />
+    </Scene>
+  </Bg>
+    <Big x={1330} y={300} size={180} rot={-4} color={RED}>FAKE</Big>
+    <Big x={1290} y={490} size={180} rot={-4}>ROBOT</Big>
   </AbsoluteFill>
 );
-// 2: rubber stamp "FAKE" across the captain, soldiers saluting him
+// B: doors open, light through the clockwork. "WHO'S INSIDE?"
 export const ThumbB: React.FC = () => (
-  <AbsoluteFill style={{background: '#EDE0C4', overflow: 'hidden'}}>
-    <Bg grade="#f3e2bd"><Hall T={L[21] + 1.5} /></Bg>
-    <div style={{position: 'absolute', inset: 0, background: 'rgba(237,224,196,0.4)'}} />
-    <Glow>
-      {[0, 1].map((k) => <Puppet key={k} id={'t2s' + k} x={240 + k * 300} y={1250} s={2.6} L={k ? LOOKS.guardS : LOOKS.guard} P={{la: 160, le: 115, hd: -3}} />)}
-      <Puppet id="t2c" x={1250} y={1700} s={5.0} flip L={LOOKS.captain} P={{ra: 80, re: 0, mouth: 3, hd: -4}} />
-    </Glow>
-    <Stamp x={1180} y={640} size={230} text="FAKE" />
-    <Big x={60} y={50} size={150} rot={-3}>THEY <span style={{color: YEL}}>SALUTED</span></Big>
+  <AbsoluteFill><Bg grade="#f0c98d">
+    <Scene cam={{x: 60, y: -110, z: 1.4}}>
+      <TurkSet T={1} cab={{dL: 1, dR: 1, dB: 1, glow: 1}} turk={{eyes: 1, glare: 1}} />
+    </Scene>
+  </Bg>
+    <Big x={60} y={60} size={170} rot={-4}>WHO'S</Big>
+    <Big x={60} y={240} size={170} rot={-4} color={YEL}>INSIDE?</Big>
+    <Circle cx={1080} cy={720} rx={290} ry={170} />
+    <Year x={1560} y={60} size={120} />
   </AbsoluteFill>
 );
-// 3: before / after: the shoemaker and the captain, "SAME MAN"
+// C: the cutaway, the hidden player by candlelight. "HIDDEN MAN"
 export const ThumbC: React.FC = () => (
-  <AbsoluteFill style={{background: '#EDE0C4', overflow: 'hidden'}}>
-    <Bg grade="#f3e2bd"><div /></Bg>
-    <div style={{position: 'absolute', left: 955, top: 0, width: 10, height: 1080, background: INK}} />
-    <Glow>
-      <Puppet id="t3v" x={470} y={1480} s={4.0} L={LOOKS.voigt} P={{hd: 10, ra: 10, la: 10}} />
-      <Puppet id="t3c" x={1450} y={1480} s={4.0} flip L={LOOKS.captain} P={{ra: 15, re: 30, mouth: 3, hd: -4}} />
-    </Glow>
-    <Arrow a={[700, 260]} c={[960, 140]} b={[1220, 300]} />
-    <Big x={560} y={760} size={200} rot={-3} color={YEL}>SAME MAN</Big>
+  <AbsoluteFill><Bg grade="#e9b978">
+    <Scene cam={{x: 40, y: -110, z: 1.45}}>
+      <TurkSet T={1} cab={{cut: 1, opX: 0.55, opLook: 1}} turk={{eyes: -1}} />
+    </Scene>
+  </Bg>
+    <Big x={60} y={50} size={170} rot={-3} color={RED}>HIDDEN</Big>
+    <Big x={60} y={230} size={170} rot={-3}>MAN</Big>
+    <Circle cx={880} cy={790} rx={190} ry={190} />
+    <Year x={1560} y={60} size={120} />
   </AbsoluteFill>
 );
-// 4: one man, a whole army saluting: "HE FOOLED THEM ALL"
+// D: the face, the candle. "CHESS HOAX"
 export const ThumbD: React.FC = () => (
-  <AbsoluteFill style={{background: '#EDE0C4', overflow: 'hidden'}}>
-    <Bg grade="#f3e2bd"><div /></Bg>
-    <Glow>
-      <line x1={0} y1={1000} x2={1920} y2={1000} stroke={INK} strokeWidth={5} />
-      {[...Array(9)].map((_, k) => <Puppet key={k} id={'t4s' + k} x={110 + k * 105} y={1000} s={1.5} flip L={k % 2 ? LOOKS.guard : LOOKS.guardS} P={{la: 160, le: 115, hd: -3}} />)}
-      <Puppet id="t4c" x={1500} y={1400} s={4.4} flip L={LOOKS.captain} P={{ra: 35, re: 60, mouth: 3, hd: -6}} />
-    </Glow>
-    <Big x={60} y={50} size={210} rot={-3}>FOOLED</Big>
-    <Big x={70} y={290} size={210} rot={-3} color={YEL}>AN ARMY</Big>
+  <AbsoluteFill><Bg grade="#f0c98d">
+    <Scene cam={{x: -200, y: -290, z: 1.9}}>
+      <TurkSet T={1} turk={{eyes: -1, glare: 1}} />
+      <g transform="translate(-240 -40)"><Glow x={0} y={-140} r={260} op={0.9} id="tdg" /><CandleStick t={1} s={1.4} id="tdc" /></g>
+    </Scene>
+  </Bg>
+    <Big x={60} y={80} size={200} rot={-3}>CHESS</Big>
+    <Big x={60} y={290} size={200} rot={-3} color={YEL}>HOAX</Big>
+    <Year x={1600} y={60} size={120} />
   </AbsoluteFill>
 );
-// Shorts cover: text and action inside the middle 1080x1350
+// Shorts cover: text and action inside the middle 4:5 band (y 285..1635)
 export const ThumbShort: React.FC = () => (
-  <AbsoluteFill style={{background: '#EDE0C4', overflow: 'hidden'}}>
-    <Bg grade="#f3e2bd"><Hook T={6.2} /></Bg>
-    <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 900, background: 'linear-gradient(180deg, rgba(237,224,196,0.92) 60%, rgba(237,224,196,0) 100%)'}} />
-    <Glow w={1080} h={1920}><Puppet id="tsc" x={780} y={2050} s={4.0} flip L={LOOKS.captain} P={{ra: 70, re: 10, mouth: 4, hd: -4}} /></Glow>
-    <Big x={70} y={330} size={250} rot={-3} color={YEL}>FAKE</Big>
-    <Big x={80} y={580} size={250} rot={-3}>CAPTAIN</Big>
+  <AbsoluteFill><Bg>
+    <Scene cam={{x: -270, y: -60, z: 1.32}}>
+      <TurkSet T={1} sweep={0.45} turk={{eyes: -1, glare: 1, sweepArm: 0.55}} />
+      <Puppet id="tsn" x={-600} y={300} s={2.2} L={LOOKS.napoleon} P={{mouth: 5, hd: -10, ra: 150, re: 40, la: 30, lean: -6}} />
+    </Scene>
+  </Bg>
+    <Big x={70} y={330} size={170} rot={-4}>NAPOLEON</Big>
+    <Big x={110} y={510} size={170} rot={-4} color={RED}>CAUGHT</Big>
   </AbsoluteFill>
 );

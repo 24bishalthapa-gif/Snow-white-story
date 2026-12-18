@@ -1,24 +1,20 @@
 // Word-by-word captions for the vertical Short: two or three words at a time, the spoken word in yellow.
 import React from 'react';
 import {AbsoluteFill, staticFile, delayRender, continueRender} from 'remotion';
-import T0 from '../timing.json';
+import T0 from '../timing_short.json';
 
 const h = delayRender('caption font');
 new FontFace('Anton', `url(${staticFile('fonts/anton.woff2')})`).load().then((f) => { (document as any).fonts.add(f); continueRender(h); });
 
 type W = {w: string; s: number; e: number};
-const FIX: Record<string, string> = {Feucht: 'Voigt', 'Feucht.': 'Voigt.', Voycht: 'Voigt', Kupinik: 'Köpenick', 'Kupinik.': 'Köpenick.', fennings: 'pfennigs', 'fennings.': 'pfennigs.', Kopenikiade: 'Köpenickiade', 'Kopenikiade.': 'Köpenickiade.'};
+const FIX: Record<string, string> = {candles: 'candle'};
 const words: W[] = (() => {
   const src: W[] = (T0 as any).words.map((w: any) => ({w: FIX[w.w] ?? w.w, s: w.s, e: w.e}));
   const out: W[] = [];
+  const n = (x?: string) => (x ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
   for (let i = 0; i < src.length; i++) {
-    const a = src[i].w.toLowerCase(), b = src[i + 1]?.w.toLowerCase(), c = src[i + 2]?.w.toLowerCase();
-    const d = src[i + 3]?.w.toLowerCase();
-    const n = (x?: string) => (x ?? '').replace(/[^a-z0-9]/g, '');
-    if (n(a) === 'nineteen' && n(b) === 'oh' && n(c) === 'six') { out.push({w: '1906' + (/[.,]$/.test(src[i + 2].w) ? src[i + 2].w.slice(-1) : ''), s: src[i].s, e: src[i + 2].e}); i += 2; continue; }
-    if (n(a) === 'three' && n(b) === 'hundred' && n(c) === 'thirty' && n(d) === 'five') { out.push({w: '3:35.', s: src[i].s, e: src[i + 3].e}); i += 3; continue; }
-    if (n(a) === 'twenty' && n(b) === 'five') { out.push({w: '25', s: src[i].s, e: src[i + 1].e}); i += 1; continue; }
-    if (n(a) === 'sixteenth') { out.push({w: '16th,', s: src[i].s, e: src[i].e}); continue; }
+    if (n(src[i].w) === 'eighteen' && n(src[i + 1]?.w) === 'oh' && n(src[i + 2]?.w) === 'nine') { out.push({w: '1809' + (/[.,]$/.test(src[i + 2].w) ? src[i + 2].w.slice(-1) : ''), s: src[i].s, e: src[i + 2].e}); i += 2; continue; }
+    if (n(src[i].w) === 'on' && n(src[i + 1]?.w) === 'to') { out.push({w: 'onto', s: src[i].s, e: src[i + 1].e}); i += 1; continue; }
     out.push(src[i]);
   }
   return out;

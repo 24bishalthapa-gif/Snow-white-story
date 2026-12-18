@@ -3,7 +3,7 @@ import React from 'react';
 import {Ink, C, Poly, E, R, Ln, Cv, Pt} from './ink';
 
 export type Look = {
-  robe: string; robe2?: string; trim?: string; hat?: 'crown' | 'mitre' | 'helm' | 'cap' | 'hood' | 'coif' | 'tonsure' | 'pickel' | 'peaked' | 'top' | 'bowler' | 'flat' | 'none';
+  robe: string; robe2?: string; trim?: string; hat?: 'crown' | 'mitre' | 'helm' | 'cap' | 'hood' | 'coif' | 'tonsure' | 'pickel' | 'peaked' | 'top' | 'bowler' | 'flat' | 'tricorne' | 'bicorne' | 'bonnet' | 'none';
   hatC?: string; hair?: string; beard?: boolean; mail?: boolean; badge?: 'castle' | 'cross' | 'none'; prop?: 'sword' | 'crozier' | 'spear' | 'seal' | 'rifle' | 'sabre' | 'none';
   stache?: boolean; stripes?: boolean; buttons?: boolean; collar?: string;
   belt?: boolean; young?: boolean;
@@ -100,6 +100,9 @@ function hat(L: Look, id: string) {
     case 'top': return <g><Ink id={id + 'tp'} s={R(-18, -72, 40, 52)} fill="#221c18" sw={1.8} /><Ink id={id + 'tpb'} s={R(-28, -24, 60, 7)} fill="#221c18" sw={1.6} /></g>;
     case 'bowler': return <g><Ink id={id + 'bw'} s={Poly([-20, -20], [-16, -40], [0, -48], [16, -42], [22, -20])} fill={L.hatC ?? '#3b2f25'} sw={1.8} /><Ink id={id + 'bwb'} s={E(2, -20, 62, 10)} fill={L.hatC ?? '#3b2f25'} sw={1.5} /></g>;
     case 'flat': return <g><Ink id={id + 'fl'} s={Poly([-22, -18], [-18, -34], [16, -36], [24, -22], [36, -16], [-22, -14])} fill={L.hatC ?? '#6b6458'} sw={1.7} /></g>;
+    case 'tricorne': return <g><Ink id={id + 'tc'} s={Poly([-34, -16], [-22, -40], [0, -34], [22, -42], [36, -16], [2, -24])} fill={L.hatC ?? '#2a221c'} sw={1.8} /><Ink id={id + 'tcb'} s={Ln([-30, -20], [32, -20])} sw={1.2} color={C.gold} /></g>;
+    case 'bicorne': return <g><Ink id={id + 'bc'} s={Poly([-46, -18], [-30, -30], [-6, -56], [16, -58], [36, -34], [52, -18], [4, -22])} fill={L.hatC ?? '#1f1a17'} sw={1.9} /><Ink id={id + 'bck'} s={E(-2, -40, 12, 14)} fill={C.madder} sw={1.1} /><Ink id={id + 'bcw'} s={E(-2, -40, 6, 7)} fill="#f3eee2" sw={0.8} /></g>;
+    case 'bonnet': return <g><Ink id={id + 'bn'} s={Poly([-26, 10], [-28, -20], [-12, -38], [14, -38], [26, -22], [22, -30], [-2, -30], [-18, -14], [-16, 12])} fill="#f3eee2" sw={1.7} /><Ink id={id + 'bnc'} s={Poly([-20, -26], [-6, -46], [10, -48], [20, -30])} fill={C.gold} sw={1.4} /></g>;
     case 'tonsure': return <Ink id={id + 'tn'} s={E(2, -26, 26, 8)} fill={C.skin} sw={1.4} />;
     default: return null;
   }
@@ -160,6 +163,21 @@ export const Puppet: React.FC<{x?: number; y?: number; s?: number; flip?: boolea
 // a few ready-made looks
 export const PB = '#2B3A55', PBD = '#1f2a3f';
 export const LOOKS: Record<string, Look> = {
+  kempelen: {robe: '#5a3d2a', robe2: '#432c1e', hat: 'tricorne', hair: '#e8e2d4', buttons: true, collar: '#f3eee2', prop: 'none'},
+  empress: {robe: '#2a2430', robe2: '#1c1820', trim: C.gold, hat: 'bonnet', hair: '#cfc6b4', collar: '#f3eee2', prop: 'none', young: true},
+  joseph: {robe: '#efe9dc', robe2: '#d6cebd', hat: 'none', hair: '#e8e2d4', buttons: true, collar: C.madder, prop: 'none'},
+  conjuror: {robe: C.madder, robe2: C.madderD, trim: C.gold, hat: 'top', hair: '#2a2018', stache: true, prop: 'none'},
+  franklin: {robe: '#6b5640', robe2: '#4f3f2e', hat: 'cap', hatC: '#6b5640', hair: '#d8d2c4', prop: 'none', belt: false},
+  maelzel: {robe: '#3f5a46', robe2: '#2e4334', hat: 'top', hair: '#4a3523', stache: true, buttons: true, collar: '#f3eee2', prop: 'none'},
+  napoleon: {robe: '#7b7f82', robe2: '#5e6265', hat: 'bicorne', hair: '#2a2018', buttons: true, collar: '#f3eee2', prop: 'none', young: true},
+  poe: {robe: '#24201d', robe2: '#181513', hat: 'none', hair: '#1c1714', stache: true, collar: '#f3eee2', prop: 'none', belt: false},
+  operator: {robe: '#e9e1cf', robe2: '#cfc5ae', hat: 'none', hair: '#3a2a1c', prop: 'none', belt: false},
+  son: {robe: '#2f2a26', robe2: '#211d1a', hat: 'none', hair: '#4a3523', beard: true, collar: '#f3eee2', prop: 'none', belt: false},
+  gentA: {robe: '#6a4a5a', robe2: '#4f3744', hat: 'tricorne', hair: '#e8e2d4', buttons: true, prop: 'none'},
+  gentB: {robe: '#4a5a6a', robe2: '#37444f', hat: 'none', hair: '#e8e2d4', collar: '#f3eee2', prop: 'none'},
+  gentC: {robe: '#7a6a3a', robe2: '#5c502b', hat: 'tricorne', hatC: '#3a2e24', hair: '#bdb3a2', prop: 'none'},
+  ladyA: {robe: '#9a5a5a', robe2: '#7a4444', trim: C.fur, hat: 'bonnet', hair: '#8a6a4a', prop: 'none', young: true},
+
   voigt: {robe: '#6a5f52', robe2: '#4f463c', hat: 'flat', hatC: '#4f4a40', hair: '#9a9488', stache: true, prop: 'none'},
   prisoner: {robe: '#c9c1ae', robe2: '#a9a08c', hat: 'flat', hatC: '#8a8270', hair: '#9a9488', stache: true, stripes: true, prop: 'none'},
   captain: {robe: PB, robe2: PBD, hat: 'peaked', hair: '#9a9488', stache: true, buttons: true, collar: C.madder, prop: 'sabre'},

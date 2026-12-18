@@ -1,12 +1,13 @@
 # Split ASR word timings into script lines.
 # usage: python3 lines.py <words_raw.json> <script_lines.txt> <timing.json>
-#   script_lines.txt: one voiceover line per row, exactly as in the script (the first 3 words are used as anchors).
-import json, re, sys
+#   script_lines.txt: one voiceover line per row, exactly as in the script (the first 3 words are used as anchors;
+#   set ANCHOR_WORDS=4 when two lines start alike, e.g. "in eighteen oh four" / "in eighteen oh nine").
+import json, os, re, sys
 src, lines_txt, dst = sys.argv[1:4]
 W = json.load(open(src))
 n = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())          # strips apostrophes too ("they've" -> "theyve")
 ws = [n(w["w"]) for w in W]
-anchors = [[n(t) for t in l.split()[:3]] for l in open(lines_txt) if l.strip()]
+anchors = [[n(t) for t in l.split()[:int(os.environ.get("ANCHOR_WORDS", 3))]] for l in open(lines_txt) if l.strip()]
 out = []; i = 0
 for t in anchors:
     j = i
