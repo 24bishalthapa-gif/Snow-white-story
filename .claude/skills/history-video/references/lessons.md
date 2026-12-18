@@ -47,3 +47,21 @@ Speed: about 16 fps on simple scenes and about 5.5 fps on crowded ones at concur
 | Thumbnail text over the face | Put the words on the empty side; circle the hidden detail (thumbnail A "FAKE ROBOT" won). |
 | Lakes and calm water looked impossible in 2D | `lib/water.tsx` (SVG displacement reflection) or the 3D diorama template; both tested. |
 | 3D in cloud headless Chromium | `chromiumOptions.gl = 'swangle'`; three.js camera far must exceed the sky sphere radius. |
+
+## Lake Peigneur 1980 (Long + Short pair, made outside this repo)
+| Problem | Fix |
+|---|---|
+| The session couldn't find this skill, so the video was made in a flat vector style instead | Stop and tell the owner first. Open the session on this repo. The parts the owner liked are now in `lib/flow.tsx`, in our own style. |
+| Fresh water was the same green as the fields | Keep water blue-green or blue-grey and the land brown or olive. Check in a small still. |
+| The waterfall ran through solid ground | Make the crater wall steep (`crater()` does) and start the fall at its lip. |
+| Trees on a collapsing bank froze halfway down the cliff | Tip them towards the hole, and let the hole grow a little past the last object so everything clears. |
+| Distant trees looked like mountains | Low, small bumps for flat country. |
+| A geyser was a thin puff at the top only | Fill the whole column, not just the tip. |
+| Vertical frame showed the end of the whirlpool and the ground | Bigger radius (`R={2100}`) and ground drawn to y 2400. |
+| Muddy water looked like wood grain on the thumbnail | Push the water blue-green on thumbnails even if it is brown in the video. |
+| One bad second in a finished 3:38 render | `scripts/splice.py` instead of a full re-render. |
+| Joining clips gave a one-frame timing slip | Check every timestamp after a join; `splice.py` does. |
+| Sources disagreed on numbers (depth, miners, waterfall height) | Say "about" in the script, list the disagreement in the facts block, and use the earliest news report for money and dates. |
+| A question marked "unresolved" in the sources was stated as fact on some sites | Give both sides and say it was never settled. |
+| `render.mjs` only knew the cloud's Chrome path | `scripts/browser.mjs` finds Chrome on Windows, Mac or cloud; `CHROME=<path>` overrides it. |
+| Git on Windows: "Filename too long" | Clone into a short folder path, or use `git -c core.longpaths=true`. For a quick look: `--depth 20 --filter=blob:none` and a sparse checkout of `.claude`. |

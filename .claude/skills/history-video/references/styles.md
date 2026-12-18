@@ -10,14 +10,15 @@ Choose at script time: read the shot notes, find the hardest shot, and pick the 
 |---|---|---|
 | People, rooms, objects, close-ups, diagrams | **A. Vellum & Gall 2D puppets** (default) | Cloud |
 | Same, plus a calm lake, river, moat or harbour seen from the side | **A + 2D Lake** (`water.tsx`) | Cloud |
+| Water that moves: a whirlpool, waterfall, draining lake, flooding mine or cellar, geyser; anything seen above and below ground | **A + flow kit** (`flow.tsx`) | Cloud or laptop |
 | Landscapes in depth: lakes, valleys, ice, a fleet, a castle on a hill, a camera flying over country | **B. 3D paper diorama** (`templates/diorama3d`) | Cloud (slow) or laptop (fast) |
 | Wars, borders, journeys, routes, "where and when" | **C. Animated ink map** | Cloud |
 | Dark or eerie stories: plague, executions, ghosts, night | **D. Shadow-puppet silhouettes** | Cloud |
 | Stories told by real period paintings or engravings | **E. 2.5D painted parallax** | Laptop for the depth maps, then cloud |
 | Water as pattern: rain, sea, smoke, a storm at a distance | **F. Engraving/woodcut lines** | Cloud |
-| One hero shot of real water (a ship sinking, a waterfall) | **G. Blender plate** composited in | Laptop only |
+| One hero shot of realistic water (only if `flow.tsx` can't carry it) | **G. Blender plate** composited in | Laptop only |
 
-Floods, tidal waves and large crashing water are still out, whatever the style (CLAUDE.md). Calm water, ripples, reflections, rain and distant sea are fine.
+Floods, tidal waves and large crashing water are still out, whatever the style (CLAUDE.md). Calm water, ripples, reflections, rain and distant sea are fine, and so is contained moving water (whirlpool, waterfall, draining, a shaft or room filling).
 
 ---
 
@@ -30,6 +31,18 @@ Floods, tidal waves and large crashing water are still out, whatever the style (
         reflect={<><Castle .../><Trees .../></>} ripples={14} night={false} />
   ```
   Put the shore scenery in a component so the same JSX is drawn once upright and once in `reflect`.
+- **Moving water and cutaways:** `lib/flow.tsx`, made after Lake Peigneur. It keeps that video's water, whirlpool and cross-section ideas, redrawn with ink lines, hatching and off-register colour. Everything moves on twos from voice time `T` and works in 16:9 and vertical. Example of every piece: `turk-1770/video/src/FlowTest.tsx` (compositions `FlowTest`, `FlowTestV`). Preview: `previews/flow.jpg`.
+
+  | Piece | Use it for |
+  |---|---|
+  | `WaterBody` | Any water seen side-on, with a moving ink surface. Animate `y` to drain, fill or flood a room. Draw the ground over it. |
+  | `Whirlpool`, `orbit()`, `HoleClip` | A whirlpool from the shore. `orbit()` carries boats or trees round and down; `HoleClip` sinks something into the middle. In vertical use `q={0.62}` and `R={2100}`. |
+  | `Waterfall`, `Pour`, `Geyser`, `Foam` | Water going over an edge, boring down through rock (animate `w`), thrown up from a shaft, and splashes. |
+  | `Section`, `crater()`, `Level` | The ground cut open: hatched strata, a hole that grows with `c`, and lamp-lit rooms that flood with `fill`. |
+  | `FlowArrows`, `smooth()` | Which way a river or canal flows on a map, including the moment it reverses. |
+  | `Measure`, `InkBar`, `HeadCount` | A height or depth, two amounts at the same scale, and how many people got out. |
+
+  Colours: `WATER.fresh` (green-grey), `WATER.sea` (woad blue), `WATER.mud` (brown). Fresh water must never be the same green as the land.
 - **Speed:** 10–16 fps at concurrency 4 in the cloud.
 
 ## B. 3D paper diorama (three.js inside Remotion)
@@ -78,4 +91,4 @@ For a repeating detail (a flag, a flame, a clock, birds), `lottie-web` with `@re
 - **Cloud session:** A, C, D, F fully; B works with `GL=swangle` (slower); E only once the depth maps exist.
 - **Owner's laptop (has three.js and GPU):** everything, and much faster 3D. To use it from a cloud session, attach the laptop folder through Remote Control, or run the template there: `npm install`, then `GL=angle node scripts/render.mjs Diorama out/d.mp4 all 8`.
 
-Previews: `previews/lake2d.jpg` (style A + `water.tsx`), `previews/d3.jpg` and `previews/d3n.jpg` (style B, day and night).
+Previews: `previews/lake2d.jpg` (style A + `water.tsx`), `previews/flow.jpg` (style A + `flow.tsx`), `previews/d3.jpg` and `previews/d3n.jpg` (style B, day and night).

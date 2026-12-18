@@ -3,14 +3,14 @@ name: history-video
 description: Make an animated history video (YouTube long-form 16:9 and/or a vertical Short) in the owner's "Vellum & Gall" paper-and-ink style (2D puppets by default; 3D paper diorama, ink maps, silhouettes, painted parallax or engraving styles when the story needs lakes, landscapes or journeys), from topic to script, voiceover timing, animation, labels, captions, sound mix, thumbnails and upload text. Use when the owner asks for a new history video, short, script, thumbnail or upload kit, or says "use the history-video skill".
 ---
 
-# History video pipeline (owner-approved; used on Erfurt 1184, Köpenick 1906 and The Turk 1770)
+# History video pipeline (owner-approved; used on Erfurt 1184, Köpenick 1906, The Turk 1770 and Lake Peigneur 1980)
 
 Two finished examples live in this repo, each with script, voice, Remotion project, audio mixer and release files:
 - `erfurt-1184/`: the first video.
 - `kopenick-1906/`: lower Shorts captions, `note` labels for foreign words, quieter effects, puppet `LOOKS`, thumbnail compositions (`Thumbs.tsx`).
-- `turk-1770/`: **the newest engine.** Adds a separate Short with its own voiceover (`TL`/`TS` in `timing.ts`, `voice/long` and `voice/short`), two-bone IK arms, more hats (tricorne, bicorne, bonnet), a calm-water `Lake` component (`lib/water.tsx`, example `LakeTest.tsx`), and a harpsichord/clockwork music set in `audio/turk_audio.py`.
+- `turk-1770/`: **the newest engine.** Adds a separate Short with its own voiceover (`TL`/`TS` in `timing.ts`, `voice/long` and `voice/short`), two-bone IK arms, more hats (tricorne, bicorne, bonnet), a calm-water `Lake` component (`lib/water.tsx`, example `LakeTest.tsx`), a **moving-water and cutaway kit** (`lib/flow.tsx`, example `FlowTest.tsx`), and a harpsichord/clockwork music set in `audio/turk_audio.py`.
 
-**Start a new video by copying `turk-1770/video` and `turk-1770/audio` into a new folder** (`<topic-year>/`), then replace the scenes (drop `LakeTest` from `Root.tsx` unless you need it). Don't rebuild the engine from scratch.
+**Start a new video by copying `turk-1770/video` and `turk-1770/audio` into a new folder** (`<topic-year>/`), then replace the scenes (drop `LakeTest` and `FlowTest` from `Root.tsx` unless you need them). Don't rebuild the engine from scratch.
 
 **Other animation styles** (3D paper diorama for lakes and landscapes, ink maps, shadow puppets, painted parallax, engraving lines, a Blender plate) are in `references/styles.md`, with a ready 3D starter in `templates/diorama3d/`. Pick the style in step 1.
 
@@ -18,7 +18,7 @@ Read `CLAUDE.md` at the repo root first: it holds the owner's standing preferenc
 
 ## 0. The rules that matter most
 - **No AI-style gag jokes.** Analogies come from the subject itself, said plainly.
-- **Avoid stories whose key visual is a flood or wave.** Rooms, people, objects, diagrams and maps work well. **Calm water is fine** (a lake, moat, river or harbour with ripples and reflections): use `lib/water.tsx` in 2D or the 3D diorama (`references/styles.md`).
+- **Avoid stories whose key visual is a flood or wave.** Rooms, people, objects, diagrams and maps work well. **Calm water is fine** (a lake, moat, river or harbour with ripples and reflections): use `lib/water.tsx` in 2D or the 3D diorama (`references/styles.md`). **Contained moving water is fine too** (a whirlpool, a draining lake, a waterfall, a shaft flooding, water rising in a room): the owner liked it on Lake Peigneur. Use `lib/flow.tsx`. A wave hitting a town, open sea storms and flooded streets are still out.
 - **Never speed up the voice.** Time every picture to the voiceover.
 - **Labels and arrows only for a name on its first appearance** (person, place, family or title). Never label objects (a window seat, the floor, a beam). Use an arrow for an explanation only when the picture can't be understood without it. Keep it professional and uncluttered.
 - **Sound effects never cover the voice.** Keep them clearly quieter than the voice, but don't remove them (see step 6).
@@ -26,6 +26,8 @@ Read `CLAUDE.md` at the repo root first: it holds the owner's standing preferenc
 - **Unfamiliar foreign words get on-screen text, with no arrow** (e.g. Köpenickiade, pfennig). See step 4.
 - **Shorts captions sit low** (top ≈ 1430 of 1920), not mid-frame.
 - **Thumbnails: 1 to 3 punchy words** (e.g. FAKE CAPTAIN). The long hook line goes in the title, never on the thumbnail. Offer about 4 options.
+- **Vellum & Gall is always the main look.** Effects from other projects get redrawn in ink and paper first; never switch a video to flat vector art.
+- **If this skill or a file it names can't be found, stop and tell the owner** before making anything in another style.
 - **Make each video's look its own.** Keep the paper-puppet craft, but vary palette, props and transitions per story. For explanations, pick a fitting method from `references/explainers.md`, and vary them across videos.
 
 ## 1. Topic, facts, script → STOP
@@ -56,6 +58,8 @@ python3 .claude/skills/history-video/scripts/lines.py <topic>/voice/words_raw.js
 ```
 If `lines.py` stops with "no match": the ASR spelled a line's first words differently (numbers, names). Put the ASR spellings in `voice/anchors.txt` (e.g. "In eighteen oh nine"). If two lines start alike, match more words: `ANCHOR_WORDS=4 python3 .../lines.py ...` (default 3).
 
+**No speech model available?** `scripts/pauses.py <vo.mp3> <lines.txt> <timing.json>` needs only ffmpeg. It finds each line's start from the pauses and writes the same JSON shape. Write one sentence per row, with numbers spelled out as they are spoken. Line starts are real, but word times are only spread evenly (`"approx": true`), so use `asr.py` for anything keyed to one exact word and for word-by-word captions. Look at any row it marks `CHECK`.
+
 With a Long + Short pair, time each voiceover on its own: `voice/long/` and `voice/short/` each hold `vo.mp3`, `lines.txt`, `anchors.txt` and `timing.json`; `timing.ts` builds `TL` (long, 1 s lead-in) and `TS` (short, no lead-in) with `mk()`.
 
 Then:
@@ -79,6 +83,7 @@ The look:
 
 How to build it:
 - Scenes are functions of voice time `T`. In `Main.tsx`, the `SCENES` list sets each scene's start and end and its transition (page, bleed, dissolve or cut).
+- **Cutaway world:** for a story that happens above and below ground, build one tall section with `Section` + `Level` from `lib/flow.tsx` and drive it all from voice time (water level, hole width, crater size, flooding). Then move the camera through that one world instead of drawing separate pictures, so the viewer always knows where they are.
 - One big "set" scene (like the Erfurt hall cutaway) can be reused at several points with different camera keys.
 - Every scene has camera keys for 16:9, and vertical keys selected with `useVertical()`.
 - Fonts must be local woff2 files in `public/fonts`, loaded with `FontFace` plus `delayRender`. Headless Chrome cannot fetch Google Fonts. Download each from `fonts.gstatic.com` with curl.
@@ -123,6 +128,7 @@ QA before delivering:
 - `ebur128` loudness.
 - A contact sheet of about 36 frames.
 - Re-encode at crf 20 for a smaller upload file.
+- **One bad shot in a finished render?** Don't render everything again. `scripts/splice.py plan` gives the frame range, render only that with `render.mjs <Comp> out/patch.mp4 <A-B>`, then `scripts/splice.py join` puts it in without re-encoding the rest and checks that nothing else changed.
 
 ## 8. Thumbnails (look human-made, not AI)
 - Render stills in Remotion from a real scene of the video, posed for the moment (shocked faces), with saturation and contrast pushed.
