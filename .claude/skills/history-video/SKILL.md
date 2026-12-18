@@ -1,21 +1,24 @@
 ---
 name: history-video
-description: Make an animated history video (YouTube long-form 16:9 and/or a vertical Short) in the owner's "Vellum & Gall" paper-puppet style, from topic to script, voiceover timing, animation, labels, captions, sound mix, thumbnails and upload text. Use when the owner asks for a new history video, short, script, thumbnail or upload kit, or says "use the history-video skill".
+description: Make an animated history video (YouTube long-form 16:9 and/or a vertical Short) in the owner's "Vellum & Gall" paper-and-ink style (2D puppets by default; 3D paper diorama, ink maps, silhouettes, painted parallax or engraving styles when the story needs lakes, landscapes or journeys), from topic to script, voiceover timing, animation, labels, captions, sound mix, thumbnails and upload text. Use when the owner asks for a new history video, short, script, thumbnail or upload kit, or says "use the history-video skill".
 ---
 
-# History video pipeline (owner-approved; used on Erfurt 1184 and Köpenick 1906)
+# History video pipeline (owner-approved; used on Erfurt 1184, Köpenick 1906 and The Turk 1770)
 
 Two finished examples live in this repo, each with script, voice, Remotion project, audio mixer and release files:
 - `erfurt-1184/`: the first video.
-- `kopenick-1906/`: the newest engine. It adds lower Shorts captions, `note` labels for foreign words, quieter effects, more puppet hats and looks (`LOOKS` in `puppet.tsx`), and thumbnail compositions (`Thumbs.tsx`).
+- `kopenick-1906/`: lower Shorts captions, `note` labels for foreign words, quieter effects, puppet `LOOKS`, thumbnail compositions (`Thumbs.tsx`).
+- `turk-1770/`: **the newest engine.** Adds a separate Short with its own voiceover (`TL`/`TS` in `timing.ts`, `voice/long` and `voice/short`), two-bone IK arms, more hats (tricorne, bicorne, bonnet), a calm-water `Lake` component (`lib/water.tsx`, example `LakeTest.tsx`), and a harpsichord/clockwork music set in `audio/turk_audio.py`.
 
-**Start a new video by copying `kopenick-1906/video` and `kopenick-1906/audio` into a new folder** (`<topic-year>/`), then replace the scenes. Don't rebuild the engine from scratch.
+**Start a new video by copying `turk-1770/video` and `turk-1770/audio` into a new folder** (`<topic-year>/`), then replace the scenes (drop `LakeTest` from `Root.tsx` unless you need it). Don't rebuild the engine from scratch.
 
-Read `CLAUDE.md` at the repo root first: it holds the owner's standing preferences. `references/lessons.md` holds every bug we hit and its fix, `references/upload.md` holds the YouTube settings, and `references/resources.md` lists outside GitHub tools that suit this style.
+**Other animation styles** (3D paper diorama for lakes and landscapes, ink maps, shadow puppets, painted parallax, engraving lines, a Blender plate) are in `references/styles.md`, with a ready 3D starter in `templates/diorama3d/`. Pick the style in step 1.
+
+Read `CLAUDE.md` at the repo root first: it holds the owner's standing preferences. `references/lessons.md` holds every bug we hit and its fix, `references/upload.md` holds the YouTube settings, `references/resources.md` lists outside GitHub tools, and `references/styles.md` is the style menu.
 
 ## 0. The rules that matter most
 - **No AI-style gag jokes.** Analogies come from the subject itself, said plainly.
-- **Avoid stories whose key visual is a flood or wave.** Rooms, people, objects, diagrams and maps work well.
+- **Avoid stories whose key visual is a flood or wave.** Rooms, people, objects, diagrams and maps work well. **Calm water is fine** (a lake, moat, river or harbour with ripples and reflections): use `lib/water.tsx` in 2D or the 3D diorama (`references/styles.md`).
 - **Never speed up the voice.** Time every picture to the voiceover.
 - **Labels and arrows only for a name on its first appearance** (person, place, family or title). Never label objects (a window seat, the floor, a beam). Use an arrow for an explanation only when the picture can't be understood without it. Keep it professional and uncluttered.
 - **Sound effects never cover the voice.** Keep them clearly quieter than the voice, but don't remove them (see step 6).
@@ -32,13 +35,16 @@ Read `CLAUDE.md` at the repo root first: it holds the owner's standing preferenc
    - a short style note for this story (palette tweak, key props);
    - numbered voiceover lines, each with a shot note.
    Use a hook in the first line, plain words and short sentences. End on a twist or a question.
+   - **Style choice:** find the hardest shot in the shot notes and pick a style from `references/styles.md` (default: 2D puppets). Say it in the style note, e.g. "2D puppets; the lake crossing in 3D diorama".
+   - **Long + Short pair:** when the owner wants both, write two separate scripts (`SCRIPT_LONG.md`, `SCRIPT_SHORT.md`) with different openings and no repeated sentences. The Short covers only the strangest part (45–55 s) and ends on a question the long video answers. Show both before animating.
    - Length: 4 to 5 minutes at most (about 600 to 700 words), fast and exciting. A 13-minute draft was rejected.
    - Hook: say the whole crazy story in one or two plain sentences, then a tagline line. Avoid triplet slogans and "Nobody. Nothing. Zero." patterns.
 3. **Stop and wait** for the owner to approve the script.
 4. **Voiceover (ElevenLabs, paid credits).** The owner's cloned voice is "Demonishere" (voice_id `PK7zmK67HuzEl4CD6Hdu`). Don't make a new clone, and don't use a local voice clone (rejected).
    - Only after the script is approved, generate the **full read once**: model `eleven_v4`, stability 0.5, similarity 0.75, `mp3_44100_128`. No extra takes or test clips unless the owner asks, because credits are paid.
    - Send only the voiceover lines (strip shot notes and brackets).
-   - The owner may also upload their own MP3 instead. Use whichever they give.
+   - The owner may also upload their own MP3 instead (they did for the Turk). Use whichever they give; with a pair, there is one MP3 per script.
+   - The cloud network must allow `api.elevenlabs.io` (environment "snow-white-story" does). The key is a network secret saved through the credential form, never pasted in chat. If the API answers 401 "invalid key", say so and offer the script text for the owner to voice themselves.
 
 ## 2. Voice timing
 Hugging Face is blocked in cloud sessions, so use the model from GitHub releases:
@@ -48,6 +54,10 @@ curl -sL -o /tmp/m.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/downlo
 python3 .claude/skills/history-video/scripts/asr.py /tmp/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8 <topic>/voice/vo.mp3 <topic>/voice/words_raw.json
 python3 .claude/skills/history-video/scripts/lines.py <topic>/voice/words_raw.json <topic>/voice/lines.txt <topic>/voice/timing.json
 ```
+If `lines.py` stops with "no match": the ASR spelled a line's first words differently (numbers, names). Put the ASR spellings in `voice/anchors.txt` (e.g. "In eighteen oh nine"). If two lines start alike, match more words: `ANCHOR_WORDS=4 python3 .../lines.py ...` (default 3).
+
+With a Long + Short pair, time each voiceover on its own: `voice/long/` and `voice/short/` each hold `vo.mp3`, `lines.txt`, `anchors.txt` and `timing.json`; `timing.ts` builds `TL` (long, 1 s lead-in) and `TS` (short, no lead-in) with `mk()`.
+
 Then:
 - Compare the ASR text against the script, and list misspelled names and numbers (e.g. "eleven eighty four" → 1184). These fixes go into the captions and the .srt.
 - In `src/timing.ts`, `L[n]` is a line's start time and `wt(word, after)` finds a word's time. Key every animation to these, never to guessed seconds.
@@ -85,14 +95,15 @@ How to build it:
 - Check every label in a still. Keep it inside the frame and clear of the captions band in Shorts.
 
 ## 5. Shorts version (1080×1920, under 3:00)
-- Use the same project: the `ErfurtShort` composition with `short: true`. That means no lead-in (OFF = 0) and an end time set by `SHORT_END`, so ending on an earlier line of the voiceover is fine.
+- Same project. If the Short reuses the long voiceover, use a `short: true` composition with no lead-in (OFF = 0) and `SHORT_END`, so ending on an earlier line is fine. If it has its own voiceover (Turk), it gets its own scene list keyed to `TS`, and `labels_short.json`.
+- Keep subjects above the captions: in the Turk Short a helper shifts each camera key down so the action sits in the top two-thirds.
 - Captions:
   - Word by word, in chunks of at most 3 words.
   - Anton font, cream with a thick ink outline. Only the current word is yellow.
   - Placed low: `top: 1430` in `captions.tsx` (owner feedback; 1190 was too central). Keep labels and key action above y ≈ 1350 so they don't clash.
   - Fix ASR spellings in the `FIX` map and merge spelled-out numbers.
 - Reframe every camera key for the tall frame. Pan between items instead of zooming out.
-- Audio: `SHORT=1 python3 audio/erfurt_audio.py`. It cuts the voice before the next line and writes `out/short_mix.wav`.
+- Audio: `SHORT=1 python3 audio/turk_audio.py` mixes the Short's own voiceover to `out/mix_short.wav` (older projects: it cuts the long voice before the next line).
 
 ## 6. Sound (audio/erfurt_audio.py; numpy/scipy only)
 - **Music:** hurdy-gurdy drone, frame drum and plucked line from `instruments.py`, ducked under the voice.
@@ -108,7 +119,7 @@ ffmpeg -i out/picture.mp4 -i ../audio/out/mix.wav -map 0:v -map 1:a -c:v copy -c
 ```
 QA before delivering:
 - ffprobe: size, fps and duration.
-- `blackdetect` and `freezedetect`. Ink-bleed transitions give about 0.45 s of "black" in vertical, which is expected.
+- `blackdetect` and `freezedetect` (`freezedetect=n=0.003:d=2`). Ink-bleed transitions give about 0.45 s of "black" in vertical, which is expected. Any freeze of 2 s or more is a held shot: add a slow camera drift key (a few % zoom or pan) across it, and re-check.
 - `ebur128` loudness.
 - A contact sheet of about 36 frames.
 - Re-encode at crf 20 for a smaller upload file.

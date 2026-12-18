@@ -32,3 +32,18 @@ Speed: about 16 fps on simple scenes and about 5.5 fps on crowded ones at concur
 | Vertical framing too small | Vertical keys at about `z*0.9`, not `z*0.62`; override per scene when needed. |
 | Rifle salute arm crossed the face | Salute with the back arm (`{la:160, le:115, hd:-3}`). |
 | MP4s too big to copy to the laptop (>25 MB), GitHub release blocked | Deliver MP4s as thread attachments. |
+
+## The Turk 1770 (Long + Short pair, owner's own MP3s)
+| Problem | Fix |
+|---|---|
+| ElevenLabs blocked by the proxy, then 401 "invalid key" | Environment allowing `api.elevenlabs.io`; key via the credential form. When it still failed, the owner voiced the scripts and uploaded MP3s. |
+| `lines.py` "no match" on lines that start with years | ASR spellings in `anchors.txt` ("In eighteen oh nine"); `ANCHOR_WORDS=4` when two lines start alike. |
+| Two voiceovers in one project | `mk()` in `timing.ts` → `TL` and `TS`; separate `voice/long`, `voice/short`; `SHORT=1` in the mixer. |
+| Puppet arms crossed in an X | Two-bone IK: the bend sign per arm (reach arm +1, pipe arm −1). |
+| Hall wall/floor edges showed in the vertical frame | Make sets much taller than the 16:9 view (wall to y −2200, floor to +2200). |
+| A crate scene left the machine floating | Show the whole object intact; animate the crate, not the contents. |
+| freezedetect flagged 2–7 s held shots | Add slow camera drift keys across every still shot. |
+| A candle prop sat behind the Short captions | Nothing important below y ≈ 1350 in the Short; remove or move props. |
+| Thumbnail text over the face | Put the words on the empty side; circle the hidden detail (thumbnail A "FAKE ROBOT" won). |
+| Lakes and calm water looked impossible in 2D | `lib/water.tsx` (SVG displacement reflection) or the 3D diorama template; both tested. |
+| 3D in cloud headless Chromium | `chromiumOptions.gl = 'swangle'`; three.js camera far must exceed the sky sphere radius. |

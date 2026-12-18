@@ -5,6 +5,8 @@ Use one only when the story needs an explanation the plain picture can't give. K
 | Need | Option | Source |
 |---|---|---|
 | Cutaway or "how it worked" | Section drawing with hatching, the camera tracking the part that matters (like the Erfurt hall and beam close-up) | rough.js: https://github.com/rough-stuff/rough |
+| What was hidden inside something | A cutaway: the object's front slides or fades away to show the mechanism or person inside, the camera pushing in (Turk cabinet with the operator) | Remotion + rough.js |
+| An invisible force | A close-up with a simple field drawn as ink lines (Turk magnets under the board) | rough.js |
 | Map, route, borders | An old-map style drawn from real geography, inked with rough.js | Natural Earth data: https://github.com/nvkelso/natural-earth-vector, drawn with d3-geo: https://github.com/d3/d3-geo |
 | Numbers (dead, cost, distance) | A tally on parchment, or an ink bar chart drawn by hand | rough.js; d3-scale: https://github.com/d3/d3-scale |
 | Timeline or family tree | A scroll unrolling with hand-lettered dates; a tree drawn on the page | Remotion + rough.js |

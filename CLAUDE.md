@@ -1,6 +1,6 @@
 # Notes for Claude: the owner's preferences for videos in this repo
 
-For any new history video, Short, thumbnail or upload kit, follow the skill in `.claude/skills/history-video/SKILL.md`, and use `erfurt-1184/` as the working template.
+For any new history video, Short, thumbnail or upload kit, follow the skill in `.claude/skills/history-video/SKILL.md`, and use `turk-1770/` (the newest engine) as the working template. Other animation styles (3D paper diorama, ink maps and more) are in `.claude/skills/history-video/references/styles.md`.
 
 ## Humour
 - No stock "AI-style" gag jokes, like the belly-and-popping-belt analogy in the Beer Flood short. The owner dislikes these.
@@ -9,6 +9,7 @@ For any new history video, Short, thumbnail or upload kit, follow the skill in `
 ## What doesn't work with the cartoon toolkit (mromidev/claude-animated-shorts)
 - Large fluids and waves don't look good: floods, tidal waves, ocean, molasses, a city flooding. Both the molasses flood and the beer flood looked bad. Don't pick stories whose key visual is a wave or flood.
 - What does work: characters, rooms, single objects, close-ups, simple props and diagrams.
+- Calm water is fine (a lake, moat, river or harbour with ripples and reflections): use `lib/water.tsx` in 2D or the 3D diorama template. Floods and waves are still out.
 
 ## Workflow that worked
 - Write the script with the toolkit's story formula and check the facts. Stop, then wait for the owner's voiceover MP3 (ElevenLabs clone of their voice).

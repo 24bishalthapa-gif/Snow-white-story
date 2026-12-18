@@ -34,6 +34,23 @@ Install with `npx remotion add <name>` or npm, matching the project's Remotion v
 - **historical-basemaps** (github.com/aourednik/historical-basemaps): free GeoJSON world borders for many years in history. Great for "where and when" shots.
 - **Natural Earth** (github.com/nvkelso/natural-earth-vector): clean public-domain coastlines, rivers and cities.
 
+## 3D and other styles (see `styles.md`)
+Checked December 2026 with `npm view` / `git ls-remote`; all reachable from the cloud.
+- **three.js** (github.com/mrdoob/three.js, MIT): the 3D engine. Pin `three@0.170.0` with the versions below.
+- **@remotion/three** (MIT for small teams, as Remotion): `<ThreeCanvas>` renders three.js frame-by-frame inside Remotion. Match the Remotion version.
+- **@react-three/fiber** (github.com/pmndrs/react-three-fiber, MIT): React for three.js. **v8.18 for React 18** (our projects); v9 needs React 19.
+- **@react-three/drei** (MIT): helpers (Text, Outlines, MeshReflectorMaterial, Cloud). **v9 for fiber 8.**
+- **@react-three/postprocessing** / **postprocessing** (MIT): bloom for lanterns and candles, film grain.
+- **maath** (MIT): easing and random-point helpers. **three-custom-shader-material** (MIT): tweak toon materials with a shader.
+- **@theatre/core** + **@theatre/studio** (github.com/theatre-js/theatre, Apache-2.0 core): a keyframe timeline for three.js scenes; use on the laptop to block camera moves.
+- **KhronosGroup/glTF-Sample-Assets**: test models only; our scenes use flat cut-out cards, not realistic models.
+- **lottie-web** (MIT) with **@remotion/lottie**; **@rive-app/canvas** (MIT): small animated loops.
+- **pixi.js** (MIT): fast 2D WebGL if a scene needs thousands of sprites (a crowd, snow, a swarm).
+- **d3-geo** + **topojson-client** (ISC): map projections for the ink map style.
+- **Depth-Anything-V2** (github.com/DepthAnything/Depth-Anything-V2; Small model Apache-2.0, larger ones non-commercial): depth maps for 2.5D painted parallax. Laptop only (model files are on Hugging Face).
+- **Blender** (blender.org, GPL; laptop): Line Art modifier for inked 3D, only for a single hero water shot.
+- Reference: **mromidev/claude-animated-shorts** uses three.js in Remotion for a cartoon look; ours replaces its look with paper and ink.
+
 ## Sound
 - **pyloudnorm** (github.com/csteinmetz1/pyloudnorm): LUFS loudness measurement in Python, to check the −14 LUFS master and the effects-vs-voice gap.
 - **pedalboard** (github.com/spotify/pedalboard): Spotify's Python audio effects (reverb, compressor, EQ, limiter). Could replace hand-written DSP for room reverb or a final limiter.
