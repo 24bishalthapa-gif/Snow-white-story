@@ -3,7 +3,7 @@
 ## Long form (`turk_long.mp4`, 1920×1080)
 - **Title:** The Chess Robot That Fooled Europe for 84 Years
   - Spare titles: "The Greatest Hoax in the History of Games" · "Napoleon Lost to a Chess Machine. It Was a Trick."
-- **Thumbnail:** pick one of `thumbnail_A.jpg` (FAKE ROBOT), `thumbnail_B.jpg` (WHO'S INSIDE?), `thumbnail_C.jpg` (HIDDEN MAN), `thumbnail_D.jpg` (CHESS HOAX). Spares can go into YouTube's Test & Compare.
+- **Thumbnail:** `thumbnail_final.jpg` (FAKE ROBOT, option A, chosen). Spares for YouTube's Test & Compare: `thumbnail_B.jpg` (WHO'S INSIDE?), `thumbnail_C.jpg` (HIDDEN MAN), `thumbnail_D.jpg` (CHESS HOAX).
 - **Description:**
   ```
   In 1770, a court engineer in Vienna unveiled a wooden chess machine called the Turk. For 84 years it beat almost everyone who played it, including Napoleon, and nobody could prove how.
