@@ -44,7 +44,7 @@ export const Captions: React.FC<{T: number}> = ({T}) => {
   const sc = 0.88 + 0.12 * (1 - Math.pow(1 - p, 3));
   return (
     <AbsoluteFill style={{justifyContent: 'flex-start', alignItems: 'center', pointerEvents: 'none'}}>
-      <div style={{position: 'absolute', top: 1190, width: 980, textAlign: 'center', transform: `scale(${sc})`, opacity: Math.min(1, p * 2.5),
+      <div style={{position: 'absolute', top: 1430, width: 980, textAlign: 'center', transform: `scale(${sc})`, opacity: Math.min(1, p * 2.5),
         fontFamily: 'Anton', fontSize: 96, lineHeight: 1.05, textTransform: 'uppercase', letterSpacing: 1.5}}>
         {c.map((w, i) => {
           const on = T >= w.s - 0.03;

@@ -269,11 +269,11 @@ def main():
     m = 0.8 * m + 0.3 * convolve_st(m, room)[:, :N]
     s = 0.85 * s + 0.2 * convolve_st(s, make_ir(1.1, 5, hf=0.7))[:, :N]
     sp = speech_env()
-    m = m * dbg(-7.0 * sp)[None, :]; s = s * dbg(-2.5 * sp)[None, :]
+    m = m * dbg(-7.0 * sp)[None, :]; s = s * dbg(-4.5 * sp)[None, :]
     Lv = integrated(v)
     m *= dbg((Lv - 13.0) - integrated(m))
-    s *= dbg((Lv - 10.0) - integrated(s))
-    s = voice_priority(v, s, sp, margin_db=10.0)
+    s *= dbg((Lv - 14.0) - integrated(s))
+    s = voice_priority(v, s, sp, margin_db=14.0)
     m = voice_priority(v, m, sp, margin_db=14.0)
     if SHORT:
         k = ns(VCUT); v[:, k:] *= np.clip(1 - np.arange(N - k) / ns(0.15), 0, 1)[None, :]

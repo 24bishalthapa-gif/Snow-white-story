@@ -1,6 +1,6 @@
 import React from 'react';
 import {Composition, Still} from 'remotion';
-import {ThumbA, ThumbB, ThumbC, ThumbShort} from './Thumbs';
+import {ThumbA, ThumbB, ThumbC, ThumbD, ThumbShort} from './Thumbs';
 import {Main} from './Main';
 import {TOTAL_FRAMES, SHORT_FRAMES} from './timing';
 export const Root: React.FC = () => (<>
@@ -9,5 +9,6 @@ export const Root: React.FC = () => (<>
   <Still id="ThumbA" component={ThumbA} width={1920} height={1080} />
   <Still id="ThumbB" component={ThumbB} width={1920} height={1080} />
   <Still id="ThumbC" component={ThumbC} width={1920} height={1080} />
+  <Still id="ThumbD" component={ThumbD} width={1920} height={1080} />
   <Still id="ThumbShort" component={ThumbShort} width={1080} height={1920} />
 </>);

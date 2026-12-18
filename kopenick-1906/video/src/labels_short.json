@@ -102,5 +102,19 @@
    410,
    -10
   ]
+ },
+ {
+  "scene": "cash",
+  "t0": 153.995,
+  "t1": 157.295,
+  "kind": "note",
+  "text": "pfennig",
+  "sub": "a German penny",
+  "subT": 154.595,
+  "screen": true,
+  "at": [
+   540,
+   260
+  ]
  }
 ]

@@ -5,7 +5,7 @@ import {Paper, Grain, Vignette, Grade} from './lib/fx';
 import {Puppet, LOOKS} from './lib/puppet';
 import {rnd} from './lib/ink';
 import {L} from './timing';
-import {Hook, Office, Hall} from './scenes/Kop';
+import {Hook, Hall} from './scenes/Kop';
 import './lib/fonts';
 
 const h = delayRender('thumb fonts');
@@ -56,37 +56,63 @@ const Arrow: React.FC<{a: [number, number]; c: [number, number]; b: [number, num
 };
 
 
-// A: the arrest in the mayor's office. "HE WASN'T A CAPTAIN"
+// Four long-form options. Title carries "The Craziest Heist in German History"; the thumbnail stays to 1-2 words.
+const Stamp: React.FC<{x: number; y: number; size: number; text: string; rot?: number}> = ({x, y, size, text, rot = -12}) => (
+  <div style={{position: 'absolute', left: x, top: y, transform: `rotate(${rot}deg)`, border: `${size * 0.09}px solid ${RED}`, borderRadius: size * 0.12, padding: `0 ${size * 0.18}px`,
+    fontFamily: 'Anton', fontSize: size, lineHeight: 1.12, color: RED, letterSpacing: 4, textTransform: 'uppercase', boxShadow: `0 0 0 ${size * 0.03}px ${CREAM}`, background: 'rgba(246,236,210,0.55)', opacity: 0.95}}>{text}</div>
+);
+const Glow: React.FC<{children: React.ReactNode; w?: number; h?: number}> = ({children, w = 1920, h = 1080}) => (
+  <svg width={w} height={h} style={{position: 'absolute', inset: 0, filter: 'drop-shadow(0 0 14px rgba(255,236,190,0.95)) drop-shadow(12px 14px 0 rgba(23,17,13,0.85))'}}>{children}</svg>
+);
+// 1: big captain, money bag, "FAKE CAPTAIN"
 export const ThumbA: React.FC = () => (
   <AbsoluteFill style={{background: '#EDE0C4', overflow: 'hidden'}}>
-    <Bg><Office T={L[23] + 0.05} /></Bg>
-    <Circle cx={500} cy={780} rx={150} ry={250} />
-    <Big x={50} y={30} size={190} rot={-3}>HE WASN'T</Big>
-    <Big x={70} y={230} size={190} rot={-3} color={YEL}>A CAPTAIN</Big>
-    <Year x={60} y={860} size={120} />
+    <Bg grade="#f3e2bd"><Hall T={L[21] + 1.5} /></Bg>
+    <div style={{position: 'absolute', inset: 0, background: 'rgba(237,224,196,0.35)'}} />
+    <Glow><Puppet id="t1c" x={1380} y={1660} s={5.2} flip L={LOOKS.captain} P={{ra: 35, re: 60, mouth: 3, hd: -4}} />
+      <g transform="translate(1000 1000) scale(2.4)"><path d="M -34 0 L -40 -40 L -14 -64 L -20 -78 L 20 -78 L 14 -64 L 40 -40 L 34 0 Z" fill="#b89c6a" stroke="#17110D" strokeWidth={3} /><text x={0} y={-22} textAnchor="middle" fontFamily="Anton" fontSize={30} fill="#17110D">M</text></g></Glow>
+    <Big x={60} y={60} size={260} rot={-3} color={YEL}>FAKE</Big>
+    <Big x={70} y={360} size={260} rot={-3}>CAPTAIN</Big>
+    <Circle cx={1400} cy={170} rx={250} ry={150} />
   </AbsoluteFill>
 );
-// B: the captain walks off with the money bag. "FAKE CAPTAIN"
+// 2: rubber stamp "FAKE" across the captain, soldiers saluting him
 export const ThumbB: React.FC = () => (
   <AbsoluteFill style={{background: '#EDE0C4', overflow: 'hidden'}}>
-    <Bg grade="#f3e2bd"><Hook T={6.2} /></Bg>
-    <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(23,17,13,0) 50%, rgba(23,17,13,0.5) 100%)'}} />
-    <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, filter: 'drop-shadow(0 0 12px rgba(255,236,190,0.9)) drop-shadow(10px 12px 0 rgba(23,17,13,0.85))'}}>
-      <Puppet id="tbc" x={1520} y={1500} s={4.2} flip L={LOOKS.captain} P={{ra: 70, re: 10, mouth: 4, hd: -4}} />
-    </svg>
-    <Big x={50} y={40} size={230} rot={-3} color={YEL}>FAKE</Big>
-    <Big x={60} y={290} size={230} rot={-3}>CAPTAIN</Big>
-    <Year x={70} y={850} size={130} />
+    <Bg grade="#f3e2bd"><Hall T={L[21] + 1.5} /></Bg>
+    <div style={{position: 'absolute', inset: 0, background: 'rgba(237,224,196,0.4)'}} />
+    <Glow>
+      {[0, 1].map((k) => <Puppet key={k} id={'t2s' + k} x={240 + k * 300} y={1250} s={2.6} L={k ? LOOKS.guardS : LOOKS.guard} P={{la: 160, le: 115, hd: -3}} />)}
+      <Puppet id="t2c" x={1250} y={1700} s={5.0} flip L={LOOKS.captain} P={{ra: 80, re: 0, mouth: 3, hd: -4}} />
+    </Glow>
+    <Stamp x={1180} y={640} size={230} text="FAKE" />
+    <Big x={60} y={50} size={150} rot={-3}>THEY <span style={{color: YEL}}>SALUTED</span></Big>
   </AbsoluteFill>
 );
-// C: guards on every door of the town hall. "HE ROBBED A TOWN HALL"
+// 3: before / after: the shoemaker and the captain, "SAME MAN"
 export const ThumbC: React.FC = () => (
   <AbsoluteFill style={{background: '#EDE0C4', overflow: 'hidden'}}>
-    <Bg grade="#f3e2bd"><Hall T={L[21] + 1.5} /></Bg>
-    <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 520, background: 'linear-gradient(180deg, rgba(237,224,196,0.9) 55%, rgba(237,224,196,0) 100%)'}} />
-    <Big x={50} y={30} size={180} rot={-3}>HE ROBBED</Big>
-    <Big x={70} y={220} size={180} rot={-3}>A <span style={{color: YEL}}>TOWN HALL</span></Big>
-    <Arrow a={[1500, 420]} c={[1480, 560]} b={[1000, 760]} />
+    <Bg grade="#f3e2bd"><div /></Bg>
+    <div style={{position: 'absolute', left: 955, top: 0, width: 10, height: 1080, background: INK}} />
+    <Glow>
+      <Puppet id="t3v" x={470} y={1480} s={4.0} L={LOOKS.voigt} P={{hd: 10, ra: 10, la: 10}} />
+      <Puppet id="t3c" x={1450} y={1480} s={4.0} flip L={LOOKS.captain} P={{ra: 15, re: 30, mouth: 3, hd: -4}} />
+    </Glow>
+    <Arrow a={[700, 260]} c={[960, 140]} b={[1220, 300]} />
+    <Big x={560} y={760} size={200} rot={-3} color={YEL}>SAME MAN</Big>
+  </AbsoluteFill>
+);
+// 4: one man, a whole army saluting: "HE FOOLED THEM ALL"
+export const ThumbD: React.FC = () => (
+  <AbsoluteFill style={{background: '#EDE0C4', overflow: 'hidden'}}>
+    <Bg grade="#f3e2bd"><div /></Bg>
+    <Glow>
+      <line x1={0} y1={1000} x2={1920} y2={1000} stroke={INK} strokeWidth={5} />
+      {[...Array(9)].map((_, k) => <Puppet key={k} id={'t4s' + k} x={110 + k * 105} y={1000} s={1.5} flip L={k % 2 ? LOOKS.guard : LOOKS.guardS} P={{la: 160, le: 115, hd: -3}} />)}
+      <Puppet id="t4c" x={1500} y={1400} s={4.4} flip L={LOOKS.captain} P={{ra: 35, re: 60, mouth: 3, hd: -6}} />
+    </Glow>
+    <Big x={60} y={50} size={210} rot={-3}>FOOLED</Big>
+    <Big x={70} y={290} size={210} rot={-3} color={YEL}>AN ARMY</Big>
   </AbsoluteFill>
 );
 // Shorts cover: text and action inside the middle 1080x1350
@@ -94,11 +120,8 @@ export const ThumbShort: React.FC = () => (
   <AbsoluteFill style={{background: '#EDE0C4', overflow: 'hidden'}}>
     <Bg grade="#f3e2bd"><Hook T={6.2} /></Bg>
     <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 900, background: 'linear-gradient(180deg, rgba(237,224,196,0.92) 60%, rgba(237,224,196,0) 100%)'}} />
-    <svg width={1080} height={1920} style={{position: 'absolute', inset: 0, filter: 'drop-shadow(0 0 12px rgba(255,236,190,0.9)) drop-shadow(10px 12px 0 rgba(23,17,13,0.85))'}}>
-      <Puppet id="tsc" x={780} y={2050} s={4.0} flip L={LOOKS.captain} P={{ra: 70, re: 10, mouth: 4, hd: -4}} />
-    </svg>
+    <Glow w={1080} h={1920}><Puppet id="tsc" x={780} y={2050} s={4.0} flip L={LOOKS.captain} P={{ra: 70, re: 10, mouth: 4, hd: -4}} /></Glow>
     <Big x={70} y={330} size={250} rot={-3} color={YEL}>FAKE</Big>
     <Big x={80} y={580} size={250} rot={-3}>CAPTAIN</Big>
-    <Year x={90} y={1430} size={140} />
   </AbsoluteFill>
 );

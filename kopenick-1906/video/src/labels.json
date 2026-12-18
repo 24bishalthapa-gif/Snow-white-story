@@ -102,5 +102,33 @@
    400,
    -20
   ]
+ },
+ {
+  "scene": "statue",
+  "t0": 216.86100000000002,
+  "t1": 221.0,
+  "kind": "title",
+  "text": "Köpenickiade",
+  "sub": "a stunt that fools officials with a uniform",
+  "subT": 217.661,
+  "screen": true,
+  "at": [
+   960,
+   150
+  ]
+ },
+ {
+  "scene": "cash",
+  "t0": 153.995,
+  "t1": 157.295,
+  "kind": "note",
+  "text": "pfennig",
+  "sub": "a German penny",
+  "subT": 154.595,
+  "screen": true,
+  "at": [
+   1500,
+   900
+  ]
  }
 ]

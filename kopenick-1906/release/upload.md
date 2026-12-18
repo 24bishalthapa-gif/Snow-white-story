@@ -1,6 +1,6 @@
 # Upload kit: The Fake Captain (Köpenick, 1906)
 
-**Title (long-form):** How a Broke Shoemaker Conquered a German Town in a Fake Uniform
+**Title (long-form):** The Craziest Heist in German History
 **Title (Short):** He Wasn't a Captain. Nobody Checked. (1906)
 
 **Description:**
@@ -15,4 +15,4 @@ Sources: "Wilhelm Voigt", Wikipedia; Treptow-Köpenick district history. Narrati
 - Altered or synthetic content (AI disclosure): ON (the voice is an AI clone).
 - Made for kids: No. Age restriction: No.
 - Subtitles (long-form): upload `subtitles_en.srt`. The Short has captions burned in.
-- Thumbnails: `thumbnail_A.jpg`, `thumbnail_B.jpg`, `thumbnail_C.jpg` for Test & Compare. Shorts cover: `thumbnail_short.jpg`.
+- Thumbnails (pick one, or up to 3 for Test & Compare): `thumbnail_A.jpg` FAKE CAPTAIN, `thumbnail_B.jpg` THEY SALUTED + FAKE stamp, `thumbnail_C.jpg` SAME MAN, `thumbnail_D.jpg` FOOLED AN ARMY. Shorts cover: `thumbnail_short.jpg`.
