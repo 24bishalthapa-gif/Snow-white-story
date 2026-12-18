@@ -1,0 +1,193 @@
+[
+ {
+  "scene": "hook",
+  "t0": 0.2,
+  "t1": 5.6,
+  "kind": "title",
+  "text": "Vienna, 1770",
+  "sub": "the Habsburg court",
+  "subT": 1.4,
+  "screen": true,
+  "at": [
+   960,
+   130
+  ]
+ },
+ {
+  "scene": "hook",
+  "t0": 13.92,
+  "t1": 17.38,
+  "kind": "title",
+  "text": "The Turk",
+  "screen": true,
+  "at": [
+   960,
+   960
+  ]
+ },
+ {
+  "scene": "dare",
+  "t0": 19.939,
+  "t1": 23.339,
+  "kind": "name",
+  "text": "Wolfgang von Kempelen",
+  "sub": "engineer at the court",
+  "subT": 21.239,
+  "at": [
+   860,
+   -440
+  ],
+  "to": [
+   600,
+   -300
+  ]
+ },
+ {
+  "scene": "dare",
+  "t0": 25.619,
+  "t1": 29.499,
+  "kind": "name",
+  "text": "Empress Maria Theresa",
+  "at": [
+   -760,
+   -660
+  ],
+  "to": [
+   -790,
+   -430
+  ]
+ },
+ {
+  "scene": "machine",
+  "t0": 39.649,
+  "t1": 46.089,
+  "kind": "name",
+  "text": "The Turk",
+  "at": [
+   440,
+   -560
+  ],
+  "to": [
+   150,
+   -420
+  ]
+ },
+ {
+  "scene": "tour",
+  "t0": 85.168,
+  "t1": 89.868,
+  "kind": "name",
+  "text": "Emperor Joseph II",
+  "screen": true,
+  "at": [
+   1250,
+   180
+  ],
+  "to": [
+   1120,
+   330
+  ]
+ },
+ {
+  "scene": "franklin",
+  "t0": 92.28800000000001,
+  "t1": 94.888,
+  "kind": "name",
+  "text": "Benjamin Franklin",
+  "at": [
+   -330,
+   -540
+  ],
+  "to": [
+   -500,
+   -340
+  ]
+ },
+ {
+  "scene": "maelzel",
+  "t0": 104.531,
+  "t1": 108.31099999999999,
+  "kind": "name",
+  "text": "Johann M\u00e4lzel",
+  "sub": "showman",
+  "subT": 103.911,
+  "at": [
+   300,
+   -540
+  ],
+  "to": [
+   520,
+   -340
+  ]
+ },
+ {
+  "scene": "palace",
+  "t0": 110.131,
+  "t1": 113.411,
+  "kind": "title",
+  "text": "Sch\u00f6nbrunn Palace",
+  "sub": "Vienna, 1809",
+  "subT": 111.131,
+  "screen": true,
+  "at": [
+   960,
+   1000
+  ]
+ },
+ {
+  "scene": "napoleon",
+  "t0": 113.911,
+  "t1": 117.111,
+  "kind": "name",
+  "text": "Napoleon Bonaparte",
+  "at": [
+   -240,
+   -580
+  ],
+  "to": [
+   -480,
+   -380
+  ]
+ },
+ {
+  "scene": "poe",
+  "t0": 130.415,
+  "t1": 136.05499999999998,
+  "kind": "name",
+  "text": "Edgar Allan Poe",
+  "at": [
+   -340,
+   -500
+  ],
+  "to": [
+   -20,
+   -270
+  ]
+ },
+ {
+  "scene": "museum",
+  "t0": 200.67499999999998,
+  "t1": 208.015,
+  "kind": "title",
+  "text": "Philadelphia",
+  "sub": "1854",
+  "subT": 204.975,
+  "screen": true,
+  "at": [
+   960,
+   140
+  ]
+ },
+ {
+  "scene": "final",
+  "t0": 222.607,
+  "t1": 227.131,
+  "kind": "title",
+  "text": "Mechanical Turk",
+  "screen": true,
+  "at": [
+   960,
+   960
+  ]
+ }
+]

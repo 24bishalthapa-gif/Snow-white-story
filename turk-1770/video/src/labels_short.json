@@ -1,0 +1,31 @@
+[
+ {
+  "scene": "snap",
+  "t0": 1.4600000000000002,
+  "t1": 6.08,
+  "kind": "name",
+  "text": "Napoleon",
+  "sub": "Emperor of France",
+  "subT": 2.56,
+  "at": [
+   -440,
+   -600
+  ],
+  "to": [
+   -550,
+   -400
+  ]
+ },
+ {
+  "scene": "snap",
+  "t0": 6.48,
+  "t1": 8.14,
+  "kind": "title",
+  "text": "The Turk",
+  "screen": true,
+  "at": [
+   540,
+   250
+  ]
+ }
+]

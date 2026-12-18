@@ -1,0 +1,138 @@
+[
+ {
+  "scene": "opening",
+  "t0": 2.4,
+  "t1": 5.5,
+  "kind": "name",
+  "text": "King Henry VI",
+  "at": [
+   -600,
+   -430
+  ],
+  "to": [
+   -610,
+   -205
+  ]
+ },
+ {
+  "scene": "erfurt",
+  "t0": 13.7,
+  "t1": 15.4,
+  "kind": "title",
+  "text": "Erfurt",
+  "sub": "Thuringia, Holy Roman Empire",
+  "screen": true,
+  "at": [
+   540,
+   330
+  ]
+ },
+ {
+  "scene": "erfurt",
+  "t0": 19.0,
+  "t1": 20.6,
+  "kind": "name",
+  "text": "Frederick Barbarossa",
+  "sub": "Emperor, Henry's father",
+  "subT": 19.4,
+  "at": [
+   640,
+   390
+  ],
+  "to": [
+   690,
+   540
+  ],
+  "screen": true
+ },
+ {
+  "scene": "rivals",
+  "t0": 23.5,
+  "t1": 27.7,
+  "kind": "name",
+  "text": "Conrad",
+  "sub": "Archbishop of Mainz",
+  "subT": 24.3,
+  "at": [
+   -600,
+   -330
+  ],
+  "to": [
+   -575,
+   -30
+  ]
+ },
+ {
+  "scene": "rivals",
+  "t0": 28.8,
+  "t1": 32.8,
+  "kind": "name",
+  "text": "Louis III",
+  "sub": "Landgrave of Thuringia",
+  "subT": 29.4,
+  "at": [
+   600,
+   -330
+  ],
+  "to": [
+   575,
+   -20
+  ],
+  "color": "woad"
+ },
+ {
+  "scene": "hall",
+  "t0": 46.5,
+  "t1": 47.9,
+  "kind": "name",
+  "text": "St Mary's Church",
+  "d": 0.55,
+  "at": [
+   -1000,
+   -800
+  ],
+  "to": [
+   -1180,
+   -600
+  ]
+ },
+ {
+  "scene": "tally",
+  "t0": 140.1,
+  "t1": 141.65,
+  "kind": "name",
+  "text": "Count Friedrich",
+  "sub": "of Abenberg",
+  "subT": 140.6,
+  "at": [
+   -480,
+   415
+  ]
+ },
+ {
+  "scene": "tally",
+  "t0": 141.7,
+  "t1": 143.55,
+  "kind": "name",
+  "text": "Count Gozmar",
+  "sub": "of Ziegenhain",
+  "subT": 142.4,
+  "at": [
+   0,
+   415
+  ]
+ },
+ {
+  "scene": "tally",
+  "t0": 143.6,
+  "t1": 148.3,
+  "kind": "name",
+  "text": "Count Henry",
+  "sub": "of Schwarzburg",
+  "subT": 144.1,
+  "at": [
+   480,
+   415
+  ]
+ }
+]
