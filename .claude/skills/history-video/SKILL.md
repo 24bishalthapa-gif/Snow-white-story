@@ -3,18 +3,26 @@ name: history-video
 description: Make an animated history video (YouTube long-form 16:9 and/or a vertical Short) in the owner's "Vellum & Gall" paper-puppet style, from topic to script, voiceover timing, animation, labels, captions, sound mix, thumbnails and upload text. Use when the owner asks for a new history video, short, script, thumbnail or upload kit, or says "use the history-video skill".
 ---
 
-# History video pipeline (owner-approved, first used on Erfurt 1184)
+# History video pipeline (owner-approved; used on Erfurt 1184 and Köpenick 1906)
 
-The working example of everything here is `erfurt-1184/` in this repo: script, voice, Remotion project, audio mixer and release files. **Start a new video by copying `erfurt-1184/video` and `erfurt-1184/audio` into a new folder** (`<topic-year>/`), then replace the scenes. Don't rebuild the engine from scratch.
+Two finished examples live in this repo, each with script, voice, Remotion project, audio mixer and release files:
+- `erfurt-1184/`: the first video.
+- `kopenick-1906/`: the newest engine. It adds lower Shorts captions, `note` labels for foreign words, quieter effects, more puppet hats and looks (`LOOKS` in `puppet.tsx`), and thumbnail compositions (`Thumbs.tsx`).
 
-Read `CLAUDE.md` at the repo root first: it holds the owner's standing preferences. `references/lessons.md` holds every bug we hit and its fix, and `references/upload.md` holds the YouTube settings.
+**Start a new video by copying `kopenick-1906/video` and `kopenick-1906/audio` into a new folder** (`<topic-year>/`), then replace the scenes. Don't rebuild the engine from scratch.
+
+Read `CLAUDE.md` at the repo root first: it holds the owner's standing preferences. `references/lessons.md` holds every bug we hit and its fix, `references/upload.md` holds the YouTube settings, and `references/resources.md` lists outside GitHub tools that suit this style.
 
 ## 0. The rules that matter most
 - **No AI-style gag jokes.** Analogies come from the subject itself, said plainly.
 - **Avoid stories whose key visual is a flood or wave.** Rooms, people, objects, diagrams and maps work well.
 - **Never speed up the voice.** Time every picture to the voiceover.
 - **Labels and arrows only for a name on its first appearance** (person, place, family or title). Never label objects (a window seat, the floor, a beam). Use an arrow for an explanation only when the picture can't be understood without it. Keep it professional and uncluttered.
-- **Sound effects never cover the voice.** Use voice-priority ducking (see step 6).
+- **Sound effects never cover the voice.** Keep them clearly quieter than the voice, but don't remove them (see step 6).
+- **Plain, strong hooks.** No "typical AI" patterns like "One man. One uniform. Zero questions." Say what happened in plain words, then a short tagline line such as "This is the craziest heist in German history."
+- **Unfamiliar foreign words get on-screen text, with no arrow** (e.g. Köpenickiade, pfennig). See step 4.
+- **Shorts captions sit low** (top ≈ 1430 of 1920), not mid-frame.
+- **Thumbnails: 1 to 3 punchy words** (e.g. FAKE CAPTAIN). The long hook line goes in the title, never on the thumbnail. Offer about 4 options.
 - **Make each video's look its own.** Keep the paper-puppet craft, but vary palette, props and transitions per story. For explanations, pick a fitting method from `references/explainers.md`, and vary them across videos.
 
 ## 1. Topic, facts, script → STOP
@@ -24,7 +32,13 @@ Read `CLAUDE.md` at the repo root first: it holds the owner's standing preferenc
    - a short style note for this story (palette tweak, key props);
    - numbered voiceover lines, each with a shot note.
    Use a hook in the first line, plain words and short sentences. End on a twist or a question.
-3. **Stop and wait** for the owner's voiceover MP3. It's an ElevenLabs clone of their voice, uploaded to the session.
+   - Length: 4 to 5 minutes at most (about 600 to 700 words), fast and exciting. A 13-minute draft was rejected.
+   - Hook: say the whole crazy story in one or two plain sentences, then a tagline line. Avoid triplet slogans and "Nobody. Nothing. Zero." patterns.
+3. **Stop and wait** for the owner to approve the script.
+4. **Voiceover (ElevenLabs, paid credits).** The owner's cloned voice is "Demonishere" (voice_id `PK7zmK67HuzEl4CD6Hdu`). Don't make a new clone, and don't use a local voice clone (rejected).
+   - Only after the script is approved, generate the **full read once**: model `eleven_v4`, stability 0.5, similarity 0.75, `mp3_44100_128`. No extra takes or test clips unless the owner asks, because credits are paid.
+   - Send only the voiceover lines (strip shot notes and brackets).
+   - The owner may also upload their own MP3 instead. Use whichever they give.
 
 ## 2. Voice timing
 Hugging Face is blocked in cloud sessions, so use the model from GitHub releases:
@@ -64,7 +78,8 @@ How to build it:
   - Look especially at label positions, frame edges and anything showing before its reveal.
 
 ## 4. Labels (names only)
-- Long-form labels are in `src/labels.json`, and Short labels in `src/labels_short.json`. Each entry has `scene`, `t0`/`t1`, `kind: name|title`, `text`, an optional `sub`, an `at` position, an arrow target `to`, and optionally `screen: true` for screen pixels.
+- Long-form labels are in `src/labels.json`, and Short labels in `src/labels_short.json`. Each entry has `scene`, `t0`/`t1`, `kind: name|title|note`, `text`, an optional `sub` (with `subT` to time it), an `at` position, an arrow target `to`, and optionally `screen: true` for screen pixels.
+- **Foreign or unheard words** (Köpenickiade, pfennig): use a `note` or `title` label with a short plain meaning in `sub` (e.g. "a German penny"), `screen: true`, and **no `to`, so there is no arrow**. Time it to the word with `wt()`. Show it once.
 - The animation: the arrow draws itself, the arrowhead pops, the letters land one by one in gold and dry to ink, then the underline wipes in.
 - Text sits on the far side of the arrow. With a mostly vertical arrow, the text is centred above it.
 - Check every label in a still. Keep it inside the frame and clear of the captions band in Shorts.
@@ -74,7 +89,7 @@ How to build it:
 - Captions:
   - Word by word, in chunks of at most 3 words.
   - Anton font, cream with a thick ink outline. Only the current word is yellow.
-  - Placed at y ≈ 1190, above the Shorts buttons.
+  - Placed low: `top: 1430` in `captions.tsx` (owner feedback; 1190 was too central). Keep labels and key action above y ≈ 1350 so they don't clash.
   - Fix ASR spellings in the `FIX` map and merge spelled-out numbers.
 - Reframe every camera key for the tall frame. Pan between items instead of zooming out.
 - Audio: `SHORT=1 python3 audio/erfurt_audio.py`. It cuts the voice before the next line and writes `out/short_mix.wav`.
@@ -82,7 +97,8 @@ How to build it:
 ## 6. Sound (audio/erfurt_audio.py; numpy/scipy only)
 - **Music:** hurdy-gurdy drone, frame drum and plucked line from `instruments.py`, ducked under the voice.
 - **Effects:** made in code with `sfx_gen.py`. Each label gets a soft quill-scratch sound.
-- **Voice priority:** while speech is active, effects stay ≥10 dB and music ≥14 dB under the voice envelope. Measure it, then listen to the busiest moment.
+- **Voice priority:** while speech is active, effects and music both stay ≥14 dB under the voice envelope (`voice_priority(..., margin_db=14.0)`), and effects get an extra −4.5 dB dip during speech. Effects overall sit about 14 LU under the voice. Measure it, then listen to the busiest moment.
+- The owner likes the effects, just quieter: lower them, don't delete them.
 - **Master:** −14 LUFS integrated, true peak ≤ −1 dBTP, with a 1 s fade at the end.
 
 ## 7. Render, mux, QA
@@ -99,13 +115,17 @@ QA before delivering:
 
 ## 8. Thumbnails (look human-made, not AI)
 - Render stills in Remotion from a real scene of the video, posed for the moment (shocked faces), with saturation and contrast pushed.
-- Text: 2 to 4 huge words in Anton with a thick ink outline and a hard shadow. Make one word red or yellow.
+- Keep the paper-puppet look (it's the channel's signature).
+- Text: **1 to 3 huge, punchy words** (FAKE CAPTAIN was the winner), in Anton with a thick ink outline and a hard shadow. Make one word red or yellow. The thumbnail shows *who or what*; the title says the hook. Never put the long tagline on the thumbnail.
+- Study what works on strong history thumbnails: one face with a clear emotion, one idea, high contrast, few words.
+- Make **about 4 options** (different text and pose) and let the owner choose; save the pick as `release/thumbnail_final.jpg`.
 - Add a hand-drawn marker circle or arrow, with a small "1184"-style date in blackletter.
-- Long-form: 1280×720. Make 3 versions for YouTube's Test & Compare.
+- Long-form: 1280×720. Spare options can go into YouTube's Test & Compare.
 - Shorts cover: 1080×1920, with text and action inside the middle 4:5 area, because the feed crops it.
 - Check at small size (168×94) to confirm it's still readable.
 
 ## 9. Deliver
 - Commit and push to the session branch.
-- Send the MP4, thumbnails and `release/` files with SendUserFile.
+- Send the MP4, thumbnails and `release/` files as thread attachments. MP4s over 25 MB can't be copied to the owner's laptop folder, so attach them; the small files can go to the laptop too.
+- Titles: the long-form title carries the hook line (e.g. "The Craziest Heist in German History"); the Short gets its own plain curiosity title.
 - Give the upload kit from `references/upload.md`.

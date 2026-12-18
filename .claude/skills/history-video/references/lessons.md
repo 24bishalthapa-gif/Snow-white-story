@@ -19,3 +19,16 @@
 | Shorts cover text cut off in the feed | Keep text inside the middle 1080×1350. |
 
 Speed: about 16 fps on simple scenes and about 5.5 fps on crowded ones at concurrency 4. A 3-minute video takes 11 to 17 min to render, so run it in the background.
+
+## Köpenick 1906 (owner feedback, all fixed in v2)
+| Problem | Fix |
+|---|---|
+| **Owner: hook felt flat, then the rewrite felt "typical AI"** | Plain hook: the whole story in 1 to 2 sentences, then a tagline line. No slogan triplets. |
+| **Owner: Shorts captions too central** | `top: 1430` in `captions.tsx`. |
+| **Owner: effects a bit loud** | Effects ≥14 dB under the voice, −4.5 dB extra dip in speech; about 4 dB lower overall. Kept, not removed. |
+| **Owner: didn't understand "Köpenickiade"** | On-screen `note`/`title` label with a short meaning, no arrow. Same for pfennig. |
+| **Owner: long-form thumbnails had too much text** | 1 to 3 words (FAKE CAPTAIN), tagline into the title, 4 options to choose from. |
+| ASR misspelled names (Voigt → "Feucht/Voycht", Köpenick → "Kupinik") | `voice/anchors.txt` with the ASR spellings for `lines.py`, plus a `FIX` map in `captions.tsx`. |
+| Vertical framing too small | Vertical keys at about `z*0.9`, not `z*0.62`; override per scene when needed. |
+| Rifle salute arm crossed the face | Salute with the back arm (`{la:160, le:115, hd:-3}`). |
+| MP4s too big to copy to the laptop (>25 MB), GitHub release blocked | Deliver MP4s as thread attachments. |
