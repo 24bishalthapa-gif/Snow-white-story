@@ -15,4 +15,4 @@ Sources: "Wilhelm Voigt", Wikipedia; Treptow-Köpenick district history. Narrati
 - Altered or synthetic content (AI disclosure): ON (the voice is an AI clone).
 - Made for kids: No. Age restriction: No.
 - Subtitles (long-form): upload `subtitles_en.srt`. The Short has captions burned in.
-- Thumbnails (pick one, or up to 3 for Test & Compare): `thumbnail_A.jpg` FAKE CAPTAIN, `thumbnail_B.jpg` THEY SALUTED + FAKE stamp, `thumbnail_C.jpg` SAME MAN, `thumbnail_D.jpg` FOOLED AN ARMY. Shorts cover: `thumbnail_short.jpg`.
+- Thumbnail: `thumbnail_final.jpg` (FAKE CAPTAIN, chosen by Bishal). Other options kept as thumbnail_B/C/D.jpg.
