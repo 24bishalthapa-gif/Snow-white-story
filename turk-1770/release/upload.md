@@ -6,11 +6,28 @@
 - **Thumbnail:** `thumbnail_final.jpg` (FAKE ROBOT, option A, chosen). Spares for YouTube's Test & Compare: `thumbnail_B.jpg` (WHO'S INSIDE?), `thumbnail_C.jpg` (HIDDEN MAN), `thumbnail_D.jpg` (CHESS HOAX).
 - **Description:**
   ```
-  In 1770, a court engineer in Vienna unveiled a wooden chess machine called the Turk. For 84 years it beat almost everyone who played it, including Napoleon, and nobody could prove how.
+  In 1770, a court engineer in Vienna built a chess-playing machine called the Turk. It toured Europe and America for 84 years and beat almost everyone who sat down to play it, including Napoleon Bonaparte and, reportedly, Benjamin Franklin.
 
-  Source: "Mechanical Turk", Wikipedia; Tom Standage, "The Turk" (2002). Narration voice made with AI.
+  Before every game, the audience was shown that the cabinet held nothing but gears. So how did a machine in 1770 play chess better than most people alive? This is the story of the Turk, the men who showed it off, and the secret that stayed hidden until the machine burned.
 
-  #history #chess #mechanicalturk #napoleon #hoax #historyanimated #weirdhistory #1770
+  Chapters
+  0:00 The chess machine
+  0:18 A dare at the Habsburg court
+  0:36 The Turk is unveiled
+  0:47 Proving nobody is inside
+  1:26 The tour of Europe
+  1:40 The showman Mälzel
+  1:49 Napoleon tries to cheat
+  2:06 America and Edgar Allan Poe
+  2:18 How the trick worked
+  2:48 A night inside the box
+  3:18 The fire and the secret
+  3:35 The Turk's name today
+
+  Sources: "Mechanical Turk", Wikipedia; Tom Standage, "The Turk" (2002).
+  Narration voice made with AI.
+
+  #history #chess #mechanicalturk #napoleon #hoax #historyanimated #weirdhistory
   ```
 - **Subtitles:** upload `subtitles_en.srt`.
 
