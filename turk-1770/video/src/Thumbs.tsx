@@ -123,3 +123,35 @@ export const ThumbShort: React.FC = () => (
     <Big x={110} y={510} size={170} rot={-4} color={RED}>CAUGHT</Big>
   </AbsoluteFill>
 );
+
+// Shorts cover v2: two big faces facing off over flying pieces, short text on top (all inside y 285..1635)
+const Faceoff: React.FC<{cam: {x: number; y: number; z: number}; nx: number; id: string}> = ({cam, nx, id}) => (
+  <Scene cam={cam}>
+    <TurkSet T={1} sweep={0.45} turk={{eyes: -1, glare: 1, sweepArm: 0.55}} />
+    <Puppet id={id} x={nx} y={300} s={2.2} L={LOOKS.napoleon} P={{mouth: 5, hd: -10, ra: 150, re: 40, la: 30, lean: -6}} />
+  </Scene>
+);
+export const ShortA: React.FC<{cx?: number; cy?: number; z?: number; nx?: number}> = ({cx = -190, cy = -190, z = 1.75, nx = -340}) => (
+  <AbsoluteFill><Bg>
+    <Faceoff cam={{x: cx, y: cy, z}} nx={nx} id="sa" />
+  </Bg>
+    <Big x={120} y={250} size={250} rot={-5} color={RED}>CAUGHT!</Big>
+    <Year x={760} y={1500} size={110} text="1809" />
+  </AbsoluteFill>
+);
+export const ShortB: React.FC = () => (
+  <AbsoluteFill><Bg>
+    <Faceoff cam={{x: -190, y: -190, z: 1.75}} nx={-340} id="sb" />
+  </Bg>
+    <Big x={80} y={290} size={175} rot={-4}>NAPOLEON</Big>
+    <Big x={130} y={470} size={175} rot={-4} color={RED}>CHEATED</Big>
+  </AbsoluteFill>
+);
+export const ShortC: React.FC = () => (
+  <AbsoluteFill><Bg>
+    <Faceoff cam={{x: -190, y: -190, z: 1.75}} nx={-340} id="sc" />
+  </Bg>
+    <Big x={90} y={300} size={190} rot={-4}>HE TRIED</Big>
+    <Big x={90} y={490} size={190} rot={-4} color={YEL}>TO CHEAT</Big>
+  </AbsoluteFill>
+);

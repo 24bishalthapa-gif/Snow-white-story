@@ -33,7 +33,7 @@
 
 ## Short (`turk_short.mp4`, 1080×1920, 0:51)
 - **Title:** Napoleon Cheated at Chess. The Machine Caught Him.
-- **Cover:** `thumbnail_short.jpg` (in the YouTube mobile app, tap the pencil on the cover while uploading; if you only get a frame picker, choose the sweep at about 0:36).
+- **Cover:** `thumbnail_short.jpg` (CAUGHT!, v2: big faces, Napoleon shocked, the Turk sweeping the board; spares `thumbnail_short_B.jpg` NAPOLEON CHEATED, `thumbnail_short_C.jpg` HE TRIED TO CHEAT) (in the YouTube mobile app, tap the pencil on the cover while uploading; if you only get a frame picker, choose the sweep at about 0:36).
 - **Description:**
   ```
   In 1809, Napoleon played chess against a machine called the Turk and tried to cheat. Full story on the channel.
