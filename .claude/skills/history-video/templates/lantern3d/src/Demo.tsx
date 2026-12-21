@@ -65,8 +65,8 @@ const Houses: React.FC<{id: string; roofs: [string, string]; hs: [number, number
 );
 
 // every card in the scene: art + where it stands
-type Placed = CardSpec & {art: React.ReactNode; u: number; position: V3; rotation?: V3; emissive?: number; shadow?: boolean};
-const useCards = (f: number): Placed[] => {
+export type Placed = CardSpec & {art: React.ReactNode; u: number; position: V3; rotation?: V3; emissive?: number; shadow?: boolean};
+export const useCards = (f: number): Placed[] => {
   const tw = Math.floor(f / 2) / 15; // on twos
   const walkA = -0.9 + Math.min(1, f / 330) * 1.0;
   return [

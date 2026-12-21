@@ -2,7 +2,7 @@
 
 The owner wants a channel that looks and sounds like nobody else. The rule (December 2026): **a unique angle on each story matters more than any one art style.** The look serves the angle. Paper puppets are one option, not a must.
 
-This guide sets the angle, the visual system that carries it, and the rules that keep it ours. It is a proposal: the owner approves or changes it, and this file is updated to match.
+This guide sets the angle, the visual system that carries it, and the rules that keep it ours. **The owner approved "The Case Files" on 21 December 2026.** Change this file when the owner changes the plan.
 
 ---
 
@@ -61,6 +61,21 @@ Long-form (about weekly, 4–5 min) uses the same beats with more build-up and t
 | **Sound** | Paper foley as the signature: card slides, a stamp thump, a page turn, the lamp's hum. Music sits well under the voice (SKILL.md step 6). |
 
 ---
+
+## 3b. The Case Files kit (ready to use)
+
+In `templates/lantern3d/` (demo composition `KitDemo`, preview `previews/kit_demo.mp4`):
+
+| Beat | Piece | Sound (`audio/paper_sfx.py`) |
+|---|---|---|
+| Case card | `CaseCardArt` (No., Where, When, Who) with `stamps` that slam in on their frame | `stamp`, `card_drop` |
+| The choice | two `ChoiceArt` cards slid onto the desk with `slide()`; the picked one is pushed forward | `card_slide`, `card_drop` |
+| Filed | a second stamp on the same card (CLOSED, UNSOLVED, …) | `stamp`, `file_close` |
+| A name's first appearance | `NameTagArt` hanging on a `Thread` next to the person (replaces an arrow label in 3D) | `pin_push` |
+| The gold | `GoldSeal` in `Demo.tsx` (metal, env reflections, one glint) | `gold_glint` |
+| Constant frame | the desk, the desk lamp's warm pool of light, the lamp hum | `lamp_hum` (very low) |
+
+`audio/kit_mix.py` shows how to place the sounds on the same frames as the picture.
 
 ## 4. The host (orangutan)
 
