@@ -8,7 +8,8 @@ For any new history video, Short, thumbnail or upload kit, follow the skill in `
 - The identity guide is `.claude/skills/history-video/references/identity.md`. Never copy another channel's characters, look, text or format.
 
 ## Host and camera (December 2026)
-- **Historian Gutan** (the owner's logo colours) is a **pop-up explainer only**: he folds into the frame for a few seconds where something needs explaining, then leaves. Never a host sitting at a desk through the video, never the main thing on screen. Long-form may open with a short pop-up.
+- **No Historian Gutan in Shorts.** The owner tried him as a desk host and as a pop-up explainer: both broke the flow. Shorts have no host. He may be tried later in long-form only, and only when the owner asks.
+- **Voices:** the owner's ElevenLabs voice ("Demon") narrates. Characters may speak with other ElevenLabs voices that match them (a woman's voice for a woman, a man's for a man, natural, not robotic). Lock the script first and generate each line **once**: never regenerate or test lines, to save the owner's credits.
 - **Keep it dynamic and crisp:** a camera event on most sentences (dive, whip pan with motion blur, snap zoom, punch-in with a little shake), gentle depth of field, MSAA, and a high-quality master with one final encode. See section 3c of `identity.md`.
 
 ## Humour
@@ -21,7 +22,7 @@ For any new history video, Short, thumbnail or upload kit, follow the skill in `
 - Calm water is fine (a lake, moat, river or harbour with ripples and reflections): use `lib/water.tsx` in 2D or the 3D diorama template. Contained moving water is fine too (a whirlpool, waterfall, draining lake, a mine or room filling): use `lib/flow.tsx`; the owner liked it on Lake Peigneur. Floods through towns and big waves are still out.
 
 ## Workflow that worked
-- Write the script with the toolkit's story formula and check the facts. Stop, then wait for the owner's voiceover MP3 (ElevenLabs clone of their voice).
+- Write the script with the toolkit's story formula and check the facts. Stop and get the owner's OK on the script. Then generate the voiceover with ElevenLabs ("Demon" for narration, matching voices for characters), each line once. The owner may also send an MP3 instead.
 - Time everything to the voiceover. A longer runtime is fine; never speed the voice up.
 - Use punchy word-by-word captions (Remotion captions).
 
