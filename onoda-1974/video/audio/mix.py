@@ -227,6 +227,12 @@ cg = cue('gunfight', 72.8)
 place(buf, gunshot(1.0), F(cg), 0.32)
 place(buf, gunshot(1.3), F(cg + 7), 0.24)
 place(buf, gunshot(1.6), F(cg + 16), 0.16)
+# scene 17: ten shots while thirty paper figures fall (a soft paper tick for each)
+a17 = SC[16]['shots'][0]['a'] + 14
+for i in range(10):
+    place(buf, gunshot(1.1 + 0.05 * i), F(a17 + i * 10), 0.2 - 0.008 * i)
+for i in range(0, 30, 2):
+    place(buf, card_drop(r), F(a17 + 2 + i * 3.3 + 5), 0.05)
 # thought bubbles open, verdict stamps land
 place(buf, pop(), F(SC[10]['a'] + 3), 0.14)
 place(buf, pop(), F(cue('studied', 55.8) + 2), 0.14)

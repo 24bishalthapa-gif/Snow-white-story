@@ -374,13 +374,33 @@ add(T(72.84), T(79.65), (a, b) => {
     pup('pol', 'police', {}, [-2.4, 0, -2.2])],
     three: <><JungleGround c="#3a3a26" /><LampGlow at={[0.8, 0.25, -2.2]} power={1.4 + Math.sin(f * 0.9) * 0.15} reach={5} /><Flash f={f} at={cg} pos={[-2.2, 1.0, -2.0]} /><Flash f={f} at={cg + 7} pos={[-2.2, 1.0, -2.0]} power={0.8} /></>};
 });
-// 17. "Islanders say Onoda killed as many as thirty people." quiet village at night
-add(T(79.65), T(84.03), (a, b) => [{a, b, hand: 0.003, keys: [k(a, [0, 1.0, 3.4], [0, 0.8, -2.5], {fov: 42, focus: [0, 0.9, -2.6], blur: 1.4}), k(b, [0, 0.95, 2.6], [0, 0.85, -2.5], {fov: 40, focus: [0, 0.9, -2.6], blur: 1.4})]}],
-() => ({light: 'night', ground: false, cards: [
-  {id: 'ridgeN1', freeze: true, box: [-1200, -420, 2400, 425], res: 1, u: 0.006, position: [1, 0, -8], art: <A.Ridge id="rgn1" h={300} c="#2c3f33" />, shadow: false},
-  ...[[-1.9, -3.2], [0, -3.6], [1.9, -3.1], [-0.9, -5.2], [1.0, -5.4]].map(([x, z], i) => ({id: 'hut' + (i % 2 ? 'L' : '1'), key: 'vh' + i, freeze: true, box: [-180, -350, 360, 355] as [number, number, number, number], res: 1.2, u: 0.0038, position: [x, 0, z] as V3, art: i % 2 ? <A.Hut id="hL" lit /> : <A.Hut id="h1" />})),
-  ...[0, 1, 2].map((i) => ({id: 'palm' + i, key: 'vp' + i, freeze: true, box: [-260, -760, 520, 765] as [number, number, number, number], res: 1.2, u: 0.0055, position: [[-3.2, 3.0, 0.2][i], 0, [-4.4, -4.8, -7][i]] as V3, art: <A.Palm id={'pm' + i} h={560 + i * 20} lean={[30, -50, 20][i]} />}))],
-  three: <><JungleGround c="#3a3a26" /><LampGlow at={[-0.9, 0.6, -5.1]} power={0.5} reach={3} /><LampGlow at={[1.0, 0.6, -5.3]} power={0.4} reach={3} /></>}));
+// 17. "Islanders say Onoda killed as many as thirty people." Onoda fires at night; thirty paper figures fall one by one
+// while a year tag runs 1945 -> 1972 (the deaths came over decades, not in one fight)
+const FIG = [...Array(30)].map((_, i) => {
+  const row = i % 3, col = Math.floor(i / 3);
+  return {x: -0.2 + col * 0.42 + row * 0.14, z: -2.6 - row * 0.9, kind: [0, 0, 1, 0, 2, 0, 1, 0, 2, 0][(i * 7) % 10]};
+});
+const SH0 = (a: number) => a + 14;
+add(T(79.65), T(84.03), (a, b) => [{a, b, hand: 0.004, hits: [...Array(10)].map((_, i) => ({f: SH0(a) + i * 10, a: 0.012})), keys: [
+  k(a, [-2.3, 1.0, 1.4], [-0.5, 0.85, -1.6], {fov: 42, focus: [-1.25, 0.9, -1.2], blur: 1.4}),
+  k(a + 40, [-2.0, 1.15, 1.9], [0.8, 0.9, -2.6], {fov: 46, focus: [0.6, 0.8, -2.8], blur: 1.2, ease: 'whip'}),
+  k(b, [-1.0, 1.7, 3.4], [0.9, 0.7, -2.8], {fov: 54, focus: [0.9, 0.6, -2.8], blur: 0.9})]}],
+(f, a) => {
+  const s0 = SH0(a), yr = 1945 + Math.min(27, Math.max(0, Math.round(27 * clamp((f - s0) / 100))));
+  const shot = (f - s0) >= 0 && (f - s0) % 10 < 3 && f - s0 < 100;
+  return {light: 'night', ground: false, cards: [
+    {id: 'ridgeN1', freeze: true, box: [-1200, -420, 2400, 425], res: 1, u: 0.006, position: [1.5, 0, -8], art: <A.Ridge id="rgn1" h={300} c="#2c3f33" />, shadow: false},
+    ...[0, 1, 2].map((i) => ({id: 'palm' + i, key: 'kp' + i, freeze: true, box: [-260, -760, 520, 765] as Box, res: 1.2, u: 0.0055, position: [[-2.6, 2.2, 4.6][i], 0, [-3.2, -5.6, -5][i]] as V3, art: <A.Palm id={'pm' + i} h={560 + i * 20} lean={[30, -50, 20][i]} />})),
+    ...[0, 1].map((i) => ({id: 'fern' + i, key: 'kf' + i, freeze: true, box: [-300, -300, 600, 305] as Box, res: 1.2, u: 0.0035, position: [[-1.9, -0.6][i], 0, [-0.9, -1.9][i]] as V3, art: <A.Fern id={'fn' + i} w={280} />})),
+    pup('k0', 'onodaO', {ra: 78, re: 4, la: 60, le: 40, hd: 6, lean: -4}, [-1.25, 0, -1.2]),
+    ...(shot ? [{id: 'muz', box: [-45, -75, 130, 150] as Box, res: 1.2, border: 0, u: 0.0018, position: [-0.62, 0.86, -1.15] as V3, art: <B2.Muzzle />, emissive: 1, shadow: false, lit: false}] : []),
+    ...FIG.map((g, i) => {
+      const t0 = s0 + 2 + i * 3.3, fall = clamp((f - t0) / 5);
+      return {id: 'fig' + g.kind, key: 'fg' + i, freeze: true, box: [-70, -320, 140, 325] as Box, res: 1.2, u: 0.0024, position: [g.x, 0, g.z] as V3, rotation: [-fall * 1.5, 0, 0] as V3, art: <B2.Figure kind={g.kind} />};
+    }),
+    {id: 'year', box: [0, 0, 520, 300], res: 2, border: 4, u: 0.0019, position: [0.9, 2.05, -2.6], art: <A.YearFlip year={yr} flip={0} />}],
+    three: <><JungleGround c="#3a3a26" />{shot ? <LampGlow at={[-0.6, 0.9, -1.0]} power={0.8} reach={2.6} /> : null}</>};
+});
 // 18. "Back in Japan, he had already been declared dead." a clerk in an office in Japan stamps his file
 add(T(84.03), T(87.24), (a, b) => {
   const cd = cue('dead', 86.2);

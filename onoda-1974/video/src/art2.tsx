@@ -222,3 +222,20 @@ export const DeskFlag: React.FC = () => (
     <circle cx={63} cy={-188} r={22} fill="#b8322a" />
   </g>
 );
+
+// a plain dark paper figure for a tally (no face): kind 0 farmer in a salakot, 1 policeman in a cap, 2 bare head
+export const Figure: React.FC<{kind?: number; c?: string}> = ({kind = 0, c = '#1d2320'}) => (
+  <g fill={c} stroke="#f1e6cc" strokeWidth={5} strokeLinejoin="round">
+    <path d="M-34 0 L-30 -150 Q-40 -215 -22 -232 L22 -232 Q40 -215 30 -150 L34 0 L8 0 L4 -120 L-4 -120 L-8 0 Z" />
+    <circle cx={0} cy={-262} r={30} />
+    {kind === 0 ? <path d="M-62 -270 L0 -312 L62 -270 Z" /> : null}
+    {kind === 1 ? <path d="M-34 -280 Q0 -312 34 -280 L42 -272 L-30 -272 Z" /> : null}
+  </g>
+);
+// a muzzle flash star
+export const Muzzle: React.FC = () => (
+  <g>
+    <path d="M0 -70 L18 -20 L80 0 L18 20 L0 70 L-10 20 L-40 0 L-10 -20 Z" fill="#ffd36a" />
+    <path d="M0 -34 L9 -10 L44 0 L9 10 L0 34 L-5 10 L-20 0 L-5 -10 Z" fill="#fff6d8" />
+  </g>
+);
