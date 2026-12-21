@@ -12,7 +12,7 @@ Two finished examples live in this repo, each with script, voice, Remotion proje
 
 **Start a new video by copying `turk-1770/video` and `turk-1770/audio` into a new folder** (`<topic-year>/`), then replace the scenes (drop `LakeTest` and `FlowTest` from `Root.tsx` unless you need them). Don't rebuild the engine from scratch.
 
-**Identity first:** `references/identity.md` sets the channel's angle (the Case Files: an orangutan archivist's desk, a paper world on it, "you" inside the story) and the visual system. The default world is the **Lantern Box** paper diorama in real light (`templates/lantern3d/`). **Other animation styles** (2D puppets, toon 3D, 3D landscape diorama, ink maps, shadow puppets, painted parallax, engraving lines, a Blender plate) are in `references/styles.md`, with starters in `templates/`. Pick the angle and styles in step 1.
+**Identity first:** `references/identity.md` sets the channel's angle (the Case Files: a paper world on a desk, "you" inside the story, Historian Gutan popping up only to explain, and a fast living camera) and the visual system. The default world is the **Lantern Box** paper diorama in real light (`templates/lantern3d/`). **Other animation styles** (2D puppets, toon 3D, 3D landscape diorama, ink maps, shadow puppets, painted parallax, engraving lines, a Blender plate) are in `references/styles.md`, with starters in `templates/`. Pick the angle and styles in step 1.
 
 Read `CLAUDE.md` at the repo root first: it holds the owner's standing preferences. `references/lessons.md` holds every bug we hit and its fix, `references/upload.md` holds the YouTube settings, `references/resources.md` lists outside GitHub tools, and `references/styles.md` is the style menu.
 

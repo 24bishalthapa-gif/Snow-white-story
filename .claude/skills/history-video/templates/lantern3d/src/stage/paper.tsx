@@ -13,10 +13,15 @@ import {fontsReady, onFontsReady} from './fonts';
 
 type Entry = {art: HTMLCanvasElement; out: HTMLCanvasElement; tex: THREE.CanvasTexture; depth: THREE.MeshDepthMaterial; key: string};
 const store = new Map<string, Entry>();
-let invalidate: (() => void) | null = null;
+const invalidators = new Set<() => void>();
+const invalidate = () => invalidators.forEach((fn) => fn());
 
-// Put this once inside <ThreeCanvas>: it lets the hidden SVGs ask for a redraw after they repaint.
-export const PaperBridge: React.FC = () => { invalidate = useThree((s) => s.invalidate); return null; };
+// Put this once inside each <ThreeCanvas>: it lets the hidden SVGs ask for a redraw after they repaint.
+export const PaperBridge: React.FC = () => {
+  const inv = useThree((s) => s.invalidate);
+  useLayoutEffect(() => { invalidators.add(inv); return () => { invalidators.delete(inv); }; }, [inv]);
+  return null;
+};
 
 export type CardSpec = {
   id: string;
@@ -160,7 +165,7 @@ export const CardArt: React.FC<CardSpec & {children: React.ReactNode}> = (c) => 
     e.key = key;
     paintSvg(svg, e.art.getContext('2d')!, c.res ?? 2, pad, pad);
     finish(e, c);
-    invalidate?.();
+    invalidate();
   });
   void f;
   return (

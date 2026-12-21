@@ -10,7 +10,7 @@ Choose at script time: read the shot notes, find the hardest shot, and pick the 
 
 | The story's key visuals | Style | Where it runs |
 |---|---|---|
-| Places with people in them, streets, rooms, close-ups of key objects; the desk, the case card, the host | **L. Lantern Box** paper diorama in real light (`templates/lantern3d`) (default) | Laptop for finals (cloud is slow: about 2.4 s a frame); cloud for previews |
+| Places with people in them, streets, rooms, close-ups of key objects; the desk, the case card | **L. Lantern Box** paper diorama in real light (`templates/lantern3d`) (default) | Laptop for finals (cloud is slow: about 2.4 s a frame); cloud for previews |
 | Explanations, diagrams, quick people scenes, a page in the file | **A. Vellum & Gall 2D puppets** | Cloud |
 | Same, plus a calm lake, river, moat or harbour seen from the side | **A + 2D Lake** (`water.tsx`) | Cloud |
 | Water that moves: a whirlpool, waterfall, draining lake, flooding mine or cellar, geyser; anything seen above and below ground | **A + flow kit** (`flow.tsx`) | Cloud or laptop |

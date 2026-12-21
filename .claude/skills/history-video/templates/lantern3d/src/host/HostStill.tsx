@@ -30,7 +30,7 @@ export const HostStill: React.FC<{look: 'logo' | 'orang'}> = ({look}) => {
     {id: 'hbook', freeze: true, box: [-160, -210, 320, 215], u: 0.0042, position: [0.75, -0.315, 1.7], rotation: [-Math.PI / 2, 0, -0.2], shadow: false, art: <HourglassBook id="hb" />},
     {id: 'blamp', freeze: true, box: [-125, -255, 250, 260], u: 0.006, position: [1.75, -0.32, 1.0], art: <BankerLamp />},
   ];
-  const cam = {p: [0.35, 2.6, 11.2] as V3, l: [0.2, 1.55, 0] as V3, fov: 40, focus: [-0.3, 3.0, 0] as V3, blur: 2.5};
+  const cam = {p: [0.35, 2.6, 11.2] as V3, l: [0.2, 1.55, 0] as V3, fov: 40, focus: [-0.3, 3.0, 0] as V3, blur: 2.5, roll: 0};
   return (
     <AbsoluteFill style={{background: '#120e12'}}>
       {cards.map((k) => <CardArt key={k.id} {...k}>{k.art}</CardArt>)}

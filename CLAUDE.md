@@ -7,6 +7,10 @@ For any new history video, Short, thumbnail or upload kit, follow the skill in `
 - Paper cutout is **not** required as the main look. Any look is fine if it serves the angle: paper puppets, the Lantern Box paper diorama, 3D toon, maps, or a new mix. Mixing styles inside one video is welcome where a look gets boring.
 - The identity guide is `.claude/skills/history-video/references/identity.md`. Never copy another channel's characters, look, text or format.
 
+## Host and camera (December 2026)
+- **Historian Gutan** (the owner's logo colours) is a **pop-up explainer only**: he folds into the frame for a few seconds where something needs explaining, then leaves. Never a host sitting at a desk through the video, never the main thing on screen. Long-form may open with a short pop-up.
+- **Keep it dynamic and crisp:** a camera event on most sentences (dive, whip pan with motion blur, snap zoom, punch-in with a little shake), gentle depth of field, MSAA, and a high-quality master with one final encode. See section 3c of `identity.md`.
+
 ## Humour
 - No stock "AI-style" gag jokes, like the belly-and-popping-belt analogy in the Beer Flood short. The owner dislikes these.
 - Analogies should come from the subject itself and be explained plainly. They should not be cartoon body or slapstick gags.
