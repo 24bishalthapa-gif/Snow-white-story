@@ -128,6 +128,8 @@ export const LIGHT = {
   day: {amb: '#a8c4a0', ambI: 0.85, key: '#fff0c8', keyI: 2.4, keyPos: [-5, 9, 6] as V3, fog: '#9fb79a', fogN: 6, fogF: 24, bg: '#b9cdb0'},
   // jungle by night: cool moonlight, dark green fog (a fire or flash adds warm light)
   night: {amb: '#4a5a7a', ambI: 0.5, key: '#9fb4e0', keyI: 0.9, keyPos: [6, 8, 4] as V3, fog: '#1c2630', fogN: 5, fogF: 18, bg: '#121a22'},
+  // a printed map seen flat-on (cards drawn unlit), soft even light for anything lit
+  map: {amb: '#fff3dc', ambI: 1.1, key: '#fff0d8', keyI: 1.0, keyPos: [-3, 6, 8] as V3, fog: '#1a1418', fogN: 60, fogF: 90, bg: '#1a1418'},
   // the desk at night under a lamp (documents)
   desk: {amb: '#6a6078', ambI: 0.55, key: '#ffd29a', keyI: 2.1, keyPos: [-3, 6, 4] as V3, fog: '#2a2026', fogN: 8, fogF: 30, bg: '#16121b'},
 };

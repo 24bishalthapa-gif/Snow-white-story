@@ -4,7 +4,7 @@ import {Ink, C, Poly, E, R, Ln, Cv, Pt} from './ink';
 
 export type Look = {
   robe: string; robe2?: string; trim?: string; hat?: 'field' | 'crown' | 'mitre' | 'helm' | 'cap' | 'hood' | 'coif' | 'tonsure' | 'pickel' | 'peaked' | 'top' | 'bowler' | 'flat' | 'tricorne' | 'bicorne' | 'bonnet' | 'none';
-  hatC?: string; hair?: string; beard?: boolean; mail?: boolean; badge?: 'castle' | 'cross' | 'none'; prop?: 'sword' | 'crozier' | 'spear' | 'seal' | 'rifle' | 'sabre' | 'none';
+  hatC?: string; hair?: string; beard?: boolean; mail?: boolean; badge?: 'castle' | 'cross' | 'none'; prop?: 'sword' | 'crozier' | 'spear' | 'seal' | 'rifle' | 'sabre' | 'paper' | 'none';
   stache?: boolean; stripes?: boolean; buttons?: boolean; collar?: string;
   belt?: boolean; young?: boolean;
 };
@@ -27,6 +27,7 @@ const Arm: React.FC<{x: number; y: number; a: number; e: number; col: string; tr
         {front && prop === 'crozier' ? <g transform={`translate(0 ${fa + 6})`}><Crozier /></g> : null}
         {front && prop === 'spear' ? <g transform={`translate(0 ${fa + 6})`}><Spear /></g> : null}
         {front && prop === 'rifle' ? <g transform={`translate(0 ${fa + 6})`}><Rifle /></g> : null}
+        {front && prop === 'paper' ? <g transform={`translate(4 ${fa + 2}) rotate(-80)`}><Ink id="ppr" s={R(-26, -34, 52, 66)} fill="#f4eedd" sw={1.6} /><Ink id="ppl" s={Ln([-16, -18], [16, -18])} sw={1} color="#8a8070" /><Ink id="ppl2" s={Ln([-16, -6], [14, -6])} sw={1} color="#8a8070" /><Ink id="ppl3" s={Ln([-16, 6], [16, 6])} sw={1} color="#8a8070" /></g> : null}
         {front && prop === 'seal' ? <g transform={`translate(0 ${fa + 14})`}><Ink id="seal" s={R(-14, 0, 28, 16)} fill={C.gold} sw={1.8} /></g> : null}
         <Pin x={0} y={0} />
       </g>

@@ -59,7 +59,16 @@ def mapt(t):
     for at, sh_ in shifts:
         if t >= at: s = sh_
     return round(t + s, 3)
-words = [{'w': w['w'], 's': mapt(w['s']), 'e': mapt(w['e'])} for w in json.load(open(os.path.join(V, 'words.json')))]
+def onset(t0, t1):  # first moment after t0 where the narration gets loud (a word that Vosk started inside a pause)
+    hop = int(0.01 * SR)
+    for i in range(int(t0 * SR), int(t1 * SR), hop):
+        if np.sqrt(np.mean(nar[i:i + hop] ** 2)) > 0.02: return i / SR
+    return t0
+raw = json.load(open(os.path.join(V, 'words.json')))
+for w in raw:
+    for at, _, _ in INS:
+        if w['s'] < at < w['e']: w['s'] = round(onset(at, w['e']), 3)
+words = [{'w': w['w'], 's': mapt(w['s']), 'e': mapt(w['e'])} for w in raw]
 for c in chars:  # caption words of character lines, spread by length
     ws = c['text'].split(); wt = [len(x) + 2 for x in ws]; acc = 0
     for x, k in zip(ws, wt):

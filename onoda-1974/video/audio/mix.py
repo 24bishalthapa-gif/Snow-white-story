@@ -125,24 +125,31 @@ def surf(dur):
 
 
 # ---- beds per scene ----
-DAY = {1, 8, 9, 10, 15, 19, 21, 27}
+DAY = {1, 2, 3, 6, 8, 9, 10, 11, 12, 13, 14, 15, 19, 20, 21, 27, 28, 30, 31}
 NIGHT = {16, 17, 22, 23, 24}
-DESK = {2, 3, 4, 5, 6, 11, 13, 14, 18, 20, 25, 26, 28, 30, 31}
+DESK = {4, 18, 26, 29}
+MAPS = {5, 25}
 XF = 0.25
+cw27 = cue('walked', 128.8)
 for i, s in enumerate(SC, 1):
     a, b = F(s['a']), F(s['b'])
+    if i == 27:
+        place(buf, widen(lp(colored(ns(F(cw27) - a), r, slope=-1.2), 300) * 0.006, r), a)  # the map part
+        a = F(cw27)
     d = b - a + XF
     env = curve(ns(d), [(0, 0), (XF, 1), (d - XF, 1), (d, 0)])
-    if i in DAY or i == 7 or i == 12 or i == 29:
+    if i in DAY or i == 7:
         bed = insects(d, i, 17 + i % 5, 4300 + 90 * (i % 7)) * 0.010 + lp(colored(ns(d), r, slope=-1.0), 700) * 0.010
         place(buf, widen(bed * env, r, 15, 0.8), a)
-        for k in range(int(d / 2.3)):
-            place(buf, widen(bird(r.uniform(0.3, 0.6)), r, 5, 0.4), a + 0.4 + k * 2.3 + r.uniform(0, 1), 0.012)
+        for kk in range(int(d / 2.3)):
+            place(buf, widen(bird(r.uniform(0.3, 0.6)), r, 5, 0.4), a + 0.4 + kk * 2.3 + r.uniform(0, 1), 0.012)
     if i in NIGHT:
         bed = insects(d, i, 32, 4900) * 0.012 + insects(d, i + 1, 27, 3800) * 0.006 + lp(colored(ns(d), r, slope=-1.0), 500) * 0.010
         place(buf, widen(bed * env, r, 15, 0.8), a)
     if i in DESK:
         place(buf, widen(lamp_hum(d, r) * env * 0.02, r), a)
+    if i in MAPS:
+        place(buf, widen(lp(colored(ns(d), r, slope=-1.2), 300) * env * 0.006, r), a)
     if i == 7:
         place(buf, widen(surf(d) * env * 0.05, r, 13, 0.7), a)
     if i == 16 or i in (22, 23, 24):
@@ -166,21 +173,52 @@ for s in SC:
             place(buf, thump(), F(f), 0.13)
 
 # ---- events ----
-# year counter clicking 1945 -> 1974
-s0, s1 = SC[1]['a'] + 8, cue('earlier', 5.3)
+def pop():
+    """a bubble popping open: a soft round blip with a papery edge"""
+    m = ns(0.12); t = np.arange(m) / SR
+    blip = np.sin(2 * np.pi * (380 + 900 * t / 0.12) * t) * np.exp(-t / 0.03)
+    return fades(norm(blip * 0.8 + bp(colored(m, r), 2000, 7000) * np.exp(-t / 0.01) * 0.3, 0.8))
+
+
+def scribble(dur):
+    """a felt pen circling a line"""
+    m = ns(dur); t = np.arange(m) / SR
+    am = 0.55 + 0.45 * np.sin(2 * np.pi * 7 * t) ** 2
+    return fades(norm(bp(colored(m, r, slope=-0.3), 1500, 6500) * am * curve(m, [(0, 0), (0.05, 1), (dur - 0.05, 1), (dur, 0)]), 0.7))
+
+
+def bolt():
+    """a rifle bolt worked: two short metal clacks"""
+    a_ = modal(0.08, [(1900, 1.0, 0.01), (3200, 0.6, 0.006), (700, 0.5, 0.02)], r)
+    x = np.zeros(ns(0.3)); x[:len(a_)] += a_; x[ns(0.17):ns(0.17) + len(a_)] += a_ * 0.8
+    return fades(norm(x, 0.7))
+
+
+def map_flight(dur):
+    """the plane on the map: a small distant engine, a little brighter than the jungle plane"""
+    return plane(dur) * 0.8
+
+
+# 2. the counter runs back, 1974 -> 1945
+s0, s1 = cue('ended', 6), cue('earlier', 7.5)
 for f in range(s0, s1, 2):
     place(buf, tick(), F(f), 0.06)
-# rifle and rounds
-place(buf, card_slide(r, 0.5), F(SC[2]['a']) + 0.1, 0.08)
+# 3. the rifle still works
+place(buf, bolt(), F(cue('worked', 9.5)), 0.12)
 # name tags drop on their threads
 for w, after in [('hiroo', 12.5), ('norio', 87), ('major', 118.5), ('marcos', 137.5)]:
     place(buf, card_drop(r), F(cue(w, after) + 10), 0.18)
-# map route and Lubang mark
-place(buf, card_slide(r, 0.6), F(SC[4]['a'] + 30), 0.05)
-# gold orders
-for f in (cue('surrender', 24.5), cue('life', 24.5)):
-    place(buf, gold_glint(r), F(f), 0.07)
-# the note
+# 5. the flight from Tokyo to Lubang, the landing ring, the snap into the island
+cs5, cl5, cm5 = cue('sent', 17.5), cue('lubang', 21), cue('small', 22)
+place(buf, widen(map_flight(F(cl5 - cs5) + 0.4), r, 9, 0.5), F(cs5), 0.05)
+place(buf, pop(), F(cl5), 0.14)
+place(buf, whoosh(0.3, 500, 6000), F(cm5) - 0.25, 0.08)
+# 6. the officer's bubble opens and his words type out
+ORD = [cue('never', 25.5), cue('surrender', 25.9), cue('never', 27), cue('take', 27.4), cue('his', 27.7), cue('own', 28), cue('life', 28.1)]
+place(buf, pop(), F(ORD[0] - 6), 0.16)
+for f in ORD:
+    place(buf, tick(), F(f), 0.05)
+# 9. the note
 place(buf, page_flip(r, 0.4), F(SC[8]['shots'][1]['a']), 0.12)
 # shots fired
 place(buf, gunshot(1.4), F(cue('shot', 43.9)), 0.28)
@@ -189,38 +227,55 @@ cg = cue('gunfight', 72.8)
 place(buf, gunshot(1.0), F(cg), 0.32)
 place(buf, gunshot(1.3), F(cg + 7), 0.24)
 place(buf, gunshot(1.6), F(cg + 16), 0.16)
-# stamps
-for w, after in [('propaganda', 48.5), ('fake', 55), ('dead', 84)]:
+# thought bubbles open, verdict stamps land
+place(buf, pop(), F(SC[10]['a'] + 3), 0.14)
+place(buf, pop(), F(cue('studied', 55.8) + 2), 0.14)
+place(buf, pop(), F(cue('a', 65.1) + 2), 0.14)
+for w, after in [('propaganda', 49.3), ('fake', 57.8), ('trick', 65.5), ('dead', 86.2)]:
     place(buf, stamp(r), F(cue(w, after)), 0.22)
-place(buf, file_close(r), F(SC[17]['a']) + 0.1, 0.08)
-# planes
+place(buf, scribble(F(cue('decided', 57) - cue('them', 56.5))), F(cue('them', 56.5)), 0.07)
+# 12 and 14. planes over the jungle, paper fluttering down
 place(buf, widen(plane(F(SC[11]['b'] - SC[11]['a'])), r, 9, 0.5), F(SC[11]['a']), 0.05)
-pl = SC[26]['shots'][1]['a'] - SC[26]['a']
-place(buf, widen(plane(F(pl) + 0.6), r, 9, 0.5), F(SC[26]['a']), 0.05)
-# leaflets falling, letters flipping
-for k in range(6):
-    place(buf, page_flip(r, 0.3), F(SC[11]['a'] + 40) + k * 0.45, 0.05)
-place(buf, page_flip(r, 0.45), F(SC[12]['a']) + 0.1, 0.1)
-for f in (cue('letters', 59), cue('photographs', 59)):
-    place(buf, card_drop(r), F(f), 0.14)
-place(buf, page_flip(r, 0.4), F(SC[13]['shots'][1]['a']), 0.13)
-# list, panda, snowman
-for f in (cue('lieutenant', 94), cue('panda', 94), cue('abominable', 94)):
-    place(buf, card_drop(r), F(f), 0.12)
+place(buf, widen(plane(F(70)), r, 9, 0.5), F(SC[13]['a']), 0.05)
+for kk in range(6):
+    place(buf, page_flip(r, 0.3), F(SC[11]['a'] + 40) + kk * 0.45, 0.05)
+for kk in range(7):
+    place(buf, page_flip(r, 0.3), F(cue('letters', 60)) + kk * 0.5, 0.05)
+# 18. the clerk raises the stamp
+place(buf, whoosh(0.2, 800, 5000), F(cue('dead', 86.2) - 4) - 0.1, 0.04)
+# 20. the search bubble and its three pop-ups
+place(buf, pop(), F(cue('lieutenant', 95.5) - 10), 0.12)
+for w, t in [('lieutenant', 95.5), ('panda', 96.8), ('abominable', 98)]:
+    place(buf, pop(), F(cue(w, t)), 0.12)
+place(buf, gold_glint(r), F(cue('order', 99.8)), 0.05)
 # days and nights spin
-for k in range(8):
-    place(buf, whoosh(0.18, 900, 7000), F(SC[20]['a']) + 0.12 + k * 0.22, 0.025)
-# camera shutter
-cp = cue('photos', 115.5)
-place(buf, shutter(), F(cp), 0.2)
-place(buf, shutter(), F(cp) + 0.35, 0.14)
-# the cease order glints
-tc = TL['chars']; ce = [c for c in tc if c['who'] == 'taniguchi'][0]['e']
-place(buf, gold_glint(r), ce - 10 / FPS, 0.08)
-place(buf, card_slide(r, 0.5), F(SC[28]['a']) + 0.4, 0.07)  # sword handed over
-for f in (cue('leaflets', 145), cue('letters', 145), cue('family', 145)):
-    place(buf, card_drop(r), F(f), 0.1)
-place(buf, gold_glint(r), F(cue('could', 151) + 6), 0.1)
+for kk in range(8):
+    place(buf, whoosh(0.18, 900, 7000), F(SC[20]['a']) + 0.12 + kk * 0.22, 0.025)
+# 25. Suzuki flies home; the photo pops up at Tokyo
+cf25, ca25 = cue('flew', 116), cue('proof', 117.5)
+place(buf, widen(map_flight(F(ca25 - cf25) + 0.5), r, 9, 0.5), F(cf25) - 0.25, 0.05)
+place(buf, shutter(), F(ca25 + 2), 0.18)
+# 27. Taniguchi's flight
+cm27, cl27 = cue('march', 125.2), cue('lubang', 128)
+place(buf, widen(map_flight(F(cl27 - cm27) + 0.4), r, 9, 0.5), F(cm27), 0.05)
+place(buf, pop(), F(cl27), 0.1)
+# 28. his bubble
+tw0 = [w for w in TL['words'] if w.get('who') == 'taniguchi'][0]['s']
+place(buf, pop(), tw0 - 4 / FPS, 0.14)
+place(buf, gold_glint(r), [c for c in TL['chars'] if c['who'] == 'taniguchi'][0]['e'] - 0.1, 0.06)
+# 29. sword handed over
+place(buf, card_slide(r, 0.5), F(cue('sword', 137.5)), 0.07)
+# 30. the counter runs forward; three things thrown at him bounce off and fall
+for f in range(SC[29]['a'] + 4, cue('years', 144) + 4, 2):
+    place(buf, tick(), F(f), 0.05)
+for w, t in [('leaflets', 145), ('letters', 146), ('family', 147.5)]:
+    c = cue(w, t)
+    place(buf, whoosh(0.3, 400, 5000), F(c - 8), 0.07)
+    place(buf, card_drop(r), F(c), 0.18)
+    place(buf, card_drop(r), F(c) + 0.9, 0.08)
+# 31. the order appears, he salutes
+place(buf, pop(), F(cue('reading', 152)), 0.14)
+place(buf, gold_glint(r), F(cue('could', 153.3)), 0.1)
 
 mix = voice * 1.0 + buf
 mix = mix / (np.max(np.abs(mix)) + 1e-9) * 0.89
