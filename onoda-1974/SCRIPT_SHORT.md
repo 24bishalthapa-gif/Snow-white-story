@@ -7,35 +7,35 @@ Facts checked against Wikipedia: "Hiroo Onoda" and "Norio Suzuki (explorer)", De
 
 NARRATOR: In 1974, a Japanese soldier walked out of the jungle to surrender. His war had ended twenty-nine years earlier. His rifle still worked, and he had five hundred rounds.
 
-NARRATOR: December 1944. You're Second Lieutenant Hiroo Onoda, trained in guerrilla warfare at an army spy school. You're sent to Lubang, a small island in the Philippines. Your orders: never surrender, and never take your own life.
+NARRATOR: His name was Hiroo Onoda. In December 1944, the army sent him, a young lieutenant trained in guerrilla warfare, to Lubang, a small island in the Philippines. His orders: never surrender, and never take his own life.
 
-NARRATOR: The Americans land in February 1945. You and three men slip into the hills.
+NARRATOR: The Americans landed in February 1945. Onoda and three of his men slipped into the hills.
 
-NARRATOR: That October, you find a note from the islanders. "The war ended on August fifteenth. Come down from the mountains." But you've just been shot at. If the war was over, why would anyone shoot? So it's propaganda.
+NARRATOR: That October, they found a note from the islanders. "The war ended on August fifteenth. Come down from the mountains." But they had just been shot at. If the war was over, why would anyone shoot? So it had to be propaganda.
 
-NARRATOR: Then planes drop leaflets, with a surrender order from a Japanese general. You study them, and decide they're fake.
+NARRATOR: Then planes dropped leaflets, with a surrender order from a Japanese general. Onoda studied them, and decided they were fake.
 
-NARRATOR: In 1952, letters from your own families fall from the sky, with photographs. A clever trick, you decide.
+NARRATOR: In 1952, letters from the men's own families fell from the sky, with photographs. A clever trick, he decided.
 
-NARRATOR: One of your men walks out and surrenders. Another is shot in 1954. The last is killed in 1972, in a gunfight with police, while you're burning villagers' rice. Islanders say you killed as many as thirty people.
+NARRATOR: One of his men walked out and surrendered. Another was shot in 1954. The last was killed in 1972, in a gunfight with police, while the two of them were burning villagers' rice. Islanders say Onoda killed as many as thirty people.
 
-NARRATOR: Back home, Japan has already declared you dead.
+NARRATOR: Back in Japan, he had already been declared dead.
 
-NARRATOR: Then, in February 1974, a young Japanese traveller named Norio Suzuki comes looking for you. He said he was searching for Lieutenant Onoda, a panda, and the Abominable Snowman, in that order. He finds you in four days.
+NARRATOR: Then, in February 1974, a young Japanese traveller named Norio Suzuki went looking for him. Suzuki said he was searching for Lieutenant Onoda, a panda, and the Abominable Snowman, in that order. He found Onoda in four days.
 
 SUZUKI (young man, warm, careful): Onoda-san, the Emperor and the people of Japan are worried about you.
 
-NARRATOR: You still won't come out. Only your commander can relieve you.
+NARRATOR: Onoda still wouldn't come out. Only his commander could relieve him.
 
 ONODA (51, flat, stubborn): I am a soldier. I remain true to my duties.
 
-NARRATOR: So Suzuki flies home with photos as proof. Japan finds your old commander, Major Yoshimi Taniguchi. He's a bookseller now. On March 9th, 1974, he flies to Lubang, walks into the jungle, and reads you your orders.
+NARRATOR: So Suzuki flew home with photos as proof. Japan tracked down Onoda's old commander, Major Yoshimi Taniguchi. He was a bookseller now. On March 9th, 1974, he flew to Lubang, walked into the jungle, and read Onoda his orders.
 
 TANIGUCHI (old man, formal, slow): The Fourteenth Area Army has ceased all combat activity.
 
-NARRATOR: Two days later, in Manila, you hand your sword to President Marcos. He pardons you.
+NARRATOR: Two days later, in Manila, Onoda handed his sword to President Marcos, who pardoned him.
 
-NARRATOR: Twenty-nine years. Leaflets, letters, your own family: none of it could end your war. One old bookseller, reading out an order, could.
+NARRATOR: Twenty-nine years. Leaflets, letters, even his own family: none of it could end his war. One old bookseller, reading out an order, could.
 
 ## Fact notes
 - Sent to Lubang 26 Dec 1944 as a Second Lieutenant, trained at the Nakano School (Futamata branch) in guerrilla warfare. Orders: never surrender or take his own life.

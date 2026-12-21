@@ -12,6 +12,9 @@ For any new history video, Short, thumbnail or upload kit, follow the skill in `
 - **Voices (owner's choice, December 2026):** the owner records the narration himself. Always give the script as a **copy-paste block** of the narrator lines. Characters may speak: Claude makes those lines with free voices (Kokoro and similar), matching gender and age, tuned so they don't sound robotic. The owner's narration stays the main voice. Don't use ElevenLabs credits.
 - **Keep it dynamic and crisp:** a camera event on most sentences (dive, whip pan with motion blur, snap zoom, punch-in with a little shake), gentle depth of field, MSAA, and a high-quality master with one final encode. See section 3c of `identity.md`.
 
+## Narration
+- **Third person, never "you".** Tell the story about the real people ("he", "they"). The owner dislikes the second-person "you are…" angle.
+
 ## Humour
 - No stock "AI-style" gag jokes, like the belly-and-popping-belt analogy in the Beer Flood short. The owner dislikes these.
 - Analogies should come from the subject itself and be explained plainly. They should not be cartoon body or slapstick gags.

@@ -8,17 +8,17 @@ This guide sets the angle, the visual system that carries it, and the rules that
 
 ## 1. The angle: "The Case Files"
 
-**One line:** every story is a case file on a real, absurd moment in history. *You* are dropped into it, and then learn what really happened.
+**One line:** every story is a case file on a real, absurd moment in history, told in the third person about the real people in it.
 
 How a video works:
-- **You are the main character.** The voiceover speaks to "you" ("It's 1906. You're a shoemaker with a criminal record…"). The viewer lives the event, then learns what really happened.
+- **Told in the third person, never "you".** The owner rejected the second-person angle (December 2026). The narrator tells what the real people did ("His name was Hiroo Onoda…"), and the viewer follows them through the event.
 - **No host in Shorts.** Historian Gutan was tried as a desk host and as a pop-up explainer (December 2026); the owner dropped both because they break the flow. The story carries itself. He may come back in long-form later, only if the owner asks.
 - **The world is on the desk.** The place of the story is a handmade paper diorama standing on the archivist's desk, filmed like a real miniature: warm lamp light, long shadows, haze, shallow focus. Because everything is an object on the desk, **any other style fits in naturally**: an ink map unrolled on the desk, a period painting as a photo in the file, 2D puppets on a page, a toon-3D "model" built by the archivist. Mixing styles reads as one world, not as a patchwork.
 - **The camera is alive.** Paper can feel static, so the camera does the work: dives, whip pans with motion blur, snap zooms, punch-ins with a hit of shake, handheld drift (section 3c).
 
 Why this is ours and not borrowed:
 - Toon-3D story channels put flat cartoon people in a slick 3D city. Paper-cutout channels slide flat pieces on a table. **We film real-light paper dioramas with a fast, living camera, and no host in the way.** None of the reference channels do that.
-- The second-person "you" and the hard choice are common storytelling tools, not anyone's property. Our version is tied to the case-file device (see beats below), and we never copy another channel's characters, text, chapter format or logo.
+- The hard choice is a common storytelling tool, not anyone's property. Our version is tied to the case-file device (see beats below), and we never copy another channel's characters, text, chapter format or logo.
 
 ### Alternative angles (if the owner prefers)
 - **The Receipt:** every story is told as the bill for it: a till receipt that prints down the screen as events cost money, days, lives or dignity, ending on the total. Strong for "the most expensive mistake" stories.
@@ -32,9 +32,9 @@ Both still use the desk and the Lantern Box look; only the framing device change
 Use these as a skeleton, not a formula. Drop any beat that doesn't help the story.
 
 1. **Cold open inside the world (0–3 s).** The first line says the whole absurd thing plainly. Picture: the diorama, already moving. No logo, no "welcome".
-2. **The case card (about 3–6 s).** A filing card on the desk: real date, real place, "you" = who the viewer is. A red stamp: **YOU ARE HERE**. Rack focus from the card up into the diorama: this is the channel's signature move.
+2. **The case card (about 3–6 s).** A filing card on the desk: real date, real place, the person's name. A red stamp (the place or the year). Rack focus from the card up into the diorama: this is the channel's signature move.
 3. **Build-up.** Three or four beats, each bigger. A new picture or camera move every 2–4 s. A fresh turn in the story about every 20 s.
-4. **The choice.** Stop on the hard decision the real person faced. Two cards on the desk ("You go back in" / "You walk away"). One beat of silence. (This also invites comments.)
+4. **The choice.** Stop on the hard decision the real person faced. Two cards on the desk ("He goes back in" / "He walks away"). One beat of silence. (This also invites comments.)
 5. **What really happened.** The true outcome, checked against sources.
 6. **The gold.** One object in each story is gilded (gold leaf): the thing that matters most (the forged seal, the coin, the key, the letter). It glints once when its moment comes. Gold appears nowhere else in the video.
 7. **Filed.** A final stamp on the case card (CLOSED, UNSOLVED, REPEATED IN 1921…). The case is filed. The last line can loop back to the first.
