@@ -19,8 +19,25 @@ export const LOOK2: Record<string, Look> = {
   soldierA: {robe: '#837852', robe2: '#685e3f', hat: 'field', hatC: '#837852', hair: '#1e1712', prop: 'rifle'},
   soldierB: {robe: '#7c7250', robe2: '#62593d', hat: 'field', hatC: '#7c7250', hair: '#1e1712', prop: 'rifle', young: true},
   clerkJ: {robe: '#3e3d44', robe2: '#2c2b31', hat: 'none', hair: '#15110e', collar: '#f3eee2', prop: 'seal', belt: false, buttons: false},
+  akatsuUp: {robe: '#7f7450', robe2: '#655b3d', hat: 'field', hatC: '#7f7450', hair: '#1e1712', prop: 'none', young: true},
   taniguchiPaper: {robe: '#3b3a3e', robe2: '#2a292d', hat: 'none', hair: '#d8d2c4', prop: 'paper', collar: '#f3eee2', belt: false, buttons: true},
 };
+
+// a 1944 army school in Japan: a long wooden barracks with a tiled roof, and a parade ground
+export const Barracks: React.FC<{w?: number}> = ({w = 2200}) => (
+  <g>
+    <Ink id="bkw" s={R(-w / 2, -520, w, 520)} fill="#b9a07a" sw={2} hatch={{gap: 22, ang: 0, w: 0.8, c: '#8a7354'}} still />
+    <Ink id="bkr" s={Poly([-w / 2 - 40, -500], [w / 2 + 40, -500], [w / 2 - 60, -700], [-w / 2 + 60, -700])} fill="#4a4a50" sw={2.2} hatch={{gap: 12, ang: 90, w: 0.7}} still />
+    {[...Array(Math.floor(w / 260))].map((_, i) => {
+      const x = -w / 2 + 130 + i * 260;
+      return i === 4 ? <Ink key={i} id={'bkd' + i} s={R(x - 70, -330, 140, 330)} fill="#5c432b" sw={1.8} still /> : (
+        <g key={i}><Ink id={'bkn' + i} s={R(x - 70, -380, 140, 150)} fill="#dfe4dc" sw={1.8} still />
+          <Ink id={'bkm' + i} s={Ln([x, -380], [x, -230])} sw={1.4} still /><Ink id={'bkh' + i} s={Ln([x - 70, -305], [x + 70, -305])} sw={1.4} still /></g>
+      );
+    })}
+    <Ink id="bkb" s={R(-w / 2, -40, w, 40)} fill="#7a6a52" sw={1.4} still />
+  </g>
+);
 
 // ---------------- the map ----------------
 const SEA = '#a7c1bb', SEA_D = '#86a6a0', LAND = '#e8dab0', LAND_J = '#e9cf9c', LAND_P = '#ead8a4', INKM = '#3a2e22';

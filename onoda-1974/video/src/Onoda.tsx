@@ -189,8 +189,11 @@ add(T(12.81), T(15.42), (a, b) => [{a, b, hand: 0.004, keys: [
   k(b, [0.2, 1.25, 1.9], [0, 1.15, -0.6], {focus: [0, 1.2, -0.6], blur: 2})]}],
 (f, a) => {
   const t = tag('tOnoda', 'Hiroo Onoda', 'Second Lieutenant, 1944', 0.3, 1.85, -0.4, f, cue('hiroo', 12.5));
-  return {light: 'lamp', cards: [{id: 'bdrop', freeze: true, box: [-450, -1100, 900, 1105], res: 0.9, border: 0, u: 0.0034, position: [0, 0, -1.6], shadow: false, art: <A.Backdrop />},
-    pup('onY', 'onodaY', {la: 6, ra: -4, hd: 0}, [0, 0, -0.6]), t], three: <><Desk />{tagThread(t)}<spotLight position={[-1.5, 3, 2.5]} target-position={[0, 1, -0.6]} angle={0.5} penumbra={0.7} intensity={14} color="#ffe2b8" distance={10} decay={1.3} castShadow /></>};
+  return {light: 'day', ground: false, cards: [{id: 'barracks', freeze: true, box: [-1150, -710, 2300, 715], res: 1, border: 0, u: 0.0034, position: [0.3, 0, -3.2], shadow: false, art: <B2.Barracks />},
+    ...[-2.6, 3.4].map((x, i) => ({id: 'palm' + i, key: 'yp' + i, freeze: true, box: [-260, -760, 520, 765] as Box, res: 1.2, u: 0.0045, position: [x, 0, -2.6] as V3, art: <A.Palm id={'pm' + i} h={560 + i * 20} lean={[20, -30][i]} />})),
+    ...(['soldierA', 'soldierB', 'akatsu'] as const).map((L, i) => pup('dr' + i, L, {walk: Math.floor(f / 2) / 15 + i * 0.3}, [lerp(-2.4, 2.4, ((f / 160 + i * 0.33) % 1)), 0, -2.3 - i * 0.15])),
+    pup('onY', 'onodaY', {la: 6, ra: -4, hd: 0}, [0, 0, -0.6]), t],
+    three: <><mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -3]} receiveShadow><planeGeometry args={[40, 30]} /><meshLambertMaterial color="#b8a27e" /></mesh>{tagThread(t)}</>};
 });
 // 5. "In December 1944, the army sent him, a young lieutenant trained in guerrilla warfare, to Lubang, a small island
 // in the Philippines." a real map: the plane flies from Tokyo to Lubang, then a cut to the island itself
@@ -231,12 +234,12 @@ add(T(24.66), T(29.19), (a, b) => {
 });
 // 7. "The Americans landed in February 1945." landing craft on a calm sea
 add(T(29.19), T(32.40), (a, b) => [{a, b, hand: 0.006, keys: [
-  k(a, [-1.5, 0.55, 3.4], [0.5, 0.3, -3], {fov: 42, focus: [0, 0.3, -2], blur: 1.2}),
-  k(b - 10, [-0.6, 0.5, 2.8], [0.5, 0.3, -3], {fov: 42, focus: [0, 0.3, -2], blur: 1.2}),
+  k(a, [-1.3, 0.42, 2.2], [0.3, 0.3, -1.6], {fov: 42, focus: [0.2, 0.3, -1.4], blur: 1.4}),
+  k(b - 10, [-0.5, 0.38, 1.7], [0.3, 0.3, -1.6], {fov: 42, focus: [0.2, 0.3, -1.4], blur: 1.4}),
   k(b, [-0.6, 0.5, 2.8], [6, 0.5, -1], {fov: 42, roll: -0.22, focus: [0, 0.3, -2], blur: 1.2, ease: 'in'})]}],
 (f, a, b) => {
   const p = clamp((f - a) / (b - a));
-  const boats: Placed[] = [[-1.4, -0.6], [0.4, -1.2], [2.0, -0.3]].map(([x, z], i) => ({id: 'lc', key: 'lc' + i, freeze: true, box: [-210, -100, 470, 105], res: 1.4, u: 0.0026, position: [x, 0.0, z - p * 2.2 + 0.4], art: <A.LandingCraft id="lca" />}));
+  const boats: Placed[] = [[-1.7, -0.9], [0.3, -1.6], [2.2, -0.6]].map(([x, z], i) => ({id: 'lc', key: 'lc' + i, freeze: true, box: [-210, -100, 470, 105], res: 1.4, u: 0.004, position: [x, 0.0, z - p * 2.2 + 0.6], art: <A.LandingCraft id="lca" />}));
   const shore: Placed[] = [[-3, -7.4], [-1.2, -7.8], [0.8, -7.5], [2.6, -7.9], [4.2, -7.3]].map(([x, z], i) => ({id: 'palm' + (i % 6), key: 'sp' + i, freeze: true, box: [-260, -760, 520, 765], res: 1.2, u: 0.0055, position: [x, 0.02, z], art: <A.Palm id={'pm' + (i % 6)} h={560 + (i % 6) * 20} lean={30} />}));
   return {light: 'day', ground: false, cards: [{id: 'ridge0', freeze: true, box: [-1200, -560, 2400, 565], res: 1, u: 0.007, position: [0, 0, -11], art: <A.Ridge id="rg0" h={420} />, shadow: false}, ...shore, ...boats], three: <><Sea /><Sand /></>};
 });
@@ -337,7 +340,7 @@ add(T(59.10), T(67.44), (a, b) => {
 // 15. "One of his men walked out and surrendered. Another was shot in 1954."
 add(T(67.44), T(72.84), (a, b) => {
   const c2 = cue('another', 69.9);
-  return [{a, b: c2 - 2, hand: 0.005, keys: [k(a, [0.2, 1.15, 3.2], [-0.2, 0.9, -1.4], {fov: 42, focus: [0, 1, -1.4], blur: 1.6}), k(c2 - 2, [-0.6, 1.1, 2.8], [-0.8, 0.9, -1.4], {fov: 42, focus: [-0.5, 1, -1.4], blur: 1.6})]},
+  return [{a, b: c2 - 2, hand: 0.005, keys: [k(a, [0.2, 1.15, 3.2], [-0.2, 0.9, -1.4], {fov: 42, focus: [0, 1, -1.4], blur: 1.6}), k(c2 - 2, [-1.6, 1.1, 2.8], [-2.2, 0.9, -1.5], {fov: 42, focus: [-2.2, 1, -1.5], blur: 1.6})]},
     {a: c2 - 2, b, hand: 0.005, hits: [{f: cue('shot', 69.9), a: 0.025}], keys: [k(c2 - 2, [0.4, 1.0, 2.2], [0.35, 0.8, -1.5], {fov: 40, focus: [0.4, 1, -1.5], blur: 2}), k(b, [0.4, 1.0, 1.9], [0.35, 0.75, -1.5], {fov: 38, focus: [0.4, 1, -1.5], blur: 2})]}];
 },
 (f, a) => {
@@ -345,7 +348,7 @@ add(T(67.44), T(72.84), (a, b) => {
   const leave = clamp((f - cw) / 40), fallen = clamp((f - cs - 2) / 7);
   return {light: 'day', cards: [...jungle(6),
     pup('r0', 'onodaO', {hd: f > cw ? -8 : 0}, [-0.5, 0, -1.35]),
-    pup('r1', 'akatsu', {walk: f > cw ? w : undefined}, [-1.1 - leave * 2.5, 0, -1.55], {flip: f > cw}),
+    pup('r1', f > cw ? 'akatsuUp' : 'akatsu', f > cw ? {walk: w, la: 165, ra: 165, le: 10, re: 10, hd: 4} : {}, [-1.1 - leave * 2.5, 0, -1.55], {flip: f > cw}),
     {...pup('r2', 'shimada', {}, [0.35, 0, -1.5]), rotation: [-fallen * 1.45, 0, 0]},
     pup('r3', 'kozuka', {}, [0.95, 0, -1.65])],
     three: <Flash f={f} at={cs} pos={[2.4, 1.0, -2.4]} />};
@@ -400,8 +403,9 @@ add(T(84.03), T(87.24), (a, b) => {
 // 19. "Then, in February 1974, a young Japanese traveller named Norio Suzuki went looking for him."
 add(T(87.24), T(94.17), (a, b) => [{a, b, hand: 0.005, keys: [
   k(a, [2.4, 1.2, 2.6], [6, 1.0, -1], {fov: 42, roll: -0.2, focus: [0.6, 1, -1.2], blur: 1.6}),
-  k(a + 9, [2.0, 1.2, 2.6], [0.6, 1.0, -1.2], {fov: 42, roll: 0, focus: [0.6, 1, -1.2], blur: 1.6, ease: 'out'}),
-  k(b, [0.4, 1.15, 2.2], [0.1, 1.05, -1.2], {fov: 40, focus: [0, 1.1, -1.2], blur: 1.8})]}],
+  k(a + 9, [2.0, 1.2, 2.6], [1.6, 1.0, -1.2], {fov: 42, roll: 0, focus: [1.6, 1, -1.2], blur: 1.6, ease: 'out'}),
+  k(Math.round((a + b) / 2), [1.1, 1.18, 2.4], [0.95, 1.02, -1.2], {fov: 42, focus: [0.95, 1, -1.2], blur: 1.7, ease: 'linear'}),
+  k(b, [0.35, 1.15, 2.2], [0.15, 1.05, -1.2], {fov: 40, focus: [0.1, 1.1, -1.2], blur: 1.8, ease: 'linear'})]}],
 (f, a, b) => {
   const p = clamp((f - a) / (b - a)), t = tag('tSuz', 'Norio Suzuki', 'traveller, 24', 0.3, 1.95, -1.0, f, cue('norio', 87));
   return {light: 'day', cards: [...jungle(7), pup('su', 'suzuki', {walk: Math.floor(f / 2) / 15, hd: -3}, [lerp(1.8, 0.1, p), 0, -1.2], {flip: true}),
@@ -409,30 +413,36 @@ add(T(87.24), T(94.17), (a, b) => [{a, b, hand: 0.005, keys: [
     three: tagThread(t)};
 });
 // 20. "Suzuki said he was searching for Lieutenant Onoda, a panda, and the Abominable Snowman, in that order."
-// he walks the jungle; the three things he hopes to find pop up in his thought bubble, numbered
+// a pop-up book: as each is named, a paper stand-up of it flips up out of the jungle floor and Suzuki turns to it
+const SEEK = () => ({cL: cue('lieutenant', 95.5), cp: cue('panda', 96.8), cy: cue('abominable', 98), co: cue('in', 99.5)});
 add(T(94.17), T(100.83), (a, b) => {
-  const cL = cue('lieutenant', 95.5);
-  return [{a, b, hand: 0.004, hits: [{f: cue('panda', 96.8), a: 0.008}, {f: cue('abominable', 98), a: 0.01}], keys: [
-    k(a, [1.2, 1.25, 2.9], [0.4, 1.3, -1.2], {fov: 44, focus: [0.3, 1.2, -1.2], blur: 1.6}),
-    k(cL - 4, [0.15, 1.6, 2.3], [0.05, 1.6, -1.2], {fov: 46, focus: [0, 1.8, -1.2], blur: 1.8, ease: 'out'}),
-    k(b, [-0.3, 1.6, 2.2], [-0.35, 1.6, -1.2], {fov: 46, focus: [-0.3, 1.8, -1.2], blur: 1.8})]}];
+  const {cL, cp, cy, co} = SEEK();
+  return [{a, b, hand: 0.004, hits: [{f: cL + 4, a: 0.008}, {f: cp + 4, a: 0.008}, {f: cy + 4, a: 0.01}], keys: [
+    k(a, [2.0, 1.2, 2.3], [1.45, 1.0, -1.2], {fov: 44, focus: [1.5, 1.0, -1.1], blur: 1.6}),
+    k(cL - 4, [1.6, 1.2, 2.1], [1.4, 1.05, -1.1], {fov: 44, focus: [1.5, 1.0, -1.1], blur: 1.6}),
+    k(cL + 4, [0.15, 1.1, 1.5], [-0.9, 0.75, -1.95], {fov: 42, focus: [-0.9, 0.8, -1.95], blur: 1.8, ease: 'whip'}),
+    k(cp - 4, [0.05, 1.08, 1.35], [-0.9, 0.75, -1.95], {fov: 42, focus: [-0.9, 0.8, -1.95], blur: 1.8}),
+    k(cp + 4, [0.0, 1.0, 1.3], [0.05, 0.55, -2.3], {fov: 40, focus: [0.05, 0.5, -2.3], blur: 2, ease: 'whip'}),
+    k(cy - 4, [0.0, 0.98, 1.2], [0.05, 0.55, -2.3], {fov: 40, focus: [0.05, 0.5, -2.3], blur: 2}),
+    k(cy + 5, [0.25, 1.25, 1.3], [0.9, 1.0, -2.9], {fov: 42, focus: [0.9, 0.9, -2.9], blur: 2, ease: 'whip'}),
+    k(co, [0.25, 1.25, 1.4], [0.88, 1.0, -2.9], {fov: 42, focus: [0.9, 0.9, -2.9], blur: 2}),
+    k(b, [0.55, 1.55, 3.6], [0.5, 0.85, -2.1], {fov: 50, focus: [0.4, 0.8, -1.9], blur: 1.4, ease: 'out'})]}];
 },
 (f, a, b) => {
-  const cL = cue('lieutenant', 95.5), cp = cue('panda', 96.8), cy = cue('abominable', 98), co = cue('order', 99.8);
-  const x = lerp(0.55, -0.45, clamp((f - a) / (b - a))), hi = f >= co;
-  const slot = (x0: number, sc: number, num: number, child: React.ReactNode) => sc <= 0.01 ? null : (
-    <g transform={`translate(${x0} 20) scale(${sc})`}>
-      {child}
-      <g transform="translate(-80 -150)"><circle r={30} fill={hi ? C.gold : C.madder} stroke={C.ink} strokeWidth={2} /><text y={12} fontFamily={FONT.caption} fontSize={34} fill="#fbf6ea" textAnchor="middle">{num}</text></g>
-    </g>
-  );
-  return {light: 'day', cards: [...jungle(16), pup('ss', 'suzuki', {walk: Math.floor(f / 2) / 15, hd: -3}, [x, 0, -1.2], {flip: true}),
-    {id: 'bpack', freeze: true, box: [-60, -170, 120, 175], res: 1.4, u: 0.0045, position: [x + 0.12, 0.35, -1.23], art: <A.Backpack />},
-    ...bub('bubS', <B2.ThoughtBubble id="tbs" w={780} h={580} tail="right">
-      {slot(-245, popS(f, cL), 1, <g transform="translate(-10 150) scale(0.95)"><Puppet id="miniO" L={A.LOOK.onodaOnone} P={{hd: 0}} /></g>)}
-      {slot(0, popS(f, cp), 2, <g transform="translate(0 140) scale(1.05)"><A.Panda /></g>)}
-      {slot(245, popS(f, cy), 3, <g transform="translate(0 140) scale(0.95)"><A.Yeti /></g>)}
-    </B2.ThoughtBubble>, [-460, -370, 920, 880], 0.0014, [x - 0.15, 2.2, -1.15], popS(f, cL - 10))]};
+  const {cL, cp, cy} = SEEK();
+  const x = lerp(2.2, 1.55, easeOut(clamp((f - a) / (cL - a)))), walking = f < cL;
+  const up = (at: number) => { const s = popS(f, at); return s <= 0.001 ? null : -(1 - s) * (Math.PI / 2); };
+  const stand = (id: string, at: number, box: Box, u: number, pos: V3, art: React.ReactNode): Placed[] => { const r = up(at); return r === null ? [] : [{id, freeze: true, box, res: 1.6, u, position: pos, rotation: [r, 0.1, 0], art}]; };
+  const look = f >= cy ? 14 : f >= cp ? 6 : f >= cL ? 2 : -3;
+  return {light: 'day', cards: [...jungle(16),
+    ...stand('upO', cL, [-115, -330, 240, 335], 0.0042, [-0.9, 0, -1.95], <Puppet id="upOp" L={A.LOOK.onodaOnone} P={{hd: 4}} />),
+    {id: 'fernU0', freeze: true, box: [-300, -300, 600, 305], res: 1.2, u: 0.0022, position: [-0.75, 0, -1.8], art: <A.Fern id="fnu0" w={280} />},
+    ...stand('upP', cp, [-105, -265, 210, 270], 0.0034, [0.05, 0, -2.3], <A.Panda />),
+    {id: 'fernU1', freeze: true, box: [-300, -300, 600, 305], res: 1.2, u: 0.0022, position: [0.2, 0, -2.15], art: <A.Fern id="fnu1" w={280} c="#3c6537" />},
+    ...stand('upY', cy, [-135, -295, 270, 300], 0.0062, [0.9, 0, -2.9], <A.Yeti />),
+    {id: 'bushU', freeze: true, box: [-220, -200, 440, 205], res: 1.2, u: 0.0035, position: [1.05, 0, -2.7], art: <A.Bush id="bsu" w={320} />},
+    pup('ss', 'suzuki', {walk: walking ? Math.floor(f / 2) / 15 : undefined, hd: look}, [x, 0, -1.05], {flip: true}),
+    {id: 'bpack', freeze: true, box: [-60, -170, 120, 175], res: 1.4, u: 0.0045, position: [x + 0.12, 0.35, -1.08], art: <A.Backpack />}]};
 });
 // 21. "He found Onoda in four days." four days and nights spin past, then Onoda steps out
 add(T(100.83), T(103.38), (a, b) => [{a, b, hand: 0.004, keys: [k(a, [0, 1.3, 3.4], [0, 1.6, -2], {fov: 46, focus: [0, 1.2, -1.6], blur: 1.2}), k(b, [0, 1.15, 2.6], [0, 1.1, -1.6], {fov: 42, focus: [0, 1.1, -1.4], blur: 1.6})]}],
@@ -449,8 +459,9 @@ const camp = (f: number, opt: {suz?: Pose; ono?: Pose} = {}): Built => ({light: 
   {id: 'tent', freeze: true, box: [-190, -235, 380, 240], res: 1.3, u: 0.0045, position: [1.8, 0, -2.2], art: <A.Tent />},
   {id: 'fireC', box: [-80, -110, 160, 115], res: 1.6, u: 0.004, position: [0.05, 0, -1.0], art: <A.Campfire t={Math.floor(f / 2) / 15} />, emissive: 0.9, shadow: false},
   pup('cs', 'suzuki', {hd: 4, la: 10, ...opt.suz}, [0.75, 0, -1.2], {flip: true}),
-  pup('co', 'onodaO', {hd: -2, ...opt.ono}, [-0.65, 0, -1.3])],
-  three: <><JungleGround /><LampGlow at={[0.05, 0.3, -0.95]} power={1.3 + Math.sin(f * 0.8) * 0.12 + Math.sin(f * 2.1) * 0.08} reach={5} /></>});
+  pup('co', 'onodaOnone', {hd: -2, ...opt.ono}, [-0.65, 0, -1.3]),
+  {id: 'rifleL', freeze: true, box: [-180, -30, 1310, 130], res: 1.2, border: 3, u: 0.0008, position: [-1.05, 0.02, -1.45], rotation: [0, 0, 1.25], art: <A.RifleFlat />}],
+  three: <><JungleGround /><LampGlow at={[0.05, 0.3, -0.95]} power={0.75 + Math.sin(f * 0.8) * 0.08 + Math.sin(f * 2.1) * 0.05} reach={5} /></>});
 add(T(103.38), T(107.6), (a, b) => [{a, b, hand: 0.004, keys: [k(a, [0.9, 1.25, 1.6], [0.7, 1.2, -1.2], {fov: 38, focus: [0.75, 1.3, -1.2], blur: 2.4}), k(b, [0.85, 1.25, 1.3], [0.7, 1.22, -1.2], {fov: 36, focus: [0.75, 1.3, -1.2], blur: 2.4})]}],
 (f) => camp(f, {suz: {mouth: talking('suzuki', f) ? 3 : 0, ra: 30, re: 40}}));
 add(T(107.6), T(112.0), (a, b) => {
@@ -508,7 +519,7 @@ add(T(132.47), T(137.71), (a, b) => {
   const c = CH.taniguchi;
   return [{a, b, hand: 0.003, keys: [
     k(a, [-0.05, 1.65, 3.4], [0.0, 1.6, -1.3], {fov: 46, focus: [-0.2, 1.6, -1.3], blur: 1.6}),
-    k(F(c.e) - 12, [0.05, 1.65, 3.1], [0.05, 1.62, -1.3], {fov: 46, focus: [0, 1.6, -1.3], blur: 1.6}),
+    k(F(c.e) - 1, [0.05, 1.65, 3.1], [0.05, 1.62, -1.3], {fov: 46, focus: [0, 1.6, -1.3], blur: 1.6}),
     k(b, [0.5, 1.45, 1.2], [0.55, 1.35, -1.35], {fov: 40, focus: [0.6, 1.3, -1.35], blur: 2.2, ease: 'out'})]}];
 },
 (f) => {

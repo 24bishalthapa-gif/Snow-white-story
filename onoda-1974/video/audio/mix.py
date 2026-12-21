@@ -125,9 +125,9 @@ def surf(dur):
 
 
 # ---- beds per scene ----
-DAY = {1, 2, 3, 6, 8, 9, 10, 11, 12, 13, 14, 15, 19, 20, 21, 27, 28, 30, 31}
+DAY = {1, 2, 3, 4, 6, 8, 9, 10, 11, 12, 13, 14, 15, 19, 20, 21, 27, 28, 30, 31}
 NIGHT = {16, 17, 22, 23, 24}
-DESK = {4, 18, 26, 29}
+DESK = {18, 26, 29}
 MAPS = {5, 25}
 XF = 0.25
 cw27 = cue('walked', 128.8)
@@ -244,9 +244,10 @@ for kk in range(7):
 # 18. the clerk raises the stamp
 place(buf, whoosh(0.2, 800, 5000), F(cue('dead', 86.2) - 4) - 0.1, 0.04)
 # 20. the search bubble and its three pop-ups
-place(buf, pop(), F(cue('lieutenant', 95.5) - 10), 0.12)
+# 20. three paper stand-ups flip up out of the ground, one per name
 for w, t in [('lieutenant', 95.5), ('panda', 96.8), ('abominable', 98)]:
-    place(buf, pop(), F(cue(w, t)), 0.12)
+    place(buf, whoosh(0.22, 700, 6000), F(cue(w, t)) - 0.12, 0.05)
+    place(buf, card_drop(r), F(cue(w, t)) + 0.12, 0.2)
 place(buf, gold_glint(r), F(cue('order', 99.8)), 0.05)
 # days and nights spin
 for kk in range(8):
