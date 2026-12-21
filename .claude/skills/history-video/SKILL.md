@@ -12,7 +12,7 @@ Two finished examples live in this repo, each with script, voice, Remotion proje
 
 **Start a new video by copying `turk-1770/video` and `turk-1770/audio` into a new folder** (`<topic-year>/`), then replace the scenes (drop `LakeTest` and `FlowTest` from `Root.tsx` unless you need them). Don't rebuild the engine from scratch.
 
-**Other animation styles** (3D paper diorama for lakes and landscapes, ink maps, shadow puppets, painted parallax, engraving lines, a Blender plate) are in `references/styles.md`, with a ready 3D starter in `templates/diorama3d/`. Pick the style in step 1.
+**Identity first:** `references/identity.md` sets the channel's angle (the Case Files: an orangutan archivist's desk, a paper world on it, "you" inside the story) and the visual system. The default world is the **Lantern Box** paper diorama in real light (`templates/lantern3d/`). **Other animation styles** (2D puppets, toon 3D, 3D landscape diorama, ink maps, shadow puppets, painted parallax, engraving lines, a Blender plate) are in `references/styles.md`, with starters in `templates/`. Pick the angle and styles in step 1.
 
 Read `CLAUDE.md` at the repo root first: it holds the owner's standing preferences. `references/lessons.md` holds every bug we hit and its fix, `references/upload.md` holds the YouTube settings, `references/resources.md` lists outside GitHub tools, and `references/styles.md` is the style menu.
 
@@ -26,7 +26,7 @@ Read `CLAUDE.md` at the repo root first: it holds the owner's standing preferenc
 - **Unfamiliar foreign words get on-screen text, with no arrow** (e.g. Köpenickiade, pfennig). See step 4.
 - **Shorts captions sit low** (top ≈ 1430 of 1920), not mid-frame.
 - **Thumbnails: 1 to 3 punchy words** (e.g. FAKE CAPTAIN). The long hook line goes in the title, never on the thumbnail. Offer about 4 options.
-- **Vellum & Gall is always the main look.** Effects from other projects get redrawn in ink and paper first; never switch a video to flat vector art.
+- **The angle comes first, not a fixed look (owner, December 2026).** Every video needs a unique angle on its story: a way of telling it that is the channel's own. The look is whatever serves that angle best: paper puppets (Vellum & Gall), the Lantern Box paper diorama, 3D toon, ink maps, or a new mix. Start from the identity guide `references/identity.md`. Never use a stock template look or copy another channel's look.
 - **If this skill or a file it names can't be found, stop and tell the owner** before making anything in another style.
 - **Make each video's look its own.** Keep the paper-puppet craft, but vary palette, props and transitions per story. For explanations, pick a fitting method from `references/explainers.md`, and vary them across videos.
 
@@ -38,14 +38,14 @@ Read `CLAUDE.md` at the repo root first: it holds the owner's standing preferenc
    - numbered voiceover lines, each with a shot note.
    Use a hook in the first line, plain words and short sentences. End on a twist or a question.
    - **Style choice:** find the hardest shot in the shot notes and pick a style from `references/styles.md` (default: 2D puppets). Say it in the style note, e.g. "2D puppets; the lake crossing in 3D diorama".
-   - **Long + Short pair:** when the owner wants both, write two separate scripts (`SCRIPT_LONG.md`, `SCRIPT_SHORT.md`) with different openings and no repeated sentences. The Short covers only the strangest part (45–55 s) and ends on a question the long video answers. Show both before animating.
-   - Length: 4 to 5 minutes at most (about 600 to 700 words), fast and exciting. A 13-minute draft was rejected.
+   - **Shorts first (owner's plan, December 2026):** most videos are now standalone Shorts of **more than one minute** (about 1:10–2:30, about 180–380 words, always under 3:00), each with its own script and voiceover. Never cut a Short down from a long video.
+   - **Long-form about once a week:** 4 to 5 minutes at most (about 600 to 700 words), fast and exciting. A 13-minute draft was rejected. If a story gets both, write two separate scripts (`SCRIPT_LONG.md`, `SCRIPT_SHORT.md`) with different openings and no repeated sentences; the Short must stand on its own.
    - Hook: say the whole crazy story in one or two plain sentences, then a tagline line. Avoid triplet slogans and "Nobody. Nothing. Zero." patterns.
 3. **Stop and wait** for the owner to approve the script.
 4. **Voiceover (ElevenLabs, paid credits).** The owner's cloned voice is "Demonishere" (voice_id `PK7zmK67HuzEl4CD6Hdu`). Don't make a new clone, and don't use a local voice clone (rejected).
    - Only after the script is approved, generate the **full read once**: model `eleven_v4`, stability 0.5, similarity 0.75, `mp3_44100_128`. No extra takes or test clips unless the owner asks, because credits are paid.
    - Send only the voiceover lines (strip shot notes and brackets).
-   - The owner may also upload their own MP3 instead (they did for the Turk). Use whichever they give; with a pair, there is one MP3 per script.
+   - The owner may also upload their own recording instead (they did for the Turk, and it is now preferred). Clean it with `bash .claude/skills/history-video/scripts/voice_clean.sh raw.m4a voice/vo.wav`. Side-character voices: see `references/identity.md` section 5. Use whichever they give; with a pair, there is one file per script.
    - The cloud network must allow `api.elevenlabs.io` (environment "snow-white-story" does). The key is a network secret saved through the credential form, never pasted in chat. If the API answers 401 "invalid key", say so and offer the script text for the owner to voice themselves.
 
 ## 2. Voice timing
@@ -99,8 +99,9 @@ How to build it:
 - Text sits on the far side of the arrow. With a mostly vertical arrow, the text is centred above it.
 - Check every label in a still. Keep it inside the frame and clear of the captions band in Shorts.
 
-## 5. Shorts version (1080×1920, under 3:00)
-- Same project. If the Short reuses the long voiceover, use a `short: true` composition with no lead-in (OFF = 0) and `SHORT_END`, so ending on an earlier line is fine. If it has its own voiceover (Turk), it gets its own scene list keyed to `TS`, and `labels_short.json`.
+## 5. Shorts (1080×1920, over 1:00 and under 3:00; the main format)
+- A Short has its own voiceover (like the Turk): its own scene list keyed to `TS`, and `labels_short.json`. For a Short with no long video, `T` from `timing.json` is enough. (Older projects cut the Short from the long voiceover with `short: true` and `SHORT_END`; don't do that for new Shorts.)
+- Over one minute, keep the pace up: a new picture or camera move every 2–4 s, and a fresh turn in the story about every 20 s so viewers don't swipe away.
 - Keep subjects above the captions: in the Turk Short a helper shifts each camera key down so the action sits in the top two-thirds.
 - Captions:
   - Word by word, in chunks of at most 3 words.
@@ -132,7 +133,7 @@ QA before delivering:
 
 ## 8. Thumbnails (look human-made, not AI)
 - Render stills in Remotion from a real scene of the video, posed for the moment (shocked faces), with saturation and contrast pushed.
-- Keep the paper-puppet look (it's the channel's signature).
+- Use the video's own look and angle, so the thumbnail matches what the viewer gets.
 - Text: **1 to 3 huge, punchy words** (FAKE CAPTAIN was the winner), in Anton with a thick ink outline and a hard shadow. Make one word red or yellow. The thumbnail shows *who or what*; the title says the hook. Never put the long tagline on the thumbnail.
 - Study what works on strong history thumbnails: one face with a clear emotion, one idea, high contrast, few words.
 - Make **about 4 options** (different text and pose) and let the owner choose; save the pick as `release/thumbnail_final.jpg`.

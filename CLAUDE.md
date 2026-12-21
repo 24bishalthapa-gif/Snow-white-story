@@ -2,6 +2,11 @@
 
 For any new history video, Short, thumbnail or upload kit, follow the skill in `.claude/skills/history-video/SKILL.md`, and use `turk-1770/` (the newest engine) as the working template. Other animation styles (3D paper diorama, ink maps and more) are in `.claude/skills/history-video/references/styles.md`.
 
+## Identity: a unique angle first
+- The owner wants the channel to have its **own identity**. What matters most is a **unique angle** on each story (how it is told and shown), not one fixed style.
+- Paper cutout is **not** required as the main look. Any look is fine if it serves the angle: paper puppets, the Lantern Box paper diorama, 3D toon, maps, or a new mix. Mixing styles inside one video is welcome where a look gets boring.
+- The identity guide is `.claude/skills/history-video/references/identity.md`. Never copy another channel's characters, look, text or format.
+
 ## Humour
 - No stock "AI-style" gag jokes, like the belly-and-popping-belt analogy in the Beer Flood short. The owner dislikes these.
 - Analogies should come from the subject itself and be explained plainly. They should not be cartoon body or slapstick gags.
@@ -24,4 +29,9 @@ For any new history video, Short, thumbnail or upload kit, follow the skill in `
 
 ## Formats
 - Long-form: 1920×1080, no burned-in captions; upload an .srt instead.
-- Shorts: 1080×1920, under 3 minutes, word-by-word captions placed above the Shorts UI. Ending on an earlier line of the voiceover is fine.
+- Shorts: 1080×1920, under 3 minutes, word-by-word captions placed above the Shorts UI.
+
+## Shorts first (owner's plan from December 2026)
+- **Shorts are the main focus.** Aim for Shorts **longer than one minute** (about 1:10–2:30, always under 3:00).
+- **Every Short is its own video,** with its own script and its own voiceover. Don't cut a Short down from a long video.
+- **Long-form is about once a week.** It gets its own script too; a story can appear in both, told differently.

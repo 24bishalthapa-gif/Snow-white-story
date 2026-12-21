@@ -1,0 +1,4 @@
+{"name":"lantern3d","private":true,"type":"module","scripts":{"studio":"remotion studio"},
+"dependencies":{"@remotion/bundler":"4.0.550","@remotion/cli":"4.0.550","@remotion/renderer":"4.0.550","@remotion/three":"4.0.550","remotion":"4.0.550",
+"@react-three/fiber":"8.18.0","@react-three/postprocessing":"2.16.6","postprocessing":"6.36.6","three":"0.170.0","@types/three":"0.170.0","roughjs":"4.6.6",
+"react":"18.3.1","react-dom":"18.3.1","@types/react":"^18.3.12","typescript":"^5.6.3"}}

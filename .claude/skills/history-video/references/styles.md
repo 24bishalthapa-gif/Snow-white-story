@@ -1,5 +1,7 @@
 # Animation styles: pick one per video (or mix per scene)
 
+**Read `identity.md` first.** The channel's angle (the Case Files: an archivist's desk, a paper world on it, "you" inside the story) comes before any style. The default world is now **L. Lantern Box**; the styles below are the other "objects on the desk" that a scene can switch to when it needs them or when a look gets boring.
+
 The channel's signature is paper and ink. Every style below keeps that: vellum texture, ink outlines, a warm grade and animation on twos. The style changes **how the world is built**, so that scenes the puppet engine can't carry (a lake, a mountain pass, a frozen river, a fleet at anchor, a battlefield across fields) still look right.
 
 Choose at script time: read the shot notes, find the hardest shot, and pick the cheapest style that does it well. Write the choice in the script's style note. Styles can be mixed: a 3D lake shot cut between 2D puppet scenes works, because both share the same paper overlay and grade.
@@ -8,7 +10,8 @@ Choose at script time: read the shot notes, find the hardest shot, and pick the 
 
 | The story's key visuals | Style | Where it runs |
 |---|---|---|
-| People, rooms, objects, close-ups, diagrams | **A. Vellum & Gall 2D puppets** (default) | Cloud |
+| Places with people in them, streets, rooms, close-ups of key objects; the desk, the case card, the host | **L. Lantern Box** paper diorama in real light (`templates/lantern3d`) (default) | Laptop for finals (cloud is slow: about 2.4 s a frame); cloud for previews |
+| Explanations, diagrams, quick people scenes, a page in the file | **A. Vellum & Gall 2D puppets** | Cloud |
 | Same, plus a calm lake, river, moat or harbour seen from the side | **A + 2D Lake** (`water.tsx`) | Cloud |
 | Water that moves: a whirlpool, waterfall, draining lake, flooding mine or cellar, geyser; anything seen above and below ground | **A + flow kit** (`flow.tsx`) | Cloud or laptop |
 | Landscapes in depth: lakes, valleys, ice, a fleet, a castle on a hill, a camera flying over country | **B. 3D paper diorama** (`templates/diorama3d`) | Cloud (slow) or laptop (fast) |
@@ -17,12 +20,35 @@ Choose at script time: read the shot notes, find the hardest shot, and pick the 
 | Stories told by real period paintings or engravings | **E. 2.5D painted parallax** | Laptop for the depth maps, then cloud |
 | Water as pattern: rain, sea, smoke, a storm at a distance | **F. Engraving/woodcut lines** | Cloud |
 | One hero shot of realistic water (only if `flow.tsx` can't carry it) | **G. Blender plate** composited in | Laptop only |
+| A "model" or reconstruction the archivist built; a modern-feeling scene | **T. Toon 3D** (capsule people, ink outlines, `templates/toon3d`) | Cloud |
 
 Floods, tidal waves and large crashing water are still out, whatever the style (CLAUDE.md). Calm water, ripples, reflections, rain and distant sea are fine, and so is contained moving water (whirlpool, waterfall, draining, a shaft or room filling).
 
 ---
 
-## A. Vellum & Gall 2D (default)
+## L. Lantern Box (default world): paper diorama in real light
+- **What:** the paper puppets and props of style A, printed on cards with a white scissor edge and paper fibre, standing in a real 3D set on the archivist's desk. Wings of house flats in depth like a toy theatre, a curved painted sky card, moon and clouds hanging on threads, cobbled base board. A low warm key light throws long shadows of every cut-out; street lamps are real point lights with bloom; haze in depth; dust in the lamp light; shallow depth of field like a macro lens on a miniature. One gold-leaf object per story (a real metal material with a glint).
+- **Template:** `templates/lantern3d/` (composition `LanternDemo`, 1080×1920, 12 s). Preview: `previews/lantern.jpg`. Copy the folder, `npm install`, then edit `src/Demo.tsx`:
+  - **Art:** any SVG drawn with the 2D engine (`src/lib/ink.tsx`, `puppet.tsx`, `props.tsx`, copied from `turk-1770`), plus `<text>` for lettering. Poses, `walk`, `mouth` and boil work as in 2D.
+  - **Cards:** `useCards(f)` lists every card: `id`, `box` (x0, y0, w, h of the art in SVG units), `art`, `u` (world units per SVG unit), `position`, optional `rotation`. The art's (0,0) is the pivot, so puppets drawn with feet at y=0 stand on the floor. `res` sets texture sharpness (2 is enough; 2.4 for text cards), `border: 0` for cards that shouldn't have a cut edge.
+  - **Camera:** `SHOTS`: each shot `{a, b, keys}`; keys `{f, p, l, fov, focus, blur}` glide with smootherstep; a new shot is a hard cut. `focus` is the depth-of-field point (put it on the eyes or the gold object), `blur` the bokeh size (wides 1–2, medium 4–5, close-ups 6).
+  - **Light:** `<Lights preset="dusk" | "lamp">`, `<LampGlow at=… flicker=…>`, `<Dust>`.
+- **How it works:** `<CardArt>` renders the SVG off screen in the normal Remotion tree, paints it onto a canvas shape by shape (synchronously, so renders are deterministic), adds the cut edge and fibre, and asks three.js to draw again. `<PaperCard>` is the lit, shadow-casting card. A card repaints only when its SVG changes, so held poses are free.
+- **Rules learned on the demo:**
+  - Wing flats must not block the subject: check every medium shot in a still and move the flat sideways, not the camera into it.
+  - A vertical frame is narrow: a wide card on the desk needs fov 40 and some distance.
+  - Gold: keep the glint light small (intensity under 0.5, distance under 1). Strong lights blow the paper to white.
+  - A cylinder lies flat by default (axis Y); don't rotate a coin or seal by −90° on X.
+- **Rendering:** `node scripts/render.mjs LanternDemo out/demo.mp4 all 4`; quick preview `SCALE=0.5 node scripts/render.mjs …`; one still `… out/s.png <frame>`; `REMOTION_DRAFT=1` drops the depth of field for fast timing checks. Laptop: `GL=angle`.
+- **Measured speed in the cloud (December 2026, software GL, 4 CPUs):** half size about 2 s a frame (12 s demo in about 12 min), draft half size 1.6 s, full 1080×1920 about 2.4 s a frame. Of a half-size frame, depth of field is about 0.9 s, shadows 0.5 s, bloom 0.3 s. So a 2-minute Short at full size is about 2.5 hours in the cloud: **render finals on the owner's laptop** (RTX 4050, `GL=angle`), which should be many times faster (measure it on the first video and note it here). Scenery cards use `freeze: true` (painted once); only puppets repaint.
+- **Versions:** as style B, plus `@react-three/postprocessing@2.16.6`, `postprocessing@6.36.6`, `roughjs@4.6.6`.
+
+## T. Toon 3D (capsule people)
+- **What:** rounded capsule bodies, big round heads, stick limbs, white eyes with small pupils, a line mouth, ink outlines (inverted hull), toon-shaded buildings with ink edges, lit windows, lamps with glow, warm haze and long evening shadows. Built from scratch in Remotion + three.js as a technique test (December 2026), not copied from any channel.
+- **Template:** `templates/toon3d/` (compositions `ToonTest` 1080×1920 and `ToonTestLow`). Preview: `previews/toon3d.jpg`. Cloud speed: about 3.7 fps at full size.
+- **Use in the identity:** as a "model" the archivist built, or for a modern scene; in the desk frame it reads as a different object, not a different channel. Gaps vs a polished toon channel: textures, fire escapes and street clutter, bloom and lens blur (add from `lantern3d/src/stage/world.tsx`).
+
+## A. Vellum & Gall 2D
 - **What:** rough.js ink shapes, paper puppets on pins, parallax layers, keyed camera. Engine in `turk-1770/video/src/lib/`.
 - **Best for:** characters, interiors, objects, cutaways, diagrams.
 - **Calm water:** `lib/water.tsx`, the `Lake` component. It draws a gradient water band, a mirrored copy of whatever you pass as `reflect`, wobbled by an SVG turbulence/displacement filter on twos, plus drifting ink ripple strokes, glints and a shore line. Example: `turk-1770/video/src/LakeTest.tsx` (composition `LakeTest`).
