@@ -9,7 +9,7 @@ For any new history video, Short, thumbnail or upload kit, follow the skill in `
 
 ## Host and camera (December 2026)
 - **No Historian Gutan in Shorts.** The owner tried him as a desk host and as a pop-up explainer: both broke the flow. Shorts have no host. He may be tried later in long-form only, and only when the owner asks.
-- **Voices:** the owner's ElevenLabs voice ("Demon") narrates. Characters may speak with other ElevenLabs voices that match them (a woman's voice for a woman, a man's for a man, natural, not robotic). Lock the script first and generate each line **once**: never regenerate or test lines, to save the owner's credits.
+- **Voices (owner's choice, December 2026):** the owner records the narration himself. Always give the script as a **copy-paste block** of the narrator lines. Characters may speak: Claude makes those lines with free voices (Kokoro and similar), matching gender and age, tuned so they don't sound robotic. The owner's narration stays the main voice. Don't use ElevenLabs credits.
 - **Keep it dynamic and crisp:** a camera event on most sentences (dive, whip pan with motion blur, snap zoom, punch-in with a little shake), gentle depth of field, MSAA, and a high-quality master with one final encode. See section 3c of `identity.md`.
 
 ## Humour
@@ -22,7 +22,7 @@ For any new history video, Short, thumbnail or upload kit, follow the skill in `
 - Calm water is fine (a lake, moat, river or harbour with ripples and reflections): use `lib/water.tsx` in 2D or the 3D diorama template. Contained moving water is fine too (a whirlpool, waterfall, draining lake, a mine or room filling): use `lib/flow.tsx`; the owner liked it on Lake Peigneur. Floods through towns and big waves are still out.
 
 ## Workflow that worked
-- Write the script with the toolkit's story formula and check the facts. Stop and get the owner's OK on the script. Then generate the voiceover with ElevenLabs ("Demon" for narration, matching voices for characters), each line once. The owner may also send an MP3 instead.
+- Write the script with the toolkit's story formula and check the facts. Give the narrator lines as a copy-paste block, then stop and wait for the owner's voiceover MP3. Character lines are Claude's job (free voices).
 - Time everything to the voiceover. A longer runtime is fine; never speed the voice up.
 - Use punchy word-by-word captions (Remotion captions).
 
