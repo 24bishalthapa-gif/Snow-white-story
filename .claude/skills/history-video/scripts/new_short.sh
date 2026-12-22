@@ -7,7 +7,7 @@ slug=$1; tpl=${2:-onoda-1974}
 root=$(git rev-parse --show-toplevel); cd "$root"
 [ -e "$slug" ] && { echo "$slug already exists"; exit 1; }
 mkdir -p "$slug/voice" "$slug/tools"
-rsync -a --exclude node_modules --exclude out "$tpl/video/" "$slug/video/"
+mkdir -p "$slug/video"; (cd "$tpl/video" && tar cf - --exclude=./node_modules --exclude=./out .) | (cd "$slug/video" && tar xf -)
 cp "$tpl"/tools/*.py "$tpl"/tools/*.mjs "$slug/tools/" 2>/dev/null || true
 ln -s "$root/$tpl/video/node_modules" "$slug/video/node_modules" 2>/dev/null || (cd "$slug/video" && npm ci)
 printf 'node_modules\nout/\n__pycache__/\n' > "$slug/video/.gitignore"
