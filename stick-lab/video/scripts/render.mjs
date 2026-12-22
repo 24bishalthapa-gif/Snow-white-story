@@ -4,8 +4,11 @@ import {bundle} from '@remotion/bundler';
 import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 import path from 'node:path';
 const [id, out, range, conc = '2'] = process.argv.slice(2);
-const browserExecutable = process.env.CHROME ?? '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell';
-const chromiumOptions = {gl: process.env.GL ?? 'swangle'};
+import fs from 'fs';
+// In the cloud: the preinstalled browser and software GL. On a laptop: Remotion's own browser and the graphics card.
+const CLOUD = '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell';
+const browserExecutable = process.env.CHROME ?? (fs.existsSync(CLOUD) ? CLOUD : undefined);
+const chromiumOptions = {gl: process.env.GL ?? (fs.existsSync(CLOUD) ? 'swangle' : 'angle')};
 const envVariables = Object.fromEntries(Object.entries(process.env).filter(([k]) => k.startsWith('REMOTION_')));
 const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts'), publicDir: path.resolve('public')});
 const composition = await selectComposition({serveUrl, id, browserExecutable, chromiumOptions, envVariables});
