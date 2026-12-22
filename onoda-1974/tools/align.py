@@ -1,11 +1,12 @@
 # Word timings for captions: Vosk recognises the voiceover with word times, then the script's own words are matched
 # to them (difflib), and any unmatched word gets a time spread between its matched neighbours.
 #   python3 tools/align.py <audio> <script.md> <vosk-model-dir> <out.json>
-import json, re, subprocess, sys, difflib, wave
+import json, os, re, subprocess, sys, difflib, tempfile, wave
 from vosk import Model, KaldiRecognizer
 audio, script, model_dir, out = sys.argv[1:5]
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', audio, '-ar', '16000', '-ac', '1', '/tmp/claude-0/s/862055950271/scratchpad/vo16.wav'], check=True)
-wf = wave.open('/tmp/claude-0/s/862055950271/scratchpad/vo16.wav', 'rb')
+tmp = os.path.join(tempfile.mkdtemp(), 'vo16.wav')
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', audio, '-ar', '16000', '-ac', '1', tmp], check=True)
+wf = wave.open(tmp, 'rb')
 rec = KaldiRecognizer(Model(model_dir), 16000); rec.SetWords(True)
 hyp = []
 while True:

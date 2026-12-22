@@ -1,4 +1,9 @@
-# Onoda build: problems hit, to fix in the template after the video ships
+# Onoda build: problems hit, and their fixes (all done, December 2026)
+
+Every item below is now fixed in the skill and the template; the full list with the owner's feedback is in
+`.claude/skills/history-video/references/lessons.md`. Scripts: `.claude/skills/history-video/scripts/`
+(`setup_env.sh`, `get_models.sh`, `render_chunks.sh`, `new_short.sh`) and `onoda-1974/video/scripts/`
+(`cues.mjs`, `sheet.sh`, `deliver.sh`). Item 2: the preview preset is `PRESET=preview` in `render_chunks.sh`.
 
 1. **Renders killed at 30 min.** A background command stops at its default time limit and the whole render was lost.
    Fix: `render.mjs` gets a resumable chunk mode (renders 800-frame pieces, skips finished ones, joins them at the end);

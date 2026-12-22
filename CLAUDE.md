@@ -1,6 +1,6 @@
 # Notes for Claude: the owner's preferences for videos in this repo
 
-For any new history video, Short, thumbnail or upload kit, follow the skill in `.claude/skills/history-video/SKILL.md`, and use `turk-1770/` (the newest engine) as the working template. Other animation styles (3D paper diorama, ink maps and more) are in `.claude/skills/history-video/references/styles.md`.
+For any new history video, Short, thumbnail or upload kit, follow the skill in `.claude/skills/history-video/SKILL.md`, and use `onoda-1974/` (the newest engine, 3D Lantern Box Shorts; start one with `.claude/skills/history-video/scripts/new_short.sh`) or `turk-1770/` (2D puppets) as the working template. Before every render, run the checks in step 7 of the skill (planes nose first, counters the right way, real maps, no literal text props). Other animation styles (3D paper diorama, ink maps and more) are in `.claude/skills/history-video/references/styles.md`.
 
 ## Identity: a unique angle first
 - The owner wants the channel to have its **own identity**. What matters most is a **unique angle** on each story (how it is told and shown), not one fixed style.

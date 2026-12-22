@@ -3,14 +3,20 @@ name: history-video
 description: Make an animated history video (YouTube long-form 16:9 and/or a vertical Short) in the owner's "Vellum & Gall" paper-and-ink style (2D puppets by default; 3D paper diorama, ink maps, silhouettes, painted parallax or engraving styles when the story needs lakes, landscapes or journeys), from topic to script, voiceover timing, animation, labels, captions, sound mix, thumbnails and upload text. Use when the owner asks for a new history video, short, script, thumbnail or upload kit, or says "use the history-video skill".
 ---
 
-# History video pipeline (owner-approved; used on Erfurt 1184, Köpenick 1906, The Turk 1770 and Lake Peigneur 1980)
+# History video pipeline (owner-approved; used on Erfurt 1184, Köpenick 1906, The Turk 1770, Lake Peigneur 1980 and Onoda 1974)
 
 Two finished examples live in this repo, each with script, voice, Remotion project, audio mixer and release files:
 - `erfurt-1184/`: the first video.
 - `kopenick-1906/`: lower Shorts captions, `note` labels for foreign words, quieter effects, puppet `LOOKS`, thumbnail compositions (`Thumbs.tsx`).
 - `turk-1770/`: **the newest engine.** Adds a separate Short with its own voiceover (`TL`/`TS` in `timing.ts`, `voice/long` and `voice/short`), two-bone IK arms, more hats (tricorne, bicorne, bonnet), a calm-water `Lake` component (`lib/water.tsx`, example `LakeTest.tsx`), a **moving-water and cutaway kit** (`lib/flow.tsx`, example `FlowTest.tsx`), and a harpsichord/clockwork music set in `audio/turk_audio.py`.
 
-**Start a new video by copying `turk-1770/video` and `turk-1770/audio` into a new folder** (`<topic-year>/`), then replace the scenes (drop `LakeTest` and `FlowTest` from `Root.tsx` unless you need them). Don't rebuild the engine from scratch.
+- `onoda-1974/`: **the newest engine, for 3D Lantern Box Shorts** (the owner approved it, December 2026). One scene file (`src/Onoda.tsx`) of 3D paper cards with the dynamic camera kit (dives, whips, punch-ins, depth of field), real Natural Earth maps with flights (`tools/map_gen.mjs`, `art2.tsx`), speech and thought bubbles typed to the narration, the owner's narration with Kokoro character lines (`tools/build_voice.py`, `tools/onoda_chars.py`), a code-made sound mix (`audio/mix.py`), and the one-command scripts below.
+
+**Session setup (once per cloud session):** `bash .claude/skills/history-video/scripts/setup_env.sh` installs the Python tools (Vosk without its broken `srt` build, Kokoro) and downloads the voice models to `~/hv-models`.
+
+**A new 3D Short:** `bash .claude/skills/history-video/scripts/new_short.sh <topic-year>` copies the Onoda engine, links `node_modules` and makes `voice/`; then replace the scenes. In its `video/` folder: `node scripts/cues.mjs` (sound cues), `bash scripts/sheet.sh <Comp>` (contact sheet), `bash ../../.claude/skills/history-video/scripts/render_chunks.sh` (resumable render), `scripts/deliver.sh` (upload file).
+
+**A 2D puppet video: start by copying `turk-1770/video` and `turk-1770/audio` into a new folder** (`<topic-year>/`), then replace the scenes (drop `LakeTest` and `FlowTest` from `Root.tsx` unless you need them). Don't rebuild the engine from scratch.
 
 **Identity first:** `references/identity.md` sets the channel's angle (the Case Files: a paper world on a desk, told in the third person, no host in Shorts, and a fast living camera) and the visual system. The default world is the **Lantern Box** paper diorama in real light (`templates/lantern3d/`). **Other animation styles** (2D puppets, toon 3D, 3D landscape diorama, ink maps, shadow puppets, painted parallax, engraving lines, a Blender plate) are in `references/styles.md`, with starters in `templates/`. Pick the angle and styles in step 1.
 
@@ -42,7 +48,8 @@ Read `CLAUDE.md` at the repo root first: it holds the owner's standing preferenc
    - **Long-form about once a week:** 4 to 5 minutes at most (about 600 to 700 words), fast and exciting. A 13-minute draft was rejected. If a story gets both, write two separate scripts (`SCRIPT_LONG.md`, `SCRIPT_SHORT.md`) with different openings and no repeated sentences; the Short must stand on its own.
    - Hook: say the whole crazy story in one or two plain sentences, then a tagline line. Avoid triplet slogans and "Nobody. Nothing. Zero." patterns.
 3. **Stop and wait** for the owner to approve the script.
-4. **Voiceover (ElevenLabs, paid credits).** The owner's cloned voice is "Demonishere" (voice_id `PK7zmK67HuzEl4CD6Hdu`). Don't make a new clone, and don't use a local voice clone (rejected).
+4. **Voiceover: the owner records the narration (owner's choice, December 2026).** Give the narrator lines as one copy-paste block, then stop and wait for the MP3. Character lines are Claude's job, with free Kokoro voices matched to gender and age and processed so they don't sound robotic (pitch, EQ, a short room: see `onoda-1974/tools/build_voice.py`). **Don't use ElevenLabs credits.** Word timings for captions: `onoda-1974/tools/align.py` (Vosk model from `get_models.sh`). The old ElevenLabs notes below are kept only for reference:
+   **(Old) Voiceover (ElevenLabs, paid credits).** The owner's cloned voice is "Demonishere" (voice_id `PK7zmK67HuzEl4CD6Hdu`). Don't make a new clone, and don't use a local voice clone (rejected).
    - Only after the script is approved, generate the **full read once**: model `eleven_v4`, stability 0.5, similarity 0.75, `mp3_44100_128`. No extra takes or test clips unless the owner asks, because credits are paid.
    - Send only the voiceover lines (strip shot notes and brackets).
    - The owner may also upload their own recording instead (they did for the Turk, and it is now preferred). Clean it with `bash .claude/skills/history-video/scripts/voice_clean.sh raw.m4a voice/vo.wav`. Side-character voices: see `references/identity.md` section 5. Use whichever they give; with a pair, there is one file per script.
@@ -119,6 +126,24 @@ How to build it:
 - **Master:** −14 LUFS integrated, true peak ≤ −1 dBTP, with a 1 s fade at the end.
 
 ## 7. Render, mux, QA
+**Before any render, check the owner's standing list** (each one came from a rejected preview, see `references/lessons.md`):
+- Every plane, boat or vehicle moves nose first: two stills a few frames apart.
+- Every year counter runs the way the narration runs (back in time = counting down).
+- Maps are real (named countries and seas), never zoom out to a blank edge; journeys are a route with the plane on it.
+- No literal text props for orders or lists: show the people (an officer giving the order, typed in a speech bubble) and pop things up in the scene.
+- Every scene stays in the story's world: no stand-alone pictures on plain backgrounds.
+- Run `bash scripts/sheet.sh <Comp>` and look at every scene.
+
+**3D Lantern Box projects** (no GPU: about 1.5 s a frame for a half-size preview, 3 s for the full master; tell the owner the time first):
+```bash
+cd <topic>/video && node scripts/cues.mjs && python3 audio/mix.py
+PRESET=preview bash ../../.claude/skills/history-video/scripts/render_chunks.sh <Comp> <frames> out/<topic>_mix.wav out/preview.mp4
+PRESET=full    bash ../../.claude/skills/history-video/scripts/render_chunks.sh <Comp> <frames> out/<topic>_mix.wav out/master.mp4
+scripts/deliver.sh out/master.mp4 out/<topic>_mix.wav out/<Topic>_final.mp4 -14
+```
+Start each render with `run_in_background` and `timeout: 7200000`. A background job stops at 2 hours; run the same command again and it carries on from the finished pieces. To show one changed scene, render only its frame range (about 5 min) and mux it with the mix.
+
+**2D puppet projects:**
 ```bash
 cd <topic>/video && node scripts/render.mjs <Comp> out/picture.mp4 all 4   # run in background; ~15 min for 3 min of video
 ffmpeg -i out/picture.mp4 -i ../audio/out/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart out/final.mp4
