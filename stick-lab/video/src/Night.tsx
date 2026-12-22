@@ -7,7 +7,9 @@ import {useThree} from '@react-three/fiber';
 import {EffectComposer, Bloom, Vignette, Noise, DepthOfField} from '@react-three/postprocessing';
 import * as THREE from 'three';
 import {useModel, useHdr, useTex} from './assets';
-import {figureUrl, Expr, OUT} from './chars';
+import {partUrl, Expr, OUT, PIVOT, Part} from './chars';
+import MOUTH from './mouth.json';
+import {Audio} from 'remotion';
 import {continueRender, delayRender} from 'remotion';
 const hF = delayRender('font');
 new FontFace('Anton', `url(${staticFile('fonts/anton.woff2')})`).load().then((x) => { document.fonts.add(x); continueRender(hF); });
@@ -30,10 +32,12 @@ const Model: React.FC<{id: string; at: V; rotY?: number; scale?: number; name?: 
 };
 
 // the factory front: 9 columns of 3 m, a garage in the middle, two floors of windows, some lit
-const Factory: React.FC = () => {
+const OUT0 = 300; // the power fails from this frame, window by window
+const Factory: React.FC<{f: number}> = ({f}) => {
   const kit = useModel('modular_factory_facade');
-  const g = useMemo(() => {
+  const built = useMemo(() => {
     if (!kit) return null;
+    const litMeshes: THREE.Mesh[] = [];
     const root = new THREE.Group(); const X0 = -19.5, Z = -11;
     const ground = ['wall_standard_standard_01', 'wall_door_recessed_small_01', 'wall_standard_standard_01', 'wall_standard_standard_01', 'wall_door_recessed_large_01', 'wall_standard_standard_01', 'GAR', null, null, 'wall_door_centered_large_01', 'wall_standard_standard_01', 'wall_door_recessed_small_01', 'wall_standard_standard_01'];
     const warm = new THREE.MeshStandardMaterial({color: '#ffcf8a', emissive: '#ffb45a', emissiveIntensity: 2.4, roughness: 0.4});
@@ -50,14 +54,17 @@ const Factory: React.FC = () => {
         const n = 1;
         root.add(part(kit, `wall_window_tall_large_0${n}`, [x, 4.3 + r * 3, Z]));
         const w = part(kit, `window_tall_large_0${n}`, [x + 1.5, 5.8 + r * 3, Z], 0, 'mid');
-        w.traverse((m) => { const me = m as THREE.Mesh; if (me.isMesh && (me.material as THREE.Material).name?.includes('glass')) me.material = lit.includes(c * 2 + r) ? warm : dark; });
+        w.traverse((m) => { const me = m as THREE.Mesh; if (me.isMesh && (me.material as THREE.Material).name?.includes('glass')) if (lit.includes(c * 2 + r)) { me.material = warm; litMeshes.push(me); } else me.material = dark; });
         root.add(w);
       }
       root.add(part(kit, 'crown_standard_standard_01', [x, 10.3, Z]));
     }
-    return root;
+    return {root, litMeshes, warm, dark};
   }, [kit]);
-  return g ? <primitive object={g} /> : null;
+  if (!built) return null;
+  const order = [5, 2, 8, 0, 6, 9, 3, 7, 1, 4];
+  built.litMeshes.forEach((m, i) => { const k = order[Math.floor(i / Math.max(1, built.litMeshes.length / 10)) % 10] ?? 0; m.material = f >= OUT0 + k * 4 ? built.dark : built.warm; });
+  return <primitive object={built.root} />;
 };
 // the chain-link fence across the yard with a gate gap in the middle
 const Fence: React.FC = () => {
@@ -81,26 +88,49 @@ const Sky: React.FC = () => {
   if (t) { scene.environment = t; scene.environmentIntensity = 0.35; }
   return null;
 };
-// a 2D character standing in the set as a lit card that turns to face the camera
-const Card: React.FC<{who: string; e: Expr; at: V; h: number; cam: V; breathe: number}> = ({who, e, at, h, cam, breathe}) => {
-  const tex = useTex(figureUrl(who, e));
-  if (!tex) return null;
-  const yaw = Math.atan2(cam[0] - at[0], cam[2] - at[2]);
+// a 2D character as a cut-out rig of lit cards (legs, body, arms, head) that turns to face the camera
+type Pose = {armF: number; armB: number; legL: number; legR: number; bob: number; tilt: number};
+const PartCard: React.FC<{url: string; part: Part; h: number; rot: number; z: number}> = ({url, part, h, rot, z}) => {
+  const tex = useTex(url); if (!tex) return null;
+  const u = h / 1000, [px, py] = PIVOT[part];
   return (
-    <group position={at} rotation={[0, yaw, 0]}>
-      <mesh position={[0, (h / 2) * (1 + breathe), 0]} scale={[h * 0.6, h * (1 + breathe), 1]} castShadow>
+    <group position={[px * u, -py * u, z]} rotation={[0, 0, (rot * Math.PI) / 180]}>
+      <mesh position={[-px * u, h / 2 + py * u, 0]} scale={[600 * u, h, 1]} castShadow>
         <planeGeometry /><meshLambertMaterial map={tex} alphaTest={0.5} side={THREE.DoubleSide} emissive="#ffffff" emissiveMap={tex} emissiveIntensity={0.18} />
       </mesh>
     </group>
   );
 };
+const Rig: React.FC<{who: string; at: V; h: number; cam: V; pose: Pose; e: Expr; mouth: number; look: number}> = ({who, at, h, cam, pose, e, mouth, look}) => {
+  const yaw = Math.atan2(cam[0] - at[0], cam[2] - at[2]);
+  return (
+    <group position={[at[0], at[1] + pose.bob, at[2]]} rotation={[0, yaw, 0]}>
+      <group rotation={[0, 0, (pose.tilt * Math.PI) / 180]}>
+        <PartCard url={partUrl(who, 'legL')} part="legL" h={h} rot={pose.legL} z={-0.012} />
+        <PartCard url={partUrl(who, 'legR')} part="legR" h={h} rot={pose.legR} z={-0.012} />
+        <PartCard url={partUrl(who, 'armB')} part="armB" h={h} rot={pose.armB} z={-0.006} />
+        <PartCard url={partUrl(who, 'body')} part="body" h={h} rot={0} z={0} />
+        <PartCard url={partUrl(who, 'armF')} part="armF" h={h} rot={pose.armF} z={0.006} />
+        <PartCard url={partUrl(who, 'head', e, mouth, look)} part="head" h={h} rot={-pose.tilt * 0.5} z={0.012} />
+      </group>
+    </group>
+  );
+};
 // camera keys [frame, position, look, fov]
 type K = [number, V, V, number];
-const KEYS: K[] = [[0, [5.5, 6.5, 13], [0, 3.5, -8], 42], [90, [1.6, 1.9, 4.6], [-0.6, 1.4, -2.6], 38], [118, [0.9, 1.6, 2.2], [-0.4, 1.55, -1.6], 30], [180, [0.75, 1.55, 1.7], [-0.4, 1.55, -1.6], 28]];
+type Shot = {a: number; keys: K[]; focus: V; blur: number};
+const SHOTS: Shot[] = [
+  {a: 0, focus: [0, 1.2, -3], blur: 0, keys: [[0, [5.5, 6.5, 13], [0, 3.5, -8], 42], [100, [1.6, 1.9, 4.6], [-0.4, 1.3, -2.6], 38], [118, [1.4, 1.8, 4.2], [-0.4, 1.3, -2.4], 38]]},
+  {a: 118, focus: [-0.3, 1.3, -1.8], blur: 3, keys: [[118, [0.25, 1.45, 2.9], [-0.3, 1.2, -1.8], 34], [236, [0.12, 1.42, 2.4], [-0.3, 1.2, -1.8], 33]]},
+  {a: 236, focus: [0.35, 1.35, -1.9], blur: 5, keys: [[236, [2.3, 1.5, 0.6], [0.75, 1.3, -1.9], 28], [294, [2.2, 1.48, 0.4], [0.75, 1.3, -1.9], 27]]},
+  {a: 294, focus: [-0.3, 1.0, -1.8], blur: 2.5, keys: [[294, [-0.1, 0.75, 2.4], [-0.1, 2.6, -10], 50], [390, [-0.1, 0.7, 1.9], [-0.1, 2.9, -10], 52]]},
+];
+const shotAt = (f: number) => SHOTS.reduce((s0, s1) => (f >= s1.a ? s1 : s0), SHOTS[0]);
+const KEYS = (f: number) => shotAt(f).keys;
 const ease = (t: number) => t * t * (3 - 2 * t);
 const camAt = (f: number) => {
-  let i = 0; while (i < KEYS.length - 2 && f >= KEYS[i + 1][0]) i++;
-  const [f0, p0, l0, v0] = KEYS[i], [f1, p1, l1, v1] = KEYS[i + 1], t = ease(Math.min(1, Math.max(0, (f - f0) / (f1 - f0))));
+  const ks = KEYS(f); let i = 0; while (i < ks.length - 2 && f >= ks[i + 1][0]) i++;
+  const [f0, p0, l0, v0] = ks[i], [f1, p1, l1, v1] = ks[i + 1], t = ease(Math.min(1, Math.max(0, (f - f0) / (f1 - f0))));
   const m = (a: V, b: V): V => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
   return {p: m(p0, p1), l: m(l0, l1), fov: v0 + (v1 - v0) * t};
 };
@@ -140,13 +170,30 @@ const Flame: React.FC<{f: number; i: number; cam: V}> = ({f, i, cam}) => {
   const s = 0.34 + Math.sin(f * 0.8 + i * 2) * 0.05 + Math.sin(f * 1.9 + i) * 0.03, x = [-0.1, 0.1, 0][i];
   return <mesh position={[x, 0.88 + s * 0.5, [0.03, -0.03, 0.06][i]]} rotation={[0, Math.atan2(cam[0], cam[2]), Math.sin(f * 0.5 + i) * 0.12]} scale={[s * 0.6 * (i === 2 ? 1.2 : 0.9), s * (i === 2 ? 1.3 : 1), 1]}><planeGeometry /><meshBasicMaterial map={tex} transparent depthWrite={false} toneMapped={false} /></mesh>;
 };
-export const NIGHT_FRAMES = 180;
+export const NIGHT_FRAMES = 390;
+// dialogue: line id, who, first frame
+const SAY: [keyof typeof MOUTH, 'juno' | 'teo', number][] = [['juno1', 'juno', 126], ['teo1', 'teo', 244]];
+const mouthOf = (who: string, f: number) => { for (const [id, w, at] of SAY) { if (w !== who) continue; const m = MOUTH[id] as number[], i = f - at; if (i >= 0 && i < m.length) return m[i] > 0.55 ? 2 : m[i] > 0.15 ? 1 : 0; } return 0; };
+const smooth = (t: number) => { const c = Math.min(1, Math.max(0, t)); return c * c * (3 - 2 * c); };
 export const Night: React.FC = () => {
   const f = useCurrentFrame(), {width, height} = useVideoConfig(), c = camAt(f);
-  const juno: V = [-0.9, 0, -1.7], teo: V = [0.35, 0, -1.9];
-  const day = f < 20 ? 0 : spring({frame: f - 20, fps: 30, config: {damping: 12, stiffness: 160}});
-  const eJ: Expr = f % 90 > 84 ? 'blink' : f > 120 ? 'worried' : 'calm';
-  const eT: Expr = (f + 40) % 100 > 94 ? 'blink' : f > 140 ? 'worried' : 'grin';
+  const juno: V = [-0.9, 0, -1.7];
+  // Teo walks in through the gate and stops by the fire
+  const wt = smooth((f - 24) / 86), walking = f > 24 && f < 110;
+  const teo: V = [0.0 + 0.35 * wt, 0, -5.6 + 3.7 * wt];
+  const ph = f * 0.38, sw = walking ? Math.sin(ph) : 0;
+  const rub = f > 120 && f < 236 ? Math.sin(f * 0.5) * 6 : 0;
+  const teoPose: Pose = {legL: sw * 22, legR: -sw * 22, armF: walking ? -sw * 16 : f > 120 ? -42 + rub : 0, armB: walking ? sw * 16 : f > 120 ? -12 - rub * 0.5 : 0, bob: walking ? Math.abs(Math.cos(ph)) * 0.03 : Math.sin(f * 0.12) * 0.004, tilt: walking ? sw * 1.5 : f > 244 && f < 290 ? 3 : 0};
+  const talkJ = f >= 126 && f < 126 + 89;
+  const junoPose: Pose = {legL: 0, legR: 0, armF: talkJ ? -22 + Math.sin(f * 0.25) * 10 : -4, armB: f > 300 ? 8 : 34 + Math.sin(f * 0.4) * 4, bob: Math.sin(f * 0.12 + 1) * 0.004, tilt: talkJ ? Math.sin(f * 0.15) * 2 : 0};
+  const day = f < 20 ? 0 : spring({frame: f - 20, fps: 30, config: {damping: 12, stiffness: 160}}) * (1 - smooth((f - 104) / 8));
+  const end = f < 336 ? 0 : spring({frame: f - 336, fps: 30, config: {damping: 12, stiffness: 160}});
+  const blinkJ = f % 97 > 92, blinkT = (f + 40) % 103 > 98;
+  const eJ: Expr = blinkJ ? 'blink' : f > 236 ? 'worried' : 'calm';
+  const eT: Expr = blinkT ? 'blink' : f > 300 ? 'worried' : 'grin';
+  const lookJ = f > 236 && f < 300 ? 1 : 0, lookT = f > 126 && f < 236 ? -1 : 0;
+  const power = f < OUT0 + 36 ? 1 : 0, lamp = f < 340 ? 1 : f < 352 ? ((f * 7) % 3 > 1 ? 1 : 0.1) : 0;
+  const sh = shotAt(f);
   return (
     <AbsoluteFill style={{background: '#0b0d18'}}>
       <ThreeCanvas width={width} height={height} shadows gl={{toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.15}}>
@@ -154,18 +201,18 @@ export const Night: React.FC = () => {
         <fogExp2 attach="fog" args={['#1c2440', 0.045]} />
         <ambientLight color="#4a5a90" intensity={0.35} />
         <directionalLight position={[-8, 12, 6]} color="#8fa6ff" intensity={0.35} />
-        <Ground /><Factory /><Fence />
+        <Ground /><Factory f={f} /><Fence />
         {/* sign over the garage */}
         <Sign />
-        {[-5, 5].map((x) => <group key={x}><mesh position={[x, 4.6, -10.75]}><boxGeometry args={[0.5, 0.18, 0.2]} /><meshBasicMaterial color="#fff0d0" toneMapped={false} /></mesh><spotLight position={[x, 4.5, -10.4]} target-position={[x, 0, -9]} color="#ffd9a0" intensity={30} angle={0.7} penumbra={0.6} distance={9} decay={1.5} /></group>)}
+        {[-5, 5].map((x) => <group key={x}><mesh position={[x, 4.6, -10.75]}><boxGeometry args={[0.5, 0.18, 0.2]} /><meshBasicMaterial color={power ? '#fff0d0' : '#222'} toneMapped={false} /></mesh><spotLight position={[x, 4.5, -10.4]} target-position={[x, 0, -9]} color="#ffd9a0" intensity={30 * power} angle={0.7} penumbra={0.6} distance={9} decay={1.5} /></group>)}
         {/* street lamp with its pool of light */}
         <Model id="street_lamp_01" at={[2.4, 0, -2.6]} />
-        <pointLight position={[2.4, 3.6, -2.6]} color="#ffc27a" intensity={14} distance={9} decay={1.7} castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024} />
-        <mesh position={[2.4, 3.55, -2.6]}><sphereGeometry args={[0.13, 12, 10]} /><meshBasicMaterial color="#ffe2b0" toneMapped={false} /></mesh>
+        <pointLight position={[2.4, 3.6, -2.6]} color="#ffc27a" intensity={14 * lamp} distance={9} decay={1.7} castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024} />
+        <mesh position={[2.4, 3.55, -2.6]}><sphereGeometry args={[0.13, 12, 10]} /><meshBasicMaterial color={lamp > 0.5 ? '#ffe2b0' : '#3a3530'} toneMapped={false} /></mesh>
         {/* a floodlight on a stand washing the factory wall */}
         <Model id="flood_lights" name="flood_lights_standing_single_stand" at={[-4.5, 0, -7]} />
-        <spotLight position={[-4.5, 1.8, -7.2]} target-position={[-3, 5, -11]} color="#cfe4ff" intensity={60} angle={0.6} penumbra={0.5} distance={14} decay={1.4} />
-        <mesh position={[-4.5, 1.75, -7.25]}><boxGeometry args={[0.28, 0.2, 0.05]} /><meshBasicMaterial color="#e8f4ff" toneMapped={false} /></mesh>
+        <spotLight position={[-4.5, 1.8, -7.2]} target-position={[-3, 5, -11]} color="#cfe4ff" intensity={60 * power} angle={0.6} penumbra={0.5} distance={14} decay={1.4} />
+        <mesh position={[-4.5, 1.75, -7.25]}><boxGeometry args={[0.28, 0.2, 0.05]} /><meshBasicMaterial color={power ? '#e8f4ff' : '#2a2e35'} toneMapped={false} /></mesh>
         <Model id="barrel_stove" at={[-0.25, 0, -1.2]} />
         <Fire f={f} at={[-0.25, 0, -1.2]} cam={[c.p[0] + 0.25, c.p[1], c.p[2] + 1.2]} />
         <Model id="utility_box_01" at={[5.2, 0, -4.6]} rotY={-0.3} />
@@ -173,16 +220,18 @@ export const Night: React.FC = () => {
         <Model id="concrete_road_barrier" at={[6.5, 0, -1.8]} rotY={-0.7} />
         <Model id="old_military_crate" at={[-1.6, 0, -0.6]} rotY={0.5} />
         <Model id="security_camera_01" at={[3.5, 5.2, -10.6]} rotY={0.6} />
-        <Card who="juno" e={eJ} at={juno} h={1.55} cam={c.p} breathe={Math.sin(f * 0.12) * 0.008} />
-        <Card who="teo" e={eT} at={teo} h={1.62} cam={c.p} breathe={Math.sin(f * 0.12 + 1) * 0.008} />
+        <Rig who="juno" at={juno} h={1.55} cam={c.p} pose={junoPose} e={eJ} mouth={mouthOf('juno', f)} look={lookJ} />
+        <Rig who="teo" at={teo} h={1.62} cam={c.p} pose={teoPose} e={eT} mouth={mouthOf('teo', f)} look={lookT} />
         <EffectComposer multisampling={Number(process.env.REMOTION_MSAA ?? 4)} frameBufferType={THREE.HalfFloatType}>
-          <DepthOfField target={[-0.3, 1.4, -1.8]} worldFocusRange={2.2} bokehScale={Math.max(0, (f - 80) / 40) > 1 ? 4 : Math.max(0, (f - 80) / 40) * 4} resolutionScale={0.5} />
+          <DepthOfField target={sh.focus} worldFocusRange={2.4} bokehScale={sh.blur} resolutionScale={0.5} />
           <Bloom luminanceThreshold={0.92} luminanceSmoothing={0.15} intensity={1.0} mipmapBlur levels={6} />
           <Noise opacity={0.04} />
           <Vignette offset={0.3} darkness={0.7} />
         </EffectComposer>
       </ThreeCanvas>
       <div style={{position: 'absolute', top: 60, width, textAlign: 'center', fontFamily: 'Anton', fontSize: 190 * day, color: '#fff', WebkitTextStroke: `16px ${OUT}`, paintOrder: 'stroke fill', letterSpacing: 4}}>DAY 1</div>
+      {end > 0.01 ? <div style={{position: 'absolute', top: 70, width, textAlign: 'center', fontFamily: 'Anton', fontSize: 150 * end, color: '#ff4a3a', WebkitTextStroke: `14px ${OUT}`, paintOrder: 'stroke fill'}}>IT WASN'T.</div> : null}
+      <Audio src={staticFile('night_mix.wav')} />
     </AbsoluteFill>
   );
 };
