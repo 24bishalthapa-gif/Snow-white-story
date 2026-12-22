@@ -7,6 +7,7 @@ import {Night, NIGHT_FRAMES} from './Night';
 import {Lineup, Faces} from './cast/Lineup';
 import {Gen, GEN_FRAMES} from './Gen';
 import {Tiny, TINY_FRAMES} from './Tiny';
+import {Styles, STYLE_COUNT} from './Styles';
 export const Root: React.FC = () => (<>
   <Composition id="Stick" component={Stick} durationInFrames={STICK_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Toon" component={Toon} durationInFrames={TOON_FRAMES} fps={30} width={1080} height={1920} />
@@ -16,4 +17,5 @@ export const Root: React.FC = () => (<>
   <Composition id="Faces" component={Faces} durationInFrames={1} fps={30} width={1920} height={1080} />
   <Composition id="Gen" component={Gen} durationInFrames={GEN_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="Tiny" component={Tiny} durationInFrames={TINY_FRAMES} fps={30} width={1920} height={1080} />
+  <Composition id="Styles" component={Styles} durationInFrames={STYLE_COUNT} fps={30} width={1920} height={1080} />
 </>);

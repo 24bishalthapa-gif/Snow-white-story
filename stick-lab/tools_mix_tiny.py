@@ -79,10 +79,18 @@ put(sweep(60, 40, 1.0) * np.exp(-np.linspace(0, 5, int(1.0 * SR))), T['title'] +
 for fr, fq in [(T['title'] + 8, 523.3), (T['title'] + 12, 659.3), (T['title'] + 16, 784.0), (T['title'] + 20, 1046.5)]: put(pluck(fq, 0.7), fr, 0.07)
 # --- voices: the narrator a touch warmer, Pim's line close
 def warm(v): return v + lp(v, 250) * 0.25
+# the voices go on their own track; everything else ducks under them (about -10 dB while anyone speaks), so
+# no effect can cover a word
+FX_L, FX_R = L.copy(), R.copy(); L[:] = 0; R[:] = 0
 for name, fr, g, pan in [('n1', T['n1'], 1, 0), ('n2', T['n2'], 1, 0), ('n3', T['n3'], 1, 0), ('n4', T['n4'], 1, 0), ('n5', T['n5'], 1, 0), ('n6', T['n6'], 1, 0), ('pim2', T['hi'], 0.9, 0.15)]:
     v, sr = sf.read(f'{D}/voice/{name}.wav'); put(warm(v) if name[0] == 'n' else v, fr, g, pan)
+VL, VR = L.copy(), R.copy()
+env = lp(np.abs(VL) + np.abs(VR), 6, 1); env = np.convolve(env, np.ones(int(0.25 * SR)) / int(0.25 * SR), 'same'); env = np.clip(env / (env.max() + 1e-9) * 6, 0, 1)
+duck = 1 - 0.68 * env
+# voices: gentle compression for a steady, present level, then add the ducked effects bed
+L = FX_L * duck * 0.55 + VL * 1.6; R = FX_R * duck * 0.55 + VR * 1.6
 fade = np.ones(n); fade[-at(0.5):] = np.linspace(1, 0, at(0.5)); L *= fade; R *= fade
 out = np.stack([L, R], 1); out = out / (np.abs(out).max() + 1e-9) * 0.8
 sf.write(f'{D}/video/public/tiny_mix_raw.wav', out, SR)
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{D}/video/public/tiny_mix_raw.wav', '-af', 'acompressor=threshold=-18dB:ratio=2.5:attack=8:release=120,loudnorm=I=-15:TP=-1.5:LRA=10', '-ar', '48000', f'{D}/video/public/tiny_mix.wav'], check=True)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{D}/video/public/tiny_mix_raw.wav', '-af', 'loudnorm=I=-15:TP=-1.5:LRA=11', '-ar', '48000', f'{D}/video/public/tiny_mix.wav'], check=True)
 os.remove(f'{D}/video/public/tiny_mix_raw.wav'); print('mix ok', N / FPS, 's')

@@ -179,7 +179,7 @@ const Drop: React.FC<{f: number}> = ({f}) => {
 };
 
 // ---------------------------------------------------------------- grass: a forest of blades around the landing spot
-const keepClear = (x: number, z: number) => {
+export const keepClear = (x: number, z: number) => {
   if (Math.hypot(x, z) < 0.011) return false;
   if (Math.hypot(x - DROP[0], z - DROP[2]) < 0.006) return false;
   const ax = A1[0] - A0[0], az = A1[2] - A0[2], t = Math.max(0, Math.min(1, ((x - A0[0]) * ax + (z - A0[2]) * az) / (ax * ax + az * az)));
@@ -187,7 +187,7 @@ const keepClear = (x: number, z: number) => {
   if (z > 0.004 && Math.abs(x) < 0.02 && z < 0.06) return false; // the camera's side
   return true;
 };
-const Blades: React.FC<{f: number; amp: number}> = ({f, amp}) => {
+export const Blades: React.FC<{f: number; amp: number}> = ({f, amp}) => {
   const {geo, mat} = useMemo(() => {
     const pos: number[] = [], col: number[] = [], uv: number[] = [], idx: number[] = [];
     const cA = new THREE.Color('#1f4716'), cB = new THREE.Color('#9cc742'), cD = new THREE.Color('#c9b45a'), tmp = new THREE.Color();
@@ -221,7 +221,7 @@ const Blades: React.FC<{f: number; amp: number}> = ({f, amp}) => {
   return <mesh geometry={geo} material={mat} castShadow receiveShadow />;
 };
 // sand grains and pebbles (one mossy rock model, many sizes)
-const Grains: React.FC = () => {
+export const Grains: React.FC = () => {
   const kit = useModel('rock_moss_set_01');
   const inst = useMemo(() => {
     if (!kit) return null;
@@ -238,7 +238,7 @@ const Grains: React.FC = () => {
   return inst ? <primitive object={inst} /> : null;
 };
 // grass clumps across the lawn (real-size Poly Haven grass)
-const Clumps: React.FC = () => {
+export const Clumps: React.FC = () => {
   const kit = useModel('grass_medium_01');
   const g = useMemo(() => {
     if (!kit) return null;
@@ -252,7 +252,7 @@ const Clumps: React.FC = () => {
   }, [kit]);
   return g ? <primitive object={g} /> : null;
 };
-const Lawn: React.FC = () => {
+export const Lawn: React.FC = () => {
   const d = useTex(staticFile('ph/grass_path_2/Diffuse.jpg'), 6), n = useTex(staticFile('ph/grass_path_2/nor_gl.jpg'), 6, false);
   const sd = useTex(staticFile('ph/forest_ground_04/Diffuse.jpg'), 7), sn = useTex(staticFile('ph/forest_ground_04/nor_gl.jpg'), 7, false), sr = useTex(staticFile('ph/forest_ground_04/Rough.jpg'), 7, false);
   const alpha = useMemo(() => { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d')!; const g = x.createRadialGradient(128, 128, 60, 128, 128, 128); g.addColorStop(0, '#fff'); g.addColorStop(1, '#000'); x.fillStyle = g; x.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c); }, []);
@@ -263,7 +263,7 @@ const Lawn: React.FC = () => {
   </>);
 };
 // the sun: its shadow box follows the scale of the shot
-const Sun: React.FC<{c: CamS}> = ({c}) => {
+export const Sun: React.FC<{c: CamS}> = ({c}) => {
   const ref = useRef<THREE.DirectionalLight>(null), {scene} = useThree();
   const hdr = useHdr('meadow_2');
   if (hdr) { scene.background = hdr; scene.environment = hdr; scene.backgroundIntensity = 0.9; scene.environmentIntensity = 0.55; scene.backgroundBlurriness = 0.08; }
