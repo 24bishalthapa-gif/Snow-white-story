@@ -16,14 +16,14 @@ new FontFace('Anton', `url(${staticFile('fonts/anton.woff2')})`).load().then((x)
 
 type V = [number, number, number];
 // copy one named part of a kit and stand it with its bounding box min corner at (x, y) and centred on z
-const part = (kit: THREE.Object3D, name: string, at: V, rotY = 0, align: 'min' | 'center' | 'mid' = 'min') => {
+export const part = (kit: THREE.Object3D, name: string, at: V, rotY = 0, align: 'min' | 'center' | 'mid' = 'min') => {
   const src = kit.getObjectByName(name); if (!src) { console.warn(`missing part ${name}`); return new THREE.Group(); }
   const o = src.clone(true); o.position.set(0, 0, 0); o.rotation.set(0, rotY, 0); o.updateMatrixWorld(true);
   const b = new THREE.Box3().setFromObject(o), g = new THREE.Group(); g.add(o);
   o.position.set(at[0] - (align === 'min' ? b.min.x : (b.min.x + b.max.x) / 2), at[1] - (align === 'mid' ? (b.min.y + b.max.y) / 2 : b.min.y), at[2] - (b.min.z + b.max.z) / 2);
   return g;
 };
-const Model: React.FC<{id: string; at: V; rotY?: number; scale?: number; name?: string}> = ({id, at, rotY = 0, scale = 1, name}) => {
+export const Model: React.FC<{id: string; at: V; rotY?: number; scale?: number; name?: string}> = ({id, at, rotY = 0, scale = 1, name}) => {
   const kit = useModel(id);
   const o = useMemo(() => { if (!kit) return null; if (name) return part(kit, name, [0, 0, 0], 0, 'center');
     const w = kit.clone(true), b = new THREE.Box3().setFromObject(w); w.position.set(-(b.min.x + b.max.x) / 2, -b.min.y, -(b.min.z + b.max.z) / 2); const g = new THREE.Group(); g.add(w); return g; }, [kit, name]);
@@ -32,8 +32,8 @@ const Model: React.FC<{id: string; at: V; rotY?: number; scale?: number; name?: 
 };
 
 // the factory front: 9 columns of 3 m, a garage in the middle, two floors of windows, some lit
-const OUT0 = 300; // the power fails from this frame, window by window
-const Factory: React.FC<{f: number}> = ({f}) => {
+export const OUT0 = 300; // the power fails from this frame, window by window
+export const Factory: React.FC<{f: number; off?: boolean}> = ({f, off}) => {
   const kit = useModel('modular_factory_facade');
   const built = useMemo(() => {
     if (!kit) return null;
@@ -63,11 +63,11 @@ const Factory: React.FC<{f: number}> = ({f}) => {
   }, [kit]);
   if (!built) return null;
   const order = [5, 2, 8, 0, 6, 9, 3, 7, 1, 4];
-  built.litMeshes.forEach((m, i) => { const k = order[Math.floor(i / Math.max(1, built.litMeshes.length / 10)) % 10] ?? 0; m.material = f >= OUT0 + k * 4 ? built.dark : built.warm; });
+  built.litMeshes.forEach((m, i) => { const k = order[Math.floor(i / Math.max(1, built.litMeshes.length / 10)) % 10] ?? 0; m.material = off || f >= OUT0 + k * 4 ? built.dark : built.warm; });
   return <primitive object={built.root} />;
 };
 // the chain-link fence across the yard with a gate gap in the middle
-const Fence: React.FC = () => {
+export const Fence: React.FC = () => {
   const kit = useModel('modular_chainlink_fence');
   const g = useMemo(() => {
     if (!kit) return null;
@@ -78,12 +78,12 @@ const Fence: React.FC = () => {
   }, [kit]);
   return g ? <primitive object={g} /> : null;
 };
-const Ground: React.FC = () => {
+export const Ground: React.FC = () => {
   const d = useTex(staticFile('ph/asphalt_02/Diffuse.jpg'), 14), n = useTex(staticFile('ph/asphalt_02/nor_gl.jpg'), 14, false), r = useTex(staticFile('ph/asphalt_02/Rough.jpg'), 14, false);
   if (!d || !n || !r) return null;
   return <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[80, 80]} /><meshStandardMaterial map={d} normalMap={n} roughnessMap={r} color="#9aa0b0" /></mesh>;
 };
-const Sky: React.FC = () => {
+export const Sky: React.FC = () => {
   const t = useHdr('rogland_clear_night'); const {scene} = useThree();
   if (t) { scene.environment = t; scene.environmentIntensity = 0.35; }
   return null;
@@ -139,23 +139,23 @@ const Cam: React.FC<{f: number}> = ({f}) => {
   cam.position.set(...c.p); cam.fov = c.fov; cam.lookAt(...c.l); cam.near = 0.05; cam.far = 200; cam.updateProjectionMatrix();
   return null;
 };
-const Fire: React.FC<{f: number; at: V; cam: V}> = ({f, at, cam}) => {
+export const Fire: React.FC<{f: number; at: V; cam: V; k?: number}> = ({f, at, cam, k = 1}) => {
   const fl = 1 + Math.sin(f * 0.9) * 0.12 + Math.sin(f * 2.3) * 0.08;
   return (
     <group position={at}>
-      <pointLight position={[0, 1.25, 0]} color="#ff8a3a" intensity={4.5 * fl} distance={6} decay={1.8} castShadow />
+      <pointLight position={[0, 1.25, 0]} color="#ff8a3a" intensity={4.5 * fl * k} distance={6} decay={1.8} castShadow />
       {[0, 1, 2].map((i) => <Flame key={i} f={f} i={i} cam={cam} />)}
       {[...Array(10)].map((_, i) => { const t = ((f + i * 17) % 60) / 60; return <mesh key={'s' + i} position={[Math.sin(i * 3 + t * 6) * 0.25, 1.1 + t * 2.2, Math.cos(i * 2) * 0.2]} scale={0.02 * (1 - t)}><sphereGeometry args={[1, 6, 4]} /><meshBasicMaterial color="#ffd27a" toneMapped={false} /></mesh>; })}
     </group>
   );
 };
-const Sign: React.FC = () => {
+export const Sign: React.FC = () => {
   const tex = useMemo(() => { const c = document.createElement('canvas'); c.width = 1024; c.height = 140; const x = c.getContext('2d')!;
     x.fillStyle = '#1b1416'; x.fillRect(0, 0, 1024, 140); x.font = 'bold 104px Anton, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#ff4a3a'; x.fillText('SECTOR 9', 512, 74);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }, []);
   return <mesh position={[0, 9.4, -10.72]}><planeGeometry args={[7, 0.96]} /><meshBasicMaterial map={tex} toneMapped={false} /></mesh>;
 };
-const SkyDome: React.FC = () => {
+export const SkyDome: React.FC = () => {
   const mat = useMemo(() => new THREE.ShaderMaterial({side: THREE.BackSide, depthWrite: false, fog: false,
     vertexShader: 'varying vec3 v; void main(){ v = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
     fragmentShader: `varying vec3 v; float h(vec3 p){ return fract(sin(dot(p, vec3(12.9898,78.233,45.164)))*43758.5453); }
@@ -165,7 +165,7 @@ const SkyDome: React.FC = () => {
   return <mesh material={mat} scale={150}><sphereGeometry args={[1, 48, 24]} /></mesh>;
 };
 const FLAME = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="300" viewBox="-100 -300 200 300"><defs><radialGradient id="g" cx="50%" cy="80%" r="70%"><stop offset="0" stop-color="#fff6c2"/><stop offset="0.35" stop-color="#ffc142"/><stop offset="0.8" stop-color="#ff5a1a"/><stop offset="1" stop-color="#d1300f"/></radialGradient></defs><path d="M0 -290 C30 -220 90 -170 80 -90 C74 -30 40 0 0 0 C-40 0 -76 -30 -80 -90 C-86 -150 -40 -170 -30 -230 C-10 -190 10 -200 0 -290 Z" fill="url(#g)"/></svg>');
-const Flame: React.FC<{f: number; i: number; cam: V}> = ({f, i, cam}) => {
+export const Flame: React.FC<{f: number; i: number; cam: V}> = ({f, i, cam}) => {
   const tex = useTex(FLAME); if (!tex) return null;
   const s = 0.34 + Math.sin(f * 0.8 + i * 2) * 0.05 + Math.sin(f * 1.9 + i) * 0.03, x = [-0.1, 0.1, 0][i];
   return <mesh position={[x, 0.88 + s * 0.5, [0.03, -0.03, 0.06][i]]} rotation={[0, Math.atan2(cam[0], cam[2]), Math.sin(f * 0.5 + i) * 0.12]} scale={[s * 0.6 * (i === 2 ? 1.2 : 0.9), s * (i === 2 ? 1.3 : 1), 1]}><planeGeometry /><meshBasicMaterial map={tex} transparent depthWrite={false} toneMapped={false} /></mesh>;
