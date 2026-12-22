@@ -15,6 +15,13 @@ SCENES = {
           ('mags1', 'bf_isabella', 0.88, 0.9, "It's out of fuel."),
           ('rook1', 'bm_george', 0.92, 0.97, 'Told you.')],
 }
+SCENES['ant'] = [('n1', 'af_heart', 1.0, 1, 'This is Pim.'),
+          ('n2', 'af_heart', 1.06, 1, "In three seconds, he'll be the size of an ant."),
+          ('n3', 'af_heart', 0.98, 1, 'Suddenly, every blade of grass is taller than a building.'),
+          ('n4', 'af_heart', 1.0, 1, 'A single drop of dew could swallow him whole.'),
+          ('n5', 'af_heart', 0.96, 1, 'And the locals?'),
+          ('n6', 'af_heart', 1.02, 1, 'Four times his size.'),
+          ('pim2', 'af_sky', 0.92, 1.24, 'Uh... hi?')]
 SCENE = sys.argv[2] if len(sys.argv) > 2 else 'night'
 LINES = SCENES[SCENE]
 ROOM = 'aecho=0.8:0.5:30:0.12'
