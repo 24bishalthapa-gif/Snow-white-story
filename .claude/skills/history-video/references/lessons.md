@@ -84,5 +84,8 @@ Speed: about 16 fps on simple scenes and about 5.5 fps on crowded ones at concur
 | Vosk would not install (`srt` would not build); Kokoro models lived in the scratchpad | `scripts/setup_env.sh` and `scripts/get_models.sh` (models in `~/hv-models`). |
 | `node_modules` symlink got past `.gitignore` | Ignore `node_modules` without the slash (fixed in every project and template). |
 | Wikipedia API answered 429 | Check facts through the web-fetch agent. |
+| Small dates on the first covers sat on Onoda's cap and inside the marker circle | Put dates low over the coat, inside the middle 4:5 band (y 285–1635), and check the side-by-side sheet. |
+| Captions were burned into stills meant for covers | `REMOTION_NOCAP=1` hides captions in the Onoda scene file; keep this switch in new scene files. |
+| Upload kit still said "Narration voice made with AI" after the owner started narrating | New voice note: "Narrated by me; character voices made with AI." (`references/upload.md`). |
 
 Speed (3D Lantern Box, 4 CPUs, software GL): a half-size draft preview is about 1.5 s a frame (2:36 Short: about 1 h 55 min); the full 1080×1920 master with MSAA is about 3 s a frame (about 4 h). Tell the owner these numbers before starting. A one-scene clip (about 200 frames) takes about 5 min: use it to show a single changed scene.

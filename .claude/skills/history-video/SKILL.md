@@ -167,6 +167,8 @@ QA before delivering:
 - Shorts cover: 1080×1920, with text and action inside the middle 4:5 area, because the feed crops it.
 - Check at small size (168×94) to confirm it's still readable.
 
+**How the Onoda covers were made (3D projects):** render full-size stills without captions (`REMOTION_NOCAP=1 SCALE=1 node scripts/stills.mjs <Comp> out/th <frames>`), pick a close-up with a clear face, then `onoda-1974/tools/thumbs.py` adds the Anton text, marker circle and blackletter date with Pillow. Pillow cannot read woff2: convert `public/fonts/*.woff2` to .ttf once with `pip install fonttools brotli` (see the script). Keep small dates off the face and the cap; check all four side by side.
+
 ## 9. Deliver
 - Commit and push to the session branch.
 - Send the MP4, thumbnails and `release/` files as thread attachments. MP4s over 25 MB can't be copied to the owner's laptop folder, so attach them; the small files can go to the laptop too.
