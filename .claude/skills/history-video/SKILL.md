@@ -3,16 +3,22 @@ name: history-video
 description: Make an animated history video (YouTube long-form 16:9 and/or a vertical Short) in the owner's "Vellum & Gall" paper-and-ink style (2D puppets by default; 3D paper diorama, ink maps, silhouettes, painted parallax or engraving styles when the story needs lakes, landscapes or journeys), from topic to script, voiceover timing, animation, labels, captions, sound mix, thumbnails and upload text. Use when the owner asks for a new history video, short, script, thumbnail or upload kit, or says "use the history-video skill".
 ---
 
-# History video pipeline (owner-approved; used on Erfurt 1184, Köpenick 1906, The Turk 1770 and Lake Peigneur 1980)
+# History video pipeline (owner-approved; used on Erfurt 1184, Köpenick 1906, The Turk 1770, Lake Peigneur 1980 and Onoda 1974)
 
 Two finished examples live in this repo, each with script, voice, Remotion project, audio mixer and release files:
 - `erfurt-1184/`: the first video.
 - `kopenick-1906/`: lower Shorts captions, `note` labels for foreign words, quieter effects, puppet `LOOKS`, thumbnail compositions (`Thumbs.tsx`).
 - `turk-1770/`: **the newest engine.** Adds a separate Short with its own voiceover (`TL`/`TS` in `timing.ts`, `voice/long` and `voice/short`), two-bone IK arms, more hats (tricorne, bicorne, bonnet), a calm-water `Lake` component (`lib/water.tsx`, example `LakeTest.tsx`), a **moving-water and cutaway kit** (`lib/flow.tsx`, example `FlowTest.tsx`), and a harpsichord/clockwork music set in `audio/turk_audio.py`.
 
-**Start a new video by copying `turk-1770/video` and `turk-1770/audio` into a new folder** (`<topic-year>/`), then replace the scenes (drop `LakeTest` and `FlowTest` from `Root.tsx` unless you need them). Don't rebuild the engine from scratch.
+- `onoda-1974/`: **the newest engine, for 3D Lantern Box Shorts** (the owner approved it, December 2026). One scene file (`src/Onoda.tsx`) of 3D paper cards with the dynamic camera kit (dives, whips, punch-ins, depth of field), real Natural Earth maps with flights (`tools/map_gen.mjs`, `art2.tsx`), speech and thought bubbles typed to the narration, the owner's narration with Kokoro character lines (`tools/build_voice.py`, `tools/onoda_chars.py`), a code-made sound mix (`audio/mix.py`), and the one-command scripts below.
 
-**Other animation styles** (3D paper diorama for lakes and landscapes, ink maps, shadow puppets, painted parallax, engraving lines, a Blender plate) are in `references/styles.md`, with a ready 3D starter in `templates/diorama3d/`. Pick the style in step 1.
+**Session setup (once per cloud session):** `bash .claude/skills/history-video/scripts/setup_env.sh` installs the Python tools (Vosk without its broken `srt` build, Kokoro) and downloads the voice models to `~/hv-models`.
+
+**A new 3D Short:** `bash .claude/skills/history-video/scripts/new_short.sh <topic-year>` copies the Onoda engine, links `node_modules` and makes `voice/`; then replace the scenes. In its `video/` folder: `node scripts/cues.mjs` (sound cues), `bash scripts/sheet.sh <Comp>` (contact sheet), `bash ../../.claude/skills/history-video/scripts/render_chunks.sh` (resumable render), `scripts/deliver.sh` (upload file).
+
+**A 2D puppet video: start by copying `turk-1770/video` and `turk-1770/audio` into a new folder** (`<topic-year>/`), then replace the scenes (drop `LakeTest` and `FlowTest` from `Root.tsx` unless you need them). Don't rebuild the engine from scratch.
+
+**Identity first:** `references/identity.md` sets the channel's angle (the Case Files: a paper world on a desk, told in the third person, no host in Shorts, and a fast living camera) and the visual system. The default world is the **Lantern Box** paper diorama in real light (`templates/lantern3d/`). **Other animation styles** (2D puppets, toon 3D, 3D landscape diorama, ink maps, shadow puppets, painted parallax, engraving lines, a Blender plate) are in `references/styles.md`, with starters in `templates/`. Pick the angle and styles in step 1.
 
 Read `CLAUDE.md` at the repo root first: it holds the owner's standing preferences. `references/lessons.md` holds every bug we hit and its fix, `references/upload.md` holds the YouTube settings, `references/resources.md` lists outside GitHub tools, and `references/styles.md` is the style menu.
 
@@ -26,7 +32,7 @@ Read `CLAUDE.md` at the repo root first: it holds the owner's standing preferenc
 - **Unfamiliar foreign words get on-screen text, with no arrow** (e.g. Köpenickiade, pfennig). See step 4.
 - **Shorts captions sit low** (top ≈ 1430 of 1920), not mid-frame.
 - **Thumbnails: 1 to 3 punchy words** (e.g. FAKE CAPTAIN). The long hook line goes in the title, never on the thumbnail. Offer about 4 options.
-- **Vellum & Gall is always the main look.** Effects from other projects get redrawn in ink and paper first; never switch a video to flat vector art.
+- **The angle comes first, not a fixed look (owner, December 2026).** Every video needs a unique angle on its story: a way of telling it that is the channel's own. The look is whatever serves that angle best: paper puppets (Vellum & Gall), the Lantern Box paper diorama, 3D toon, ink maps, or a new mix. Start from the identity guide `references/identity.md`. Never use a stock template look or copy another channel's look.
 - **If this skill or a file it names can't be found, stop and tell the owner** before making anything in another style.
 - **Make each video's look its own.** Keep the paper-puppet craft, but vary palette, props and transitions per story. For explanations, pick a fitting method from `references/explainers.md`, and vary them across videos.
 
@@ -38,14 +44,15 @@ Read `CLAUDE.md` at the repo root first: it holds the owner's standing preferenc
    - numbered voiceover lines, each with a shot note.
    Use a hook in the first line, plain words and short sentences. End on a twist or a question.
    - **Style choice:** find the hardest shot in the shot notes and pick a style from `references/styles.md` (default: 2D puppets). Say it in the style note, e.g. "2D puppets; the lake crossing in 3D diorama".
-   - **Long + Short pair:** when the owner wants both, write two separate scripts (`SCRIPT_LONG.md`, `SCRIPT_SHORT.md`) with different openings and no repeated sentences. The Short covers only the strangest part (45–55 s) and ends on a question the long video answers. Show both before animating.
-   - Length: 4 to 5 minutes at most (about 600 to 700 words), fast and exciting. A 13-minute draft was rejected.
+   - **Shorts first (owner's plan, December 2026):** most videos are now standalone Shorts of **more than one minute** (about 1:10–2:30, about 180–380 words, always under 3:00), each with its own script and voiceover. Never cut a Short down from a long video.
+   - **Long-form about once a week:** 4 to 5 minutes at most (about 600 to 700 words), fast and exciting. A 13-minute draft was rejected. If a story gets both, write two separate scripts (`SCRIPT_LONG.md`, `SCRIPT_SHORT.md`) with different openings and no repeated sentences; the Short must stand on its own.
    - Hook: say the whole crazy story in one or two plain sentences, then a tagline line. Avoid triplet slogans and "Nobody. Nothing. Zero." patterns.
 3. **Stop and wait** for the owner to approve the script.
-4. **Voiceover (ElevenLabs, paid credits).** The owner's cloned voice is "Demonishere" (voice_id `PK7zmK67HuzEl4CD6Hdu`). Don't make a new clone, and don't use a local voice clone (rejected).
+4. **Voiceover: the owner records the narration (owner's choice, December 2026).** Give the narrator lines as one copy-paste block, then stop and wait for the MP3. Character lines are Claude's job, with free Kokoro voices matched to gender and age and processed so they don't sound robotic (pitch, EQ, a short room: see `onoda-1974/tools/build_voice.py`). **Don't use ElevenLabs credits.** Word timings for captions: `onoda-1974/tools/align.py` (Vosk model from `get_models.sh`). The old ElevenLabs notes below are kept only for reference:
+   **(Old) Voiceover (ElevenLabs, paid credits).** The owner's cloned voice is "Demonishere" (voice_id `PK7zmK67HuzEl4CD6Hdu`). Don't make a new clone, and don't use a local voice clone (rejected).
    - Only after the script is approved, generate the **full read once**: model `eleven_v4`, stability 0.5, similarity 0.75, `mp3_44100_128`. No extra takes or test clips unless the owner asks, because credits are paid.
    - Send only the voiceover lines (strip shot notes and brackets).
-   - The owner may also upload their own MP3 instead (they did for the Turk). Use whichever they give; with a pair, there is one MP3 per script.
+   - The owner may also upload their own recording instead (they did for the Turk, and it is now preferred). Clean it with `bash .claude/skills/history-video/scripts/voice_clean.sh raw.m4a voice/vo.wav`. Side-character voices: see `references/identity.md` section 5. Use whichever they give; with a pair, there is one file per script.
    - The cloud network must allow `api.elevenlabs.io` (environment "snow-white-story" does). The key is a network secret saved through the credential form, never pasted in chat. If the API answers 401 "invalid key", say so and offer the script text for the owner to voice themselves.
 
 ## 2. Voice timing
@@ -99,8 +106,9 @@ How to build it:
 - Text sits on the far side of the arrow. With a mostly vertical arrow, the text is centred above it.
 - Check every label in a still. Keep it inside the frame and clear of the captions band in Shorts.
 
-## 5. Shorts version (1080×1920, under 3:00)
-- Same project. If the Short reuses the long voiceover, use a `short: true` composition with no lead-in (OFF = 0) and `SHORT_END`, so ending on an earlier line is fine. If it has its own voiceover (Turk), it gets its own scene list keyed to `TS`, and `labels_short.json`.
+## 5. Shorts (1080×1920, over 1:00 and under 3:00; the main format)
+- A Short has its own voiceover (like the Turk): its own scene list keyed to `TS`, and `labels_short.json`. For a Short with no long video, `T` from `timing.json` is enough. (Older projects cut the Short from the long voiceover with `short: true` and `SHORT_END`; don't do that for new Shorts.)
+- Over one minute, keep the pace up: a new picture or camera move every 2–4 s, and a fresh turn in the story about every 20 s so viewers don't swipe away.
 - Keep subjects above the captions: in the Turk Short a helper shifts each camera key down so the action sits in the top two-thirds.
 - Captions:
   - Word by word, in chunks of at most 3 words.
@@ -118,6 +126,24 @@ How to build it:
 - **Master:** −14 LUFS integrated, true peak ≤ −1 dBTP, with a 1 s fade at the end.
 
 ## 7. Render, mux, QA
+**Before any render, check the owner's standing list** (each one came from a rejected preview, see `references/lessons.md`):
+- Every plane, boat or vehicle moves nose first: two stills a few frames apart.
+- Every year counter runs the way the narration runs (back in time = counting down).
+- Maps are real (named countries and seas), never zoom out to a blank edge; journeys are a route with the plane on it.
+- No literal text props for orders or lists: show the people (an officer giving the order, typed in a speech bubble) and pop things up in the scene.
+- Every scene stays in the story's world: no stand-alone pictures on plain backgrounds.
+- Run `bash scripts/sheet.sh <Comp>` and look at every scene.
+
+**3D Lantern Box projects** (no GPU: about 1.5 s a frame for a half-size preview, 3 s for the full master; tell the owner the time first):
+```bash
+cd <topic>/video && node scripts/cues.mjs && python3 audio/mix.py
+PRESET=preview bash ../../.claude/skills/history-video/scripts/render_chunks.sh <Comp> <frames> out/<topic>_mix.wav out/preview.mp4
+PRESET=full    bash ../../.claude/skills/history-video/scripts/render_chunks.sh <Comp> <frames> out/<topic>_mix.wav out/master.mp4
+scripts/deliver.sh out/master.mp4 out/<topic>_mix.wav out/<Topic>_final.mp4 -14
+```
+Start each render with `run_in_background` and `timeout: 7200000`. A background job stops at 2 hours; run the same command again and it carries on from the finished pieces. To show one changed scene, render only its frame range (about 5 min) and mux it with the mix.
+
+**2D puppet projects:**
 ```bash
 cd <topic>/video && node scripts/render.mjs <Comp> out/picture.mp4 all 4   # run in background; ~15 min for 3 min of video
 ffmpeg -i out/picture.mp4 -i ../audio/out/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart out/final.mp4
@@ -132,7 +158,7 @@ QA before delivering:
 
 ## 8. Thumbnails (look human-made, not AI)
 - Render stills in Remotion from a real scene of the video, posed for the moment (shocked faces), with saturation and contrast pushed.
-- Keep the paper-puppet look (it's the channel's signature).
+- Use the video's own look and angle, so the thumbnail matches what the viewer gets.
 - Text: **1 to 3 huge, punchy words** (FAKE CAPTAIN was the winner), in Anton with a thick ink outline and a hard shadow. Make one word red or yellow. The thumbnail shows *who or what*; the title says the hook. Never put the long tagline on the thumbnail.
 - Study what works on strong history thumbnails: one face with a clear emotion, one idea, high contrast, few words.
 - Make **about 4 options** (different text and pose) and let the owner choose; save the pick as `release/thumbnail_final.jpg`.
@@ -140,6 +166,8 @@ QA before delivering:
 - Long-form: 1280×720. Spare options can go into YouTube's Test & Compare.
 - Shorts cover: 1080×1920, with text and action inside the middle 4:5 area, because the feed crops it.
 - Check at small size (168×94) to confirm it's still readable.
+
+**How the Onoda covers were made (3D projects):** render full-size stills without captions (`REMOTION_NOCAP=1 SCALE=1 node scripts/stills.mjs <Comp> out/th <frames>`), pick a close-up with a clear face, then `onoda-1974/tools/thumbs.py` adds the Anton text, marker circle and blackletter date with Pillow. Pillow cannot read woff2: convert `public/fonts/*.woff2` to .ttf once with `pip install fonttools brotli` (see the script). Keep small dates off the face and the cap; check all four side by side.
 
 ## 9. Deliver
 - Commit and push to the session branch.

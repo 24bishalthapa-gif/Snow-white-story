@@ -51,6 +51,20 @@ Checked December 2026 with `npm view` / `git ls-remote`; all reachable from the 
 - **Blender** (blender.org, GPL; laptop): Line Art modifier for inked 3D, only for a single hero water shot.
 - Reference: **mromidev/claude-animated-shorts** uses three.js in Remotion for a cartoon look; ours replaces its look with paper and ink.
 
+## Free agent skills read for ideas (December 2026)
+Found with GitHub search; read as data, nothing run. What we kept is in `identity.md` section 6.
+- **joshpocock/paper-cutout** (MIT): paper cut-out stop-motion in code. Good: white scissor edge, fibre, "shadows are the only depth", no bouncing words, a scorecard that checks a shot plan before rendering.
+- **mromidev/claude-animated-shorts** (MIT; skill `cartoon-3d-short`): 2D characters in a 3D world with three.js. Good: measured camera, lens-blur, light and ink values; QA script that checks every frame for black, white, frozen and pop frames.
+- **scottstts/Threejs-Awesome-Graphics-Agent-Skills** (MIT): skills for atmosphere, temporal stability and visual validation of three.js scenes.
+- **fahniazz/claude-shorts-skills** (MIT): 3D cartoon story Shorts and captions skills.
+- **remotion-dev/skills** (official Remotion agent skills; no licence file, so read only): best practices, captions, rendering.
+- **doorlessai/explainer-video** (MIT): recreates other channels' styles; not used, because our rule is never to copy a channel's look.
+
+## Voice (free)
+- **Own recording + `scripts/voice_clean.sh`** (ffmpeg only): noise reduction, de-ess, compressor, −16 LUFS.
+- **RVC** (github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI, MIT): turn the owner's own acted lines into other character voices. Laptop (GPU, Hugging Face models).
+- **Kokoro** (github.com/hexgrad/kokoro, Apache-2.0) and **Chatterbox** (github.com/resemble-ai/chatterbox, MIT): free text-to-speech for short side-character lines. Laptop.
+
 ## Sound
 - **pyloudnorm** (github.com/csteinmetz1/pyloudnorm): LUFS loudness measurement in Python, to check the −14 LUFS master and the effects-vs-voice gap.
 - **pedalboard** (github.com/spotify/pedalboard): Spotify's Python audio effects (reverb, compressor, EQ, limiter). Could replace hand-written DSP for room reverb or a final limiter.
