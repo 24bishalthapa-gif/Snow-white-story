@@ -626,7 +626,7 @@ export const Onoda: React.FC = () => {
         <Lens focus={c.focus} blur={c.blur} motion={mo} range={1.4} />
       </ThreeCanvas>
       <Img src={staticFile('grain_v.jpg')} style={{position: 'absolute', inset: 0, width, height, mixBlendMode: 'multiply', opacity: 0.16}} />
-      <Captions words={WORDS} t={f / FPS} />
+      {process.env.REMOTION_NOCAP === '1' ? null : <Captions words={WORDS} t={f / FPS} />}
     </AbsoluteFill>
   );
 };
